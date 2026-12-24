@@ -9,7 +9,7 @@ import {
   ageCarteMin, derniers, officialLevel, parseCarte, parseVigilance, resoudreCommunes, seuilAtteint, tendance, isoCarte, echantillonner,
 } from '../lib/sources.js';
 import { resolveStation, ToolError } from '../lib/tools.js';
-import { handleRpc, VERSION } from '../lib/rpc.js';
+import { handleRpc, LOT_MAX, VERSION } from '../lib/rpc.js';
 import { fetchJson } from '../lib/http.js';
 import handler, { debit } from '../api/mcp.js';
 import { isoTU, libelleCrue, parseMaxHauteur, parseSeuilsHydroportail } from '../scripts/sync-referentiels.js';
@@ -271,6 +271,9 @@ test('JSON-RPC : initialize, notification, outil inconnu, méthode inconnue', as
   assert.equal((await handleRpc({ id: 6 })).error.code, -32600);
   // Réponse d'un client à une requête serveur : ignorée, pas d'erreur.
   assert.equal(await handleRpc({ jsonrpc: '2.0', id: 7, result: {} }), null);
+  const ping = (n) => Array.from({ length: n }, (_, i) => ({ jsonrpc: '2.0', id: i, method: 'ping' }));
+  assert.equal((await handleRpc(ping(LOT_MAX))).length, LOT_MAX);
+  assert.equal((await handleRpc(ping(LOT_MAX + 1))).error.code, -32600, 'un lot trop long est refusé en bloc');
   assert.equal(init.result.serverInfo.version, VERSION);
   assert.equal(VERSION, JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version);
   // Règles transverses données au modèle : ne pas rassurer à tort, heures de Paris, ordre des prévisions.
