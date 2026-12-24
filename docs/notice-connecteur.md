@@ -111,6 +111,8 @@ Crues 22 aide à comprendre la situation, mais il ne remplace ni les autorités 
 
 ## Licence et pour aller plus loin
 
+Lire la licence (texte complet, en français) : <https://crues22.vercel.app/licence/>.
+
 Crues 22 est un logiciel libre, publié sous licence [EUPL 1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) : chacun peut l’utiliser, l’étudier, le modifier et le redistribuer, par exemple pour créer son propre service à partir des mêmes données ouvertes.
 
 Les détails techniques (liste des outils, fonctionnement interne, installation de sa propre version) se trouvent dans le fichier README qui accompagne le code. Il est sur GitHub : <https://github.com/p-philippe/crues22-mcp-code>.

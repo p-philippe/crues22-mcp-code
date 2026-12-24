@@ -446,7 +446,8 @@ Les tâches planifiées sont éteintes par défaut ; pour les activer dans votre
 variable de dépôt GitHub `TACHES_ACTIVES` avec la valeur `oui`. Le site qui utilise ce connecteur :
 <https://github.com/p-philippe/crues22-code>.
 
-Logiciel libre sous licence [EUPL 1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) : texte dans [`LICENSE`](LICENSE).
+Logiciel libre sous licence [EUPL 1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) : texte dans [`LICENSE`](LICENSE),
+[texte officiel en français](docs/licence-eupl-1.2-fr.txt).
 Sources et licences des données : [`NOTICE.md`](NOTICE.md).
 
 ### Usage commercial autorisé
