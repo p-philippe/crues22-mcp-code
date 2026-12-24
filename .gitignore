@@ -1,0 +1,5 @@
+ml/brut/
+ml/donnees/base_apprentissage.csv.gz
+__pycache__/
+ml/resultats/rejeu/*/predictions_*.csv.gz
+ml/resultats/prevision_j0/previsions_final.pkl

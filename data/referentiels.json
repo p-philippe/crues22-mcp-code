@@ -1,0 +1,1297 @@
+{
+ "releve_le": "2026-12-15",
+ "sources": {
+  "crues_reference": "https://www.hydro.eaufrance.fr/stationhydro/<code>/seuils — seuils de nature « Valeur historique – pic d'un événement historique daté », saisis par le SPC Vilaine et côtiers bretons (DREAL Bretagne)",
+  "maximum_mesure": "https://www.hydro.eaufrance.fr/stationhydro/<code>/synthese — extrêmes connus, hauteur instantanée maximale",
+  "station": "https://www.vigicrues.gouv.fr/services/station.json/index.php?CdStationHydro=<code>",
+  "troncons": "https://www.vigicrues.gouv.fr/services/v1.1/TronEntVigiCru.json — rattachement officiel des stations aux tronçons du territoire 8",
+  "coordonnees": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/referentiel/stations — référentiel hydrométrique (Sandre)",
+  "commune": "https://geo.api.gouv.fr/departements/22/communes — communes en vigueur (code officiel géographique) ; une station dont le référentiel porte une commune fusionnée est rattachée à la commune en vigueur à ses coordonnées, l'ancien code restant dans commune_insee_referentiel"
+ },
+ "stations": {
+  "J061161001": {
+   "nom": "St-Jouan-de-l'Isle [Pont Rimbert]",
+   "libelle_hydro": "La Rance à Saint-Jouan-de-l'Isle - Pont Rimbert",
+   "cours_eau": "Rance",
+   "commune_insee": "22305",
+   "commune": "Saint-Jouan-de-l'Isle",
+   "lat": 48.254106819,
+   "lon": -2.167617862,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1984-09-18",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.6,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 16/01/2008",
+     "hauteur_m": 2.44,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 12/02/2026",
+     "hauteur_m": 1.98,
+     "indice_gravite": 35,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-04-28T12:36Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.6,
+    2.44,
+    1.98
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.599,
+    "date": "2010-02-28T11:31Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J100452001": {
+   "nom": "Pleslin-Trigavou [Vieux Moulin]",
+   "libelle_hydro": "Le Frémur [de Lancieux] à Pleslin-Trigavou - Vieux Moulin",
+   "cours_eau": "Frémur [de Lancieux]",
+   "commune_insee": "22190",
+   "commune": "Pleslin-Trigavou",
+   "lat": 48.550659045,
+   "lon": -2.074754496,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1991-10-17",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 25/05/2010",
+     "hauteur_m": 1.92,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-13T08:03Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.49,
+     "indice_gravite": 48,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-13T08:04Z"
+    },
+    {
+     "evenement": "Crue du 12/02/2026",
+     "hauteur_m": 1.22,
+     "indice_gravite": 30,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-07-07T15:29Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.92,
+    1.49,
+    1.22
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.917,
+    "date": "2010-05-25T23:06Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J110301001": {
+   "nom": "Jugon-les-Lacs [Bois Léard]",
+   "libelle_hydro": "L'Arguenon à Jugon-les-Lacs - Bois Léard",
+   "cours_eau": "Arguenon",
+   "commune_insee": "22084",
+   "commune": "Jugon-les-Lacs",
+   "lat": 48.402668614,
+   "lon": -2.333372418,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1972-01-03",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.17,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 06/01/2001",
+     "hauteur_m": 2.12,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.17,
+    2.12
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.174,
+    "date": "2010-02-28T13:21Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J110581001": {
+   "nom": "Plénée-Jugon [La Salle ès Pies]",
+   "libelle_hydro": "Le Quiloury à Plénée-Jugon - La Salle ès Pies",
+   "cours_eau": "Quiloury",
+   "commune_insee": "22185",
+   "commune": "Plénée-Jugon",
+   "lat": 48.371177709,
+   "lon": -2.383215744,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.06,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:12Z"
+    },
+    {
+     "evenement": "Crue du 05/01/2001",
+     "hauteur_m": 2.04,
+     "indice_gravite": 58,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:13Z"
+    },
+    {
+     "evenement": "Crue du 18/01/2024",
+     "hauteur_m": 2.02,
+     "indice_gravite": 57,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-04-07T12:37Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.06,
+    2.04,
+    2.02
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.063,
+    "date": "2010-02-28T05:12Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J111401001": {
+   "nom": "Mégrit [Pont D 19]",
+   "libelle_hydro": "La Rosette à Mégrit - Pont D 19",
+   "cours_eau": "Rosette",
+   "commune_insee": "22145",
+   "commune": "Mégrit",
+   "lat": 48.364962073,
+   "lon": -2.248394178,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1973-03-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 07/02/2014",
+     "hauteur_m": 1.72,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.6,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 12/02/2026",
+     "hauteur_m": 1.46,
+     "indice_gravite": 45,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-04-30T08:17Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.72,
+    1.6,
+    1.46
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.722,
+    "date": "2014-02-07T07:45Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J131301001": {
+   "nom": "Andel [Le Quingueret]",
+   "libelle_hydro": "Le Gouessant à Andel - Le Quingueret",
+   "cours_eau": "Gouessant",
+   "commune_insee": "22002",
+   "commune": "Andel",
+   "lat": 48.484562481,
+   "lon": -2.567963009,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1979-10-10",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 3.43,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 28/12/1999 - tempête Martin",
+     "hauteur_m": 2.94,
+     "indice_gravite": 53,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "crue du 18/01/2024",
+     "hauteur_m": 2.591,
+     "indice_gravite": 40,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2024-02-08T10:08Z"
+    },
+    {
+     "evenement": "Crue du 12/02/2026",
+     "hauteur_m": 2.29,
+     "indice_gravite": 30,
+     "publication": "Public basses eaux",
+     "mis_a_jour_le": "2026-04-30T12:51Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.94,
+    2.59,
+    2.29
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 3.425,
+    "date": "2010-02-28T15:49Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J132401001": {
+   "nom": "Coëtmieux [La Rue]",
+   "libelle_hydro": "L'Evron à Coëtmieux - La Rue",
+   "cours_eau": "Evron",
+   "commune_insee": "22044",
+   "commune": "Coëtmieux",
+   "lat": 48.490325047,
+   "lon": -2.606062841,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1982-08-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.66,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:09Z"
+    },
+    {
+     "evenement": "Crue du 12/02/1988",
+     "hauteur_m": 2.27,
+     "indice_gravite": 54,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:10Z"
+    },
+    {
+     "evenement": "crue du 18/01/2024",
+     "hauteur_m": 2.01,
+     "indice_gravite": 40,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2024-02-08T10:24Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.66,
+    2.27,
+    2.01
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.662,
+    "date": "2010-02-28T11:00Z"
+   },
+   "troncon": "BT15",
+   "troncon_libelle": "Gouessant - Arguenon - Rance"
+  },
+  "J140531001": {
+   "nom": "Plédran [Magenta]",
+   "libelle_hydro": "L'Urne à Plédran - Magenta",
+   "cours_eau": "Urne",
+   "commune_insee": "22176",
+   "commune": "Plédran",
+   "lat": 48.4667859,
+   "lon": -2.751962352,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1993-06-22",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 03/10/2020",
+     "hauteur_m": 1.66,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-13T08:19Z"
+    },
+    {
+     "evenement": "Crue du 28/12/1999 - tempête Martin",
+     "hauteur_m": 1.57,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-13T09:56Z"
+    },
+    {
+     "evenement": "Crues des 21/01 et 14/02/2026",
+     "hauteur_m": 1.46,
+     "indice_gravite": 43,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-07-08T08:48Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.66,
+    1.57,
+    1.46
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.665,
+    "date": "2020-10-03T18:00Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J151301001": {
+   "nom": "St-Julien [La Saudraie]",
+   "libelle_hydro": "Le Gouët à Saint-Julien - La Saudraie",
+   "cours_eau": "Gouët",
+   "commune_insee": "22307",
+   "commune": "Saint-Julien",
+   "lat": 48.446553314,
+   "lon": -2.833333757,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1978-12-01",
+   "crues_reference": [
+    {
+     "evenement": "Crues du 06/02/2014 et du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.24,
+     "indice_gravite": 55,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    },
+    {
+     "evenement": "Crue du 01/05/2001",
+     "hauteur_m": 2.18,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 1.95,
+     "indice_gravite": 42,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-04-30T13:08Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.24,
+    2.18,
+    1.95
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.68,
+    "date": "1974-02-11T13:35Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J161401002": {
+   "nom": "Binic [Saint Gilles]",
+   "libelle_hydro": "L'Ic à Binic - Saint Gilles",
+   "cours_eau": "Ic",
+   "commune_insee": "22055",
+   "commune": "Binic-Étables-sur-Mer",
+   "commune_insee_referentiel": "22007",
+   "lat": 48.601096867,
+   "lon": -2.852454577,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 03/10/2020",
+     "hauteur_m": 2.16,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-09-22T08:40Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.92,
+     "indice_gravite": 53,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-09-22T08:40Z"
+    },
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 1.84,
+     "indice_gravite": 46,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-07-08T09:11Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.16,
+    1.92,
+    1.84
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.164,
+    "date": "2020-10-03T19:36Z"
+   },
+   "troncon": null,
+   "troncon_libelle": null
+  },
+  "J171171001": {
+   "nom": "St-Péver [Pont Locminé]",
+   "libelle_hydro": "Le Trieux à Saint-Péver - Pont Locminé",
+   "cours_eau": "Trieux",
+   "commune_insee": "22322",
+   "commune": "Saint-Péver",
+   "lat": 48.48321838,
+   "lon": -3.11450308,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1980-10-16",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.22,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    },
+    {
+     "evenement": "Crue du 26/01/1995",
+     "hauteur_m": 2.14,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 1.74,
+     "indice_gravite": 30,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-04-30T14:26Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.22,
+    2.14,
+    1.74
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.223,
+    "date": "2010-02-28T09:00Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J172172001": {
+   "nom": "St-Clet [Chateaulin]",
+   "libelle_hydro": "Le Trieux à Saint-Clet - Chateaulin",
+   "cours_eau": "Trieux",
+   "commune_insee": "22283",
+   "commune": "Saint-Clet",
+   "lat": 48.690103398,
+   "lon": -3.167077104,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.5,
+     "indice_gravite": 73,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 13/12/2000",
+     "hauteur_m": 2.25,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 18/01/2024",
+     "hauteur_m": 2.007,
+     "indice_gravite": 35,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-04-07T13:48Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.5,
+    2.25,
+    2.01
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.502,
+    "date": "2010-02-28T14:15Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J180301001": {
+   "nom": "Boqueho [Moulin Neuf]",
+   "libelle_hydro": "Le Leff à Boqueho - Moulin Neuf",
+   "cours_eau": "Leff",
+   "commune_insee": "22011",
+   "commune": "Boqueho",
+   "lat": 48.481872123,
+   "lon": -2.951261524,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1995-03-21",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.88,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 01/05/2001",
+     "hauteur_m": 1.86,
+     "indice_gravite": 63,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 1.75,
+     "indice_gravite": 48,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-04-30T12:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.88,
+    1.86,
+    1.75
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.876,
+    "date": "2010-02-28T05:00Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J181301001": {
+   "nom": "Quemper-Guézennec [Rivoallan]",
+   "libelle_hydro": "Le Leff à Yvias - Rivoallan",
+   "cours_eau": "Leff",
+   "commune_insee": "22390",
+   "commune": "Yvias",
+   "lat": 48.705902709,
+   "lon": -3.068188944,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1972-08-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.61,
+     "indice_gravite": 70,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 10/01/1982",
+     "hauteur_m": 2.26,
+     "indice_gravite": 62,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "crue du 18/01/2024",
+     "hauteur_m": 1.866,
+     "indice_gravite": 40,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2024-02-08T09:31Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.61,
+    2.26,
+    1.87
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.614,
+    "date": "2010-02-28T15:15Z"
+   },
+   "troncon": "BT14",
+   "troncon_libelle": "Trieux - Leff - Gouët"
+  },
+  "J202301001": {
+   "nom": "Mantallot [Kerbrido]",
+   "libelle_hydro": "Le Jaudy à Mantallot - Kerbrido",
+   "cours_eau": "Jaudy",
+   "commune_insee": "22141",
+   "commune": "Mantallot",
+   "lat": 48.713855131,
+   "lon": -3.27027241,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1981-11-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 3.25,
+     "indice_gravite": 70,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2021-04-27T14:29Z"
+    },
+    {
+     "evenement": "Crue du 11/12/2017",
+     "hauteur_m": 3.21,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 03/10/2020",
+     "hauteur_m": 3.08,
+     "indice_gravite": 61,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    3.25,
+    3.21,
+    3.08
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 3.245,
+    "date": "2010-02-28T10:45Z"
+   },
+   "troncon": "BT13",
+   "troncon_libelle": "Leguer - Guindy - Jaudy"
+  },
+  "J203401001": {
+   "nom": "Plouguiel [Kerallio]",
+   "libelle_hydro": "Le Guindy à Plouguiel - Kerallio",
+   "cours_eau": "Guindy",
+   "commune_insee": "22221",
+   "commune": "Plouguiel",
+   "lat": 48.782555491,
+   "lon": -3.256646117,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1984-07-30",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 26/01/1995",
+     "hauteur_m": 1.33,
+     "indice_gravite": 70,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crues du 28/12/1999 et du 09/02/2001",
+     "hauteur_m": 1.29,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 01/03/2010 - tempête Xynthia",
+     "hauteur_m": 1.2,
+     "indice_gravite": 55,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.33,
+    1.29,
+    1.2
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.33,
+    "date": "1995-01-26T16:45Z"
+   },
+   "troncon": "BT13",
+   "troncon_libelle": "Leguer - Guindy - Jaudy"
+  },
+  "J223301001": {
+   "nom": "Belle-Isle-en-Terre [Terrain de football]",
+   "libelle_hydro": "Le Léguer à Belle-Isle-en-Terre - Terrain de football",
+   "cours_eau": "Léguer",
+   "commune_insee": "22005",
+   "commune": "Belle-Isle-en-Terre",
+   "lat": 48.54709399,
+   "lon": -3.398423683,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 12/12/2000",
+     "hauteur_m": 2.95,
+     "indice_gravite": 70,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-01-17T09:23Z"
+    },
+    {
+     "evenement": "Crue du 24/12/2013",
+     "hauteur_m": 2.45,
+     "indice_gravite": 55,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.18,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.95,
+    2.45,
+    2.18
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.949,
+    "date": "2000-12-12T19:44Z"
+   },
+   "troncon": "BT13",
+   "troncon_libelle": "Leguer - Guindy - Jaudy"
+  },
+  "J223302001": {
+   "nom": "Pluzunet [Pont Coat Dunois]",
+   "libelle_hydro": "Le Léguer à Pluzunet - Pont Coat Dunois",
+   "cours_eau": "Léguer",
+   "commune_insee": "22245",
+   "commune": "Pluzunet",
+   "lat": 48.635780147,
+   "lon": -3.414354967,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1993-02-12",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 13/12/2000",
+     "hauteur_m": 2.89,
+     "indice_gravite": 73,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 24/12/2013",
+     "hauteur_m": 2.71,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2020-10-21T14:20Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.57,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.89,
+    2.71,
+    2.57
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.886,
+    "date": "2000-12-12T23:01Z"
+   },
+   "troncon": "BT13",
+   "troncon_libelle": "Leguer - Guindy - Jaudy"
+  },
+  "J371301001": {
+   "nom": "Trébrivan [Le Nezert]",
+   "libelle_hydro": "L'Hyère à Trébrivan - Le Nezert",
+   "cours_eau": "Hyère",
+   "commune_insee": "22344",
+   "commune": "Trébrivan",
+   "lat": 48.3210051,
+   "lon": -3.510223765,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1972-01-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 13/12/2000",
+     "hauteur_m": 2.87,
+     "indice_gravite": 70,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crues du 26/01/1995 et du 28/12/1999 - tempête Martin",
+     "hauteur_m": 2.61,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    },
+    {
+     "evenement": "Crue du 02/01/2024",
+     "hauteur_m": 2.56,
+     "indice_gravite": 45,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2024-01-17T09:35Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.87,
+    2.61,
+    2.56
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.886,
+    "date": "2000-12-12T18:03Z"
+   },
+   "troncon": "BT2",
+   "troncon_libelle": "Aulne"
+  },
+  "J520211001": {
+   "nom": "Kerien [Kerlouët]",
+   "libelle_hydro": "Le Blavet à Kerien - Kerlouët",
+   "cours_eau": "Blavet",
+   "commune_insee": "22088",
+   "commune": "Kerien",
+   "lat": 48.391518893,
+   "lon": -3.25083446,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1980-10-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 26/01/1995",
+     "hauteur_m": 0.82,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T14:58Z"
+    },
+    {
+     "evenement": "Crue du 12/12/2000",
+     "hauteur_m": 0.78,
+     "indice_gravite": 56,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T14:59Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 0.72,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:00Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    0.82,
+    0.78,
+    0.72
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 0.818,
+    "date": "1995-01-26T12:00Z"
+   },
+   "troncon": "BT5",
+   "troncon_libelle": "Blavet"
+  },
+  "J520521001": {
+   "nom": "Kerien [Moulin de Camel]",
+   "libelle_hydro": "Le Moulin de l'Estolet à Kerien - Moulin de Camel",
+   "cours_eau": "Moulin de l'Estolet",
+   "commune_insee": "22088",
+   "commune": "Kerien",
+   "lat": 48.387442163,
+   "lon": -3.244292233,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 19/07/2007",
+     "hauteur_m": 1.22,
+     "indice_gravite": 66,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:02Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.19,
+     "indice_gravite": 55,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-07-11T15:03Z"
+    },
+    {
+     "evenement": "Crue du 02/01/2024",
+     "hauteur_m": 1.117,
+     "indice_gravite": 47,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2024-02-02T14:08Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.22,
+    1.19,
+    1.12
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.222,
+    "date": "2007-07-19T23:04Z"
+   },
+   "troncon": "BT5",
+   "troncon_libelle": "Blavet"
+  },
+  "J521212001": {
+   "nom": "Lanrivain [Pont D 87 [aval retenue Kerné-Uhel]]",
+   "libelle_hydro": "Le Blavet à Lanrivain - Pont D 87 [aval retenue Kerné-Uhel]",
+   "cours_eau": "Blavet",
+   "commune_insee": "22115",
+   "commune": "Lanrivain",
+   "lat": 48.342317323,
+   "lon": -3.248553746,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1993-01-01",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 13/12/2000",
+     "hauteur_m": 1.8,
+     "indice_gravite": 65,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 1.76,
+     "indice_gravite": 62,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 02/01/2024",
+     "hauteur_m": 1.48,
+     "indice_gravite": 45,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-06-25T07:20Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.8,
+    1.76,
+    1.48
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.798,
+    "date": "2000-12-13T01:00Z"
+   },
+   "troncon": "BT5",
+   "troncon_libelle": "Blavet"
+  },
+  "J522401002": {
+   "nom": "Ste-Tréphine [Trozulon]",
+   "libelle_hydro": "Le Sulon à Sainte-Tréphine - Trozulon",
+   "cours_eau": "Sulon",
+   "commune_insee": "22331",
+   "commune": "Sainte-Tréphine",
+   "lat": 48.255920749,
+   "lon": -3.152621605,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 1.67,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-06-25T07:31Z"
+    },
+    {
+     "evenement": "Crue du 29/12/2020",
+     "hauteur_m": 1.53,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 31/12/2022",
+     "hauteur_m": 1.53,
+     "indice_gravite": 52,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2023-01-05T14:36Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.67,
+    1.53,
+    1.53
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.669,
+    "date": "2026-02-18T23:35Z"
+   },
+   "troncon": "BT5",
+   "troncon_libelle": "Blavet"
+  },
+  "J540212001": {
+   "nom": "Plélauff [Bon-Repos]",
+   "libelle_hydro": "Le Blavet à Plélauff - Bon-Repos",
+   "cours_eau": "Blavet",
+   "commune_insee": "22181",
+   "commune": "Plélauff",
+   "lat": 48.212659818,
+   "lon": -3.130688767,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 07/02/2014",
+     "hauteur_m": 2.33,
+     "indice_gravite": 48,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.23,
+     "indice_gravite": 45,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 19/02/2026",
+     "hauteur_m": 2.13,
+     "indice_gravite": 45,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-06-25T07:47Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.33,
+    2.23,
+    2.13
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.323,
+    "date": "2014-02-07T03:18Z"
+   },
+   "troncon": "BT5",
+   "troncon_libelle": "Blavet"
+  },
+  "J800231002": {
+   "nom": "St-Martin-des-Prés [La Ville Rouault]",
+   "libelle_hydro": "L'Oust à Saint-Martin-des-Prés - La Ville Rouault",
+   "cours_eau": "Oust",
+   "commune_insee": "22313",
+   "commune": "Saint-Martin-des-Prés",
+   "lat": 48.321916566,
+   "lon": -2.965180762,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "2007-11-06",
+   "crues_reference": [
+    {
+     "evenement": "Crue du 01/05/2001",
+     "hauteur_m": 1.61,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 11/02/1988",
+     "hauteur_m": 1.6,
+     "indice_gravite": 58,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 27/01/2025",
+     "hauteur_m": 1.27,
+     "indice_gravite": 34,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2025-04-08T15:08Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    1.61,
+    1.6,
+    1.27
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 1.28,
+    "date": "2008-01-15T17:50Z"
+   },
+   "troncon": "BT7",
+   "troncon_libelle": "Oust"
+  },
+  "J802231003": {
+   "nom": "Hémonstoir [Pont D 69]",
+   "libelle_hydro": "L'Oust à Hémonstoir - Pont D 69",
+   "cours_eau": "Oust",
+   "commune_insee": "22075",
+   "commune": "Hémonstoir",
+   "lat": 48.158519151,
+   "lon": -2.816775778,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": null,
+   "crues_reference": [
+    {
+     "evenement": "Crue du 02/01/2014",
+     "hauteur_m": 2.54,
+     "indice_gravite": 62,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    },
+    {
+     "evenement": "Crue du 27/01/2026",
+     "hauteur_m": 2.54,
+     "indice_gravite": 62,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-06-25T12:51Z"
+    },
+    {
+     "evenement": "Crue du 28/02/2010 - tempête Xynthia",
+     "hauteur_m": 2.52,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.54,
+    2.54,
+    2.52
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.54,
+    "date": "2014-01-01T23:36Z"
+   },
+   "troncon": "BT7",
+   "troncon_libelle": "Oust"
+  },
+  "J813301001": {
+   "nom": "Plémet [St-Sauveur-le-Haut]",
+   "libelle_hydro": "Le Lié à Plémet - Saint-Sauveur-le-Haut",
+   "cours_eau": "Lié",
+   "commune_insee": "22183",
+   "commune": "Plémet",
+   "lat": 48.201986257,
+   "lon": -2.622114917,
+   "en_service": true,
+   "date_fermeture": null,
+   "reference_altimetrique_depuis": "1982-01-28",
+   "crues_reference": [
+    {
+     "evenement": "Crues du 12/02/1988 et du 04/10/2020",
+     "hauteur_m": 2.43,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T16:00Z"
+    },
+    {
+     "evenement": "Crue du 08/02/2026",
+     "hauteur_m": 2.42,
+     "indice_gravite": 60,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2026-06-25T13:55Z"
+    },
+    {
+     "evenement": "Crue du 05/01/2001",
+     "hauteur_m": 2.34,
+     "indice_gravite": 54,
+     "publication": "Public hautes eaux",
+     "mis_a_jour_le": "2022-03-17T09:28Z"
+    }
+   ],
+   "affichees_par_vigicrues": [
+    2.43,
+    2.42,
+    2.34
+   ],
+   "maximum_mesure": {
+    "hauteur_m": 2.43,
+    "date": "1988-02-12T04:32Z"
+   },
+   "troncon": "BT7",
+   "troncon_libelle": "Oust"
+  }
+ },
+ "stations_22_non_suivies": [
+  {
+   "code": "J080000201",
+   "libelle": "La Rance à Dinan - Pont de Léhon - Rue Anne"
+  },
+  {
+   "code": "J080000202",
+   "libelle": "La Rance à Dinan"
+  },
+  {
+   "code": "J120541001",
+   "libelle": "Le Frémur [d'Hénanbihen] à Pléboulle - Montbran"
+  },
+  {
+   "code": "J152302001",
+   "libelle": "Le Gouët à Ploufragan - Le Pré Aly [aval barrage Saint-Barthélémy]"
+  },
+  {
+   "code": "J152401001",
+   "libelle": "La Maudouve à Saint-Donan - La Ville ès Ruelle"
+  },
+  {
+   "code": "J161401001",
+   "libelle": "L'Ic à Binic - Ancienne échelle"
+  },
+  {
+   "code": "J161401003",
+   "libelle": "L'Ic à Binic - Ancienne échelle - Débimètrique"
+  },
+  {
+   "code": "J231491001",
+   "libelle": "Le Yar à Tréduder - Milin ar Veuzit"
+  },
+  {
+   "code": "J541211001",
+   "libelle": "Le Blavet à Mûr-de-Bretagne [Guerlédan] - EDF"
+  },
+  {
+   "code": "J800232001",
+   "libelle": "L'Oust à Allineuc [cote barrage Bosméléac]"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+name: Référentiels officiels
+# Relevé mensuel des crues de référence (seuils s1/s2/s3), du rattachement
+# aux tronçons Vigicrues, des coordonnées des stations suivies et des
+# établissements sensibles avec leur exposition (PPRi, Atlas des zones inondables).
+# Le relevé est validé par les tests puis publié sur main (déploiement Vercel
+# automatique) ; un échec ouvre un ticket au lieu d'écrire une valeur douteuse.
+on:
+  schedule:
+    # Mensuel : les référentiels changent au plus quelques fois par an.
+    - cron: '17 4 1 * *' # le 1er du mois, 04:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: referentiels
+  cancel-in-progress: false
+jobs:
+  releve:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Relevé des stations et des seuils
+        run: npm run referentiels
+      - name: Relevé des établissements sensibles
+        run: npm run enjeux
+      - name: Tests
+        run: npm test
+      - name: Publication si les référentiels ont changé
+        run: |
+          # Publié chaque mois, même si seule la date change : elle prouve que
+          # les seuils ont été vérifiés (au-delà de 70 jours, le connecteur le signale).
+          if git diff --quiet -- data/referentiels.json data/enjeux.json; then
+            echo "Rien à publier."
+            exit 0
+          fi
+          git diff --stat -- data/referentiels.json data/enjeux.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/referentiels.json data/enjeux.json
+          git commit -m "Relevé mensuel des référentiels officiels ($(date -u +%F))"
+          git push
+      - name: Ticket en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titre="Relevé des référentiels officiels en échec"
+          lien="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number' | grep -q .; then
+            gh issue comment "$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number')" --body "Nouvel échec : $lien"
+          else
+            gh issue create --title "$titre" --body "Le relevé mensuel a échoué : $lien. Les seuils servis restent ceux du dernier relevé réussi ; le connecteur signale un relevé ancien au-delà de 70 jours. Relancer le relevé à la main (Actions, « Run workflow ») une fois la cause levée."
+          fi

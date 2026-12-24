@@ -1,0 +1,113 @@
+{
+ "_lisez_moi": "Seule configuration tenue à la main : la liste des stations suivies et leur regroupement d'affichage. Tout le reste (nom, cours d'eau, tronçon Vigicrues, coordonnées, crues de référence et donc seuils) est relevé dans les référentiels officiels par scripts/sync-referentiels.js → data/referentiels.json. « bassin » et « principale » sont des choix de présentation du tableau de bord Crues 22, sans portée réglementaire.",
+ "stations": {
+  "J061161001": {
+   "bassin": "Rance",
+   "principale": false
+  },
+  "J100452001": {
+   "bassin": "Frémur · Arguenon · Rosette · Quiloury",
+   "principale": false
+  },
+  "J110301001": {
+   "bassin": "Frémur · Arguenon · Rosette · Quiloury",
+   "principale": true
+  },
+  "J110581001": {
+   "bassin": "Frémur · Arguenon · Rosette · Quiloury",
+   "principale": false
+  },
+  "J111401001": {
+   "bassin": "Frémur · Arguenon · Rosette · Quiloury",
+   "principale": true
+  },
+  "J131301001": {
+   "bassin": "Gouessant · Evron · Urne",
+   "principale": true
+  },
+  "J132401001": {
+   "bassin": "Gouessant · Evron · Urne",
+   "principale": false
+  },
+  "J140531001": {
+   "bassin": "Gouessant · Evron · Urne",
+   "principale": false
+  },
+  "J151301001": {
+   "bassin": "Gouët · Ic",
+   "principale": true
+  },
+  "J161401002": {
+   "bassin": "Gouët · Ic",
+   "principale": false
+  },
+  "J171171001": {
+   "bassin": "Trieux · Leff",
+   "principale": true
+  },
+  "J172172001": {
+   "bassin": "Trieux · Leff",
+   "principale": false
+  },
+  "J180301001": {
+   "bassin": "Trieux · Leff",
+   "principale": true
+  },
+  "J181301001": {
+   "bassin": "Trieux · Leff",
+   "principale": false
+  },
+  "J202301001": {
+   "bassin": "Jaudy · Guindy · Léguer",
+   "principale": true
+  },
+  "J203401001": {
+   "bassin": "Jaudy · Guindy · Léguer",
+   "principale": true
+  },
+  "J223301001": {
+   "bassin": "Jaudy · Guindy · Léguer",
+   "principale": true
+  },
+  "J223302001": {
+   "bassin": "Jaudy · Guindy · Léguer",
+   "principale": true
+  },
+  "J371301001": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": false
+  },
+  "J520211001": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": false
+  },
+  "J520521001": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": false
+  },
+  "J521212001": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": false
+  },
+  "J522401002": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": false
+  },
+  "J540212001": {
+   "bassin": "Blavet · Hyère · Sulon",
+   "principale": true
+  },
+  "J800231002": {
+   "bassin": "Oust · Lié",
+   "principale": false
+  },
+  "J802231003": {
+   "bassin": "Oust · Lié",
+   "principale": false
+  },
+  "J813301001": {
+   "bassin": "Oust · Lié",
+   "principale": false
+  }
+ }
+}

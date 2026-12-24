@@ -1,0 +1,30 @@
+== Début de crue demain : fréquence selon la pluie prévue (aujourd'hui + demain) et l'état des sols
+cl_sol   sols secs  moyens  gorgés
+cl_pluie                          
+<10 mm       0.0 %   0.0 %   0.4 %
+10-20        0.0 %   0.2 %   3.5 %
+20-35        0.1 %   1.5 %  16.6 %
+>35          2.2 %  13.5 %  44.8 %
+cl_sol    sols secs  moyens  gorgés
+cl_pluie                           
+<10 mm        95219   93914   85038
+10-20          9798   12594   16159
+20-35          3509    4083    5890
+>35             903     836     933
+== Même chose avec la pluie des semaines passées (indice 0,95) au lieu des sols ERA5
+cl_api    secs  moyens  humides
+cl_pluie                       
+<10 mm     0.0     0.0      0.4
+10-20      0.1     0.3      3.2
+20-35      0.2     3.3     14.3
+>35        2.1     9.0     41.2
+== Corrélation humidité des sols ERA5 / indice de pluie antérieure : 0.59
+== Mer haute (indice de marée >= 90) et surcote (pression < 990 hPa), jours de pluie prévue > 20 mm, stations proches de la mer
+  7 stations proches de la mer vives-eaux (>=90)    début de crue demain   9.7 %  (n=681)
+  7 stations proches de la mer mortes-eaux (<60)    début de crue demain  10.9 %  (n=1378)
+  7 stations proches de la mer pression < 990 hPa   début de crue demain  18.4 %  (n=822)
+  7 stations proches de la mer pression >= 1005     début de crue demain   3.6 %  (n=1102)
+  20 autres stations           vives-eaux (>=90)    début de crue demain  12.4 %  (n=2089)
+  20 autres stations           mortes-eaux (<60)    début de crue demain   9.7 %  (n=4409)
+  20 autres stations           pression < 990 hPa   début de crue demain  20.1 %  (n=2944)
+  20 autres stations           pression >= 1005     début de crue demain   3.8 %  (n=3498)

@@ -1,0 +1,64 @@
+name: Base d'apprentissage (machine learning)
+# Met à jour les séries historiques de la prévision du jour (prevision_du_jour.py)
+# à partir des sources officielles : Hub'Eau (hauteurs, débits), Météo-France
+# (pluies journalières, data.gouv.fr), ERA5-Land et ERA5 (sols, pression et vent
+# côtiers), et l'archive Open-Meteo des prévisions réellement émises. Les séries de ml/donnees/ sont publiées sur la branche qui a lancé
+# la tâche. Les fichiers bruts ne sont pas gardés.
+# Un échec n'écrit rien : la base précédente reste en place.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 3 * *' # le 3 de chaque mois, 05:41 UTC
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'ml/*.py'
+      - 'ml/requirements.txt'
+      - '.github/workflows/base-ml.yml'
+permissions:
+  contents: write
+concurrency:
+  group: base-ml-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  base:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r ml/requirements.txt
+      - name: Hauteurs et débits (Hub'Eau)
+        working-directory: ml
+        run: python hydro.py
+      - name: Pluies journalières (Météo-France)
+        working-directory: ml
+        run: python pluie.py
+      - name: Sols ERA5-Land, pression et vent côtiers ERA5 (prévision demain / après-demain)
+        working-directory: ml
+        run: python meteo_era5.py
+      - name: Prévisions réellement émises (pluie des bassins, pression et vent côtiers)
+        # Un refus du service (quota) ne bloque pas le reste : l'archive reprend au passage suivant.
+        continue-on-error: true
+        working-directory: ml
+        run: |
+          python pluie_prevue_om.py
+          python cote_prevue_om.py
+      - name: Publication
+        run: |
+          git add ml/donnees
+          if git diff --cached --quiet; then
+            echo "Rien à publier."
+            exit 0
+          fi
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Base d'apprentissage ML ($(date -u +%F))"
+          # La branche a pu avancer pendant la tâche : reprendre ses commits avant d'envoyer.
+          git pull --no-rebase --no-edit origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

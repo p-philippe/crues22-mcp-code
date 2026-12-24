@@ -1,0 +1,28 @@
+code,nom,cours_eau,bassin,lat,lon,surface_bv_km2,reference_altimetrique_depuis,premier_seuil_m
+J061161001,St-Jouan-de-l'Isle [Pont Rimbert],Rance,Rance,48.254106819,-2.167617862,143.5,1984-09-18,1.98
+J100452001,Pleslin-Trigavou [Vieux Moulin],Frémur [de Lancieux],Frémur · Arguenon · Rosette · Quiloury,48.550659045,-2.074754496,36.5,1991-10-17,1.22
+J110301001,Jugon-les-Lacs [Bois Léard],Arguenon,Frémur · Arguenon · Rosette · Quiloury,48.402668614,-2.333372418,103.5,1972-01-03,2.12
+J110581001,Plénée-Jugon [La Salle ès Pies],Quiloury,Frémur · Arguenon · Rosette · Quiloury,48.371177709,-2.383215744,37.11,,2.02
+J111401001,Mégrit [Pont D 19],Rosette,Frémur · Arguenon · Rosette · Quiloury,48.364962073,-2.248394178,112.9,1973-03-01,1.46
+J131301001,Andel [Le Quingueret],Gouessant,Gouessant · Evron · Urne,48.484562481,-2.567963009,244.345,1979-10-10,2.591
+J132401001,Coëtmieux [La Rue],Evron,Gouessant · Evron · Urne,48.490325047,-2.606062841,139.3,1982-08-01,2.01
+J140531001,Plédran [Magenta],Urne,Gouessant · Evron · Urne,48.4667859,-2.751962352,43.0,1993-06-22,1.46
+J151301001,St-Julien [La Saudraie],Gouët,Gouët · Ic,48.446553314,-2.833333757,135.9,1978-12-01,1.95
+J161401002,Binic [Saint Gilles],Ic,Gouët · Ic,48.601096867,-2.852454577,79.4,,1.84
+J171171001,St-Péver [Pont Locminé],Trieux,Trieux · Leff,48.48321838,-3.11450308,183.39,1980-10-16,1.74
+J172172001,St-Clet [Chateaulin],Trieux,Trieux · Leff,48.690103398,-3.167077104,418.87,,2.007
+J180301001,Boqueho [Moulin Neuf],Leff,Trieux · Leff,48.481872123,-2.951261524,42.12,1995-03-21,1.75
+J181301001,Quemper-Guézennec [Rivoallan],Leff,Trieux · Leff,48.705902709,-3.068188944,339.7,1972-08-01,1.866
+J202301001,Mantallot [Kerbrido],Jaudy,Jaudy · Guindy · Léguer,48.713855131,-3.27027241,165.32,1981-11-01,3.08
+J203401001,Plouguiel [Kerallio],Guindy,Jaudy · Guindy · Léguer,48.782555491,-3.256646117,123.1,1984-07-30,1.2
+J223301001,Belle-Isle-en-Terre [Terrain de football],Léguer,Jaudy · Guindy · Léguer,48.54709399,-3.398423683,265.0,,2.18
+J223302001,Pluzunet [Pont Coat Dunois],Léguer,Jaudy · Guindy · Léguer,48.635780147,-3.414354967,358.5,1993-02-12,2.57
+J371301001,Trébrivan [Le Nezert],Hyère,Blavet · Hyère · Sulon,48.3210051,-3.510223765,258.5,1972-01-01,2.56
+J520211001,Kerien [Kerlouët],Blavet,Blavet · Hyère · Sulon,48.391518893,-3.25083446,19.18,1980-10-01,0.72
+J520521001,Kerien [Moulin de Camel],Moulin de l'Estolet,Blavet · Hyère · Sulon,48.387442163,-3.244292233,13.19,,1.117
+J521212001,Lanrivain [Pont D 87 [aval retenue Kerné-Uhel]],Blavet,Blavet · Hyère · Sulon,48.342317323,-3.248553746,87.1,1993-01-01,1.48
+J522401002,Ste-Tréphine [Trozulon],Sulon,Blavet · Hyère · Sulon,48.255920749,-3.152621605,120.5,,1.53
+J540212001,Plélauff [Bon-Repos],Blavet,Blavet · Hyère · Sulon,48.212659818,-3.130688767,567.0,,2.13
+J800231002,St-Martin-des-Prés [La Ville Rouault],Oust,Oust · Lié,48.321916566,-2.965180762,28.4,2007-11-06,1.27
+J802231003,Hémonstoir [Pont D 69],Oust,Oust · Lié,48.158519151,-2.816775778,251.3,,2.52
+J813301001,Plémet [St-Sauveur-le-Haut],Lié,Oust · Lié,48.201986257,-2.622114917,298.4,1982-01-28,2.34

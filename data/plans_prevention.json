@@ -1,0 +1,635 @@
+{
+ "releve_le": "2026-12-21",
+ "source": "https://crues22.vercel.app/relief/ (secteurs du site Crues 22, construits depuis les zonages officiels des PPR publiés sur GéoBretagne et Géo-IDE, la BD TOPO et le RGE ALTI de l’IGN)",
+ "classes": "Classes d’aléa du zonage officiel : faible, moyen, fort, très fort ; zone d’expansion des crues à part.",
+ "plans": [
+  {
+   "code": "PPRI_BAIESB",
+   "nom": "PPRL‑i de la baie de Saint-Brieuc",
+   "phenomene": "submersion marine",
+   "cours_eau": "Littoral",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Hillion",
+     "insee": "22081"
+    },
+    {
+     "nom": "Yffiniac",
+     "insee": "22389"
+    },
+    {
+     "nom": "Plérin",
+     "insee": "22187"
+    },
+    {
+     "nom": "Langueux",
+     "insee": "22106"
+    },
+    {
+     "nom": "Saint-Brieuc",
+     "insee": "22278"
+    },
+    {
+     "nom": "Ploufragan",
+     "insee": "22215"
+    },
+    {
+     "nom": "Trémuson",
+     "insee": "22372"
+    },
+    {
+     "nom": "La Méaugon",
+     "insee": "22144"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 6.445,
+   "port_maree": "legue",
+   "nom_releve_enjeux": "PPRL-i de la baie de Saint-Brieuc",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 49.4,
+     "moyen": 67.7,
+     "fort": 128.5,
+     "tres_fort": 44.7,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 510,
+     "moyen": 546,
+     "fort": 488,
+     "tres_fort": 48,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 223,
+     "moyen": 242,
+     "fort": 207,
+     "tres_fort": 19,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 8898,
+     "moyen": 8481,
+     "fort": 8751,
+     "tres_fort": 1185,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_BELLEISLE",
+   "nom": "PPRi de Belle-Isle-en-Terre",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Léguer et Guic",
+   "influence_mer": false,
+   "communes": [
+    {
+     "nom": "Belle-Isle-en-Terre",
+     "insee": "22005"
+    },
+    {
+     "nom": "Plounévez-Moëdec",
+     "insee": "22228"
+    },
+    {
+     "nom": "Louargat",
+     "insee": "22135"
+    },
+    {
+     "nom": "Trégrom",
+     "insee": "22359"
+    },
+    {
+     "nom": "Plougonver",
+     "insee": "22216"
+    }
+   ],
+   "nom_releve_enjeux": "PPRi de Belle-Isle-en-Terre",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 4.6,
+     "moyen": 4.8,
+     "fort": 109,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 40,
+     "moyen": 54,
+     "fort": 61,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 19,
+     "moyen": 36,
+     "fort": 20,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 1001,
+     "moyen": 528,
+     "fort": 2349,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_ERQUY",
+   "nom": "PPRi-sm d’Erquy et Pléneuf-Val-André",
+   "phenomene": "submersion marine",
+   "cours_eau": "Littoral, l'Islet et la Flora",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Erquy",
+     "insee": "22054"
+    },
+    {
+     "nom": "Pléneuf-Val-André",
+     "insee": "22186"
+    },
+    {
+     "nom": "Plurien",
+     "insee": "22242"
+    },
+    {
+     "nom": "La Bouillie",
+     "insee": "22012"
+    },
+    {
+     "nom": "Saint-Alban",
+     "insee": "22273"
+    },
+    {
+     "nom": "Fréhel",
+     "insee": "22179"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 7.5,
+   "port_maree": "erquy",
+   "nom_releve_enjeux": "PPRi-sm d’Erquy et Pléneuf-Val-André",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 20.9,
+     "moyen": 32.3,
+     "fort": 81.1,
+     "tres_fort": 491.2,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 294,
+     "moyen": 233,
+     "fort": 103,
+     "tres_fort": 119,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 140,
+     "moyen": 118,
+     "fort": 56,
+     "tres_fort": 61,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 3806,
+     "moyen": 3796,
+     "fort": 3279,
+     "tres_fort": 5495,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_GOUAREC",
+   "nom": "PPRi de Gouarec",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Blavet",
+   "influence_mer": false,
+   "communes": [
+    {
+     "nom": "Gouarec",
+     "insee": "22064"
+    },
+    {
+     "nom": "Bon Repos sur Blavet",
+     "insee": "22107"
+    },
+    {
+     "nom": "Sainte-Tréphine",
+     "insee": "22331"
+    },
+    {
+     "nom": "Plélauff",
+     "insee": "22181"
+    }
+   ],
+   "nom_releve_enjeux": "PPRi de Gouarec",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 16.6,
+     "moyen": 11.8,
+     "fort": 46.3,
+     "tres_fort": 11.6,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 84,
+     "moyen": 13,
+     "fort": 133,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 36,
+     "moyen": 4,
+     "fort": 71,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 1386,
+     "moyen": 818,
+     "fort": 1218,
+     "tres_fort": 282,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_GOUESSANT",
+   "nom": "PPRi du Gouessant",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Gouessant",
+   "influence_mer": false,
+   "communes": [
+    {
+     "nom": "Lamballe-Armor",
+     "insee": "22093"
+    },
+    {
+     "nom": "Andel",
+     "insee": "22002"
+    },
+    {
+     "nom": "Coëtmieux",
+     "insee": "22044"
+    },
+    {
+     "nom": "Hillion",
+     "insee": "22081"
+    },
+    {
+     "nom": "Noyal",
+     "insee": "22160"
+    },
+    {
+     "nom": "Plestan",
+     "insee": "22193"
+    },
+    {
+     "nom": "Landéhen",
+     "insee": "22098"
+    },
+    {
+     "nom": "Saint-Trimoël",
+     "insee": "22332"
+    }
+   ],
+   "nom_releve_enjeux": "PPRi du Gouessant à Lamballe",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 32.9,
+     "moyen": 42.5,
+     "fort": 40,
+     "tres_fort": 2.6,
+     "zone_expansion": 341.6
+    },
+    "batiments": {
+     "faible": 184,
+     "moyen": 183,
+     "fort": 178,
+     "tres_fort": 27,
+     "zone_expansion": 139
+    },
+    "batiments_habitation": {
+     "faible": 68,
+     "moyen": 96,
+     "fort": 69,
+     "tres_fort": 8,
+     "zone_expansion": 46
+    },
+    "routes_m": {
+     "faible": 2490,
+     "moyen": 1408,
+     "fort": 533,
+     "tres_fort": 25,
+     "zone_expansion": 5718
+    }
+   }
+  },
+  {
+   "code": "PPRI_GUINGAMP",
+   "nom": "PPRi de Guingamp",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Trieux",
+   "influence_mer": false,
+   "communes": [
+    {
+     "nom": "Guingamp",
+     "insee": "22070"
+    },
+    {
+     "nom": "Grâces",
+     "insee": "22067"
+    }
+   ],
+   "nom_releve_enjeux": "PPRi de Guingamp",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 10.2,
+     "moyen": 8.9,
+     "fort": 21.5,
+     "tres_fort": 9.2,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 123,
+     "moyen": 92,
+     "fort": 304,
+     "tres_fort": 103,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 57,
+     "moyen": 50,
+     "fort": 133,
+     "tres_fort": 48,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 1479,
+     "moyen": 1184,
+     "fort": 2337,
+     "tres_fort": 736,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_JUGON",
+   "nom": "PPRi de Jugon-les-Lacs",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Arguenon et Rosette",
+   "influence_mer": false,
+   "communes": [
+    {
+     "nom": "Jugon-les-Lacs",
+     "insee": "22084"
+    }
+   ],
+   "nom_releve_enjeux": "PPRi de Jugon-les-Lacs",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 8.7,
+     "moyen": 10.1,
+     "fort": 34.4,
+     "tres_fort": 13.8,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 33,
+     "moyen": 83,
+     "fort": 131,
+     "tres_fort": 15,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 8,
+     "moyen": 42,
+     "fort": 60,
+     "tres_fort": 9,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 425,
+     "moyen": 942,
+     "fort": 1395,
+     "tres_fort": 47,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_PAIMPOL",
+   "nom": "PPRi de Paimpol",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Quinic et Traou",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Paimpol",
+     "insee": "22162"
+    },
+    {
+     "nom": "Ploubazlanec",
+     "insee": "22210"
+    },
+    {
+     "nom": "Plourivo",
+     "insee": "22233"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 6.13,
+   "port_maree": "paimpol",
+   "nom_releve_enjeux": "PPRi de Paimpol",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 21.6,
+     "moyen": 10.2,
+     "fort": 9.3,
+     "tres_fort": 4.4,
+     "zone_expansion": 40.8
+    },
+    "batiments": {
+     "faible": 225,
+     "moyen": 233,
+     "fort": 177,
+     "tres_fort": 1,
+     "zone_expansion": 41
+    },
+    "batiments_habitation": {
+     "faible": 75,
+     "moyen": 83,
+     "fort": 84,
+     "tres_fort": 0,
+     "zone_expansion": 17
+    },
+    "routes_m": {
+     "faible": 4389,
+     "moyen": 2238,
+     "fort": 2350,
+     "tres_fort": 0,
+     "zone_expansion": 1998
+    }
+   }
+  },
+  {
+   "code": "PPRI_PERROS",
+   "nom": "PPRi-sm de Perros-Guirec",
+   "phenomene": "submersion marine",
+   "cours_eau": "Littoral et Ruisseau de Kerduel",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Perros-Guirec",
+     "insee": "22168"
+    },
+    {
+     "nom": "Saint-Quay-Perros",
+     "insee": "22324"
+    },
+    {
+     "nom": "Louannec",
+     "insee": "22134"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 6.55,
+   "port_maree": "perros",
+   "nom_releve_enjeux": "PPRi-sm de Perros-Guirec",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 6.4,
+     "moyen": 10.5,
+     "fort": 13,
+     "tres_fort": 37.1,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 93,
+     "moyen": 74,
+     "fort": 58,
+     "tres_fort": 19,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 48,
+     "moyen": 36,
+     "fort": 22,
+     "tres_fort": 4,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 1719,
+     "moyen": 2094,
+     "fort": 2349,
+     "tres_fort": 1989,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_PLANCOET",
+   "nom": "PPRi de Plancoët–Saint-Lormel",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Arguenon",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Plancoët",
+     "insee": "22172"
+    },
+    {
+     "nom": "Saint-Lormel",
+     "insee": "22311"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 7.03,
+   "port_maree": "saint-cast",
+   "nom_releve_enjeux": "PPRi de Plancoët–Saint-Lormel",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 3.6,
+     "moyen": 16.2,
+     "fort": 21.2,
+     "tres_fort": 85.4,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 17,
+     "moyen": 79,
+     "fort": 89,
+     "tres_fort": 77,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 7,
+     "moyen": 7,
+     "fort": 25,
+     "tres_fort": 25,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 204,
+     "moyen": 1076,
+     "fort": 2071,
+     "tres_fort": 2885,
+     "zone_expansion": 0
+    }
+   }
+  },
+  {
+   "code": "PPRI_PONTRIEUX",
+   "nom": "PPRi de Pontrieux",
+   "phenomene": "débordement de cours d’eau",
+   "cours_eau": "Trieux",
+   "influence_mer": true,
+   "communes": [
+    {
+     "nom": "Pontrieux",
+     "insee": "22250"
+    },
+    {
+     "nom": "Saint-Clet",
+     "insee": "22283"
+    }
+   ],
+   "plus_hautes_eaux_m_ngf": 5.58,
+   "port_maree": "lezardrieux",
+   "nom_releve_enjeux": "PPRi de Pontrieux",
+   "zone_officielle": {
+    "surface_ha": {
+     "faible": 2.7,
+     "moyen": 4.2,
+     "fort": 8.3,
+     "tres_fort": 4.3,
+     "zone_expansion": 0
+    },
+    "batiments": {
+     "faible": 19,
+     "moyen": 31,
+     "fort": 131,
+     "tres_fort": 4,
+     "zone_expansion": 0
+    },
+    "batiments_habitation": {
+     "faible": 7,
+     "moyen": 14,
+     "fort": 42,
+     "tres_fort": 0,
+     "zone_expansion": 0
+    },
+    "routes_m": {
+     "faible": 342,
+     "moyen": 212,
+     "fort": 1002,
+     "tres_fort": 217,
+     "zone_expansion": 0
+    }
+   }
+  }
+ ]
+}

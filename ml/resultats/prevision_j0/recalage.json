@@ -1,0 +1,20 @@
+{
+ "probabilites": "pente et décalage appris sur les prévisions 2001-2020 (modèles n'ayant pas vu ces années)",
+ "debit_haut": "marges apprises sur les vraies prévisions depuis septembre 2024 (modèles n'ayant pas vu ces jours)",
+ "echeances": {
+  "1": {
+   "pente": 0.9685,
+   "decalage": 0.315,
+   "marge_calme": 0.0545,
+   "marge_soutenu": 0.0808,
+   "jours": 139487
+  },
+  "2": {
+   "pente": 0.9605,
+   "decalage": 0.3219,
+   "marge_calme": 0.0885,
+   "marge_soutenu": 0.1296,
+   "jours": 139439
+  }
+ }
+}

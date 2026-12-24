@@ -1,0 +1,1101 @@
+{
+ "_source": "Règlement de surveillance, de prévision et de transmission de l'information sur les crues (RIC) du SPC Vilaine et côtiers bretons, juillet 2025, annexe 8 : communes concernées par le risque d'inondation sur les tronçons surveillés par l'État (Côtes-d'Armor). https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/ric_2025_spc_vcb_gdpublic.pdf — à reprendre à chaque révision du RIC.",
+ "troncons": {
+  "BT14": "Trieux-Leff-Gouët",
+  "BT13": "Léguer-Guindy-Jaudy",
+  "BT15": "Gouessant-Arguenon-Rance",
+  "BT7": "Oust",
+  "BT5": "Blavet"
+ },
+ "communes": {
+  "22002": {
+   "nom": "Andel",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22004": {
+   "nom": "Bégard",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy et Jaudy"
+   ]
+  },
+  "22005": {
+   "nom": "Belle-Isle-en-Terre",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer"
+   ]
+  },
+  "22011": {
+   "nom": "Boqueho",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22018": {
+   "nom": "Brélidy",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22019": {
+   "nom": "Bringolo",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22020": {
+   "nom": "Broons",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rosette"
+   ]
+  },
+  "22028": {
+   "nom": "Camlez",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22030": {
+   "nom": "Caouënnec-Lanvézéac",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22032": {
+   "nom": "Caulnes",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22033": {
+   "nom": "Caurel",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22034": {
+   "nom": "Cavan",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22036": {
+   "nom": "La Chapelle-Blanche",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22040": {
+   "nom": "Coadout",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22041": {
+   "nom": "Coatascorn",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22042": {
+   "nom": "Coatréven",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22044": {
+   "nom": "Coëtmieux",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22045": {
+   "nom": "Cohiniac",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22053": {
+   "nom": "Éréac",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22057": {
+   "nom": "Le Faouët",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22059": {
+   "nom": "Le Fœil",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22063": {
+   "nom": "Gommenec'h",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22064": {
+   "nom": "Gouarec",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22065": {
+   "nom": "Goudelin",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22067": {
+   "nom": "Grâces",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22070": {
+   "nom": "Guingamp",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22071": {
+   "nom": "Guitté",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22075": {
+   "nom": "Hémonstoir",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22081": {
+   "nom": "Hillion",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22084": {
+   "nom": "Jugon-les-Lacs Commune nouvelle",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant et Rosette"
+   ]
+  },
+  "22093": {
+   "nom": "Lamballe-Armor",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22098": {
+   "nom": "Landéhen",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22099": {
+   "nom": "Lanfains",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22101": {
+   "nom": "Langoat",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy et Jaudy"
+   ]
+  },
+  "22107": {
+   "nom": "Bon Repos sur Blavet",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22108": {
+   "nom": "Lanleff",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22110": {
+   "nom": "Lanmérin",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22112": {
+   "nom": "Lannebert",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22113": {
+   "nom": "Lannion",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer et Guindy"
+   ]
+  },
+  "22114": {
+   "nom": "Lanrelas",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22121": {
+   "nom": "Lanvollon",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22135": {
+   "nom": "Louargat",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer et Guindy"
+   ]
+  },
+  "22136": {
+   "nom": "Loudéac",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22140": {
+   "nom": "La Malhoure",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22141": {
+   "nom": "Mantallot",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22145": {
+   "nom": "Mégrit",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rosette"
+   ]
+  },
+  "22148": {
+   "nom": "Mérillac",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22152": {
+   "nom": "Minihy-Tréguier",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22158": {
+   "nom": "Guerlédan",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22160": {
+   "nom": "Noyal",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22161": {
+   "nom": "Pabu",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22164": {
+   "nom": "Pédernec",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy et Jaudy"
+   ]
+  },
+  "22165": {
+   "nom": "Penguily",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22170": {
+   "nom": "Plaine-Haute",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22171": {
+   "nom": "Plaintel",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22178": {
+   "nom": "Pléhédel",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22181": {
+   "nom": "Plélauff",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22182": {
+   "nom": "Plélo",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22185": {
+   "nom": "Plénée-Jugon",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Arguenon"
+   ]
+  },
+  "22189": {
+   "nom": "Plésidy",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22193": {
+   "nom": "Plestan",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22204": {
+   "nom": "Ploëzal",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22206": {
+   "nom": "Châtelaudren-Plouagat",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22211": {
+   "nom": "Ploubezre",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer"
+   ]
+  },
+  "22212": {
+   "nom": "Plouëc-du-Trieux",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22215": {
+   "nom": "Ploufragan",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22216": {
+   "nom": "Plougonver",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer"
+   ]
+  },
+  "22221": {
+   "nom": "Plouguiel",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22223": {
+   "nom": "Plouisy",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22225": {
+   "nom": "Ploumagoar",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22228": {
+   "nom": "Plounévez-Moëdec",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer"
+   ]
+  },
+  "22234": {
+   "nom": "Plouvara",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22240": {
+   "nom": "Plumaugat",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22245": {
+   "nom": "Pluzunet",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer et Guindy"
+   ]
+  },
+  "22246": {
+   "nom": "Pommeret",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22248": {
+   "nom": "Pommerit-le-Vicomte",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22250": {
+   "nom": "Pontrieux",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22254": {
+   "nom": "Prat",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22256": {
+   "nom": "Quemper-Guézennec",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux et Leff"
+   ]
+  },
+  "22257": {
+   "nom": "Quemperven",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22260": {
+   "nom": "Le Quillio",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22262": {
+   "nom": "Quintin",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22264": {
+   "nom": "La Roche-Jaudy",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22265": {
+   "nom": "Rospez",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22269": {
+   "nom": "Runan",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22271": {
+   "nom": "Saint-Adrien",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22276": {
+   "nom": "Saint-Bihy",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22277": {
+   "nom": "Saint-Brandan",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22279": {
+   "nom": "Saint-Caradec",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22283": {
+   "nom": "Saint-Clet",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22289": {
+   "nom": "Saint-Fiacre",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22293": {
+   "nom": "Saint-Gilles-les-Bois",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22305": {
+   "nom": "Saint-Jouan-de-l'Isle",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22307": {
+   "nom": "Saint-Julien",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Gouët"
+   ]
+  },
+  "22309": {
+   "nom": "Saint-Launeuc",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rance"
+   ]
+  },
+  "22310": {
+   "nom": "Saint-Laurent",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22314": {
+   "nom": "Saint-Maudan",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22322": {
+   "nom": "Saint-Péver",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22330": {
+   "nom": "Saint-Thélo",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22331": {
+   "nom": "Sainte-Tréphine",
+   "troncons": [
+    "BT5"
+   ],
+   "cours_eau": [
+    "Blavet"
+   ]
+  },
+  "22332": {
+   "nom": "Saint-Trimoël",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Gouessant"
+   ]
+  },
+  "22335": {
+   "nom": "Senven-Léhart",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22337": {
+   "nom": "Sévignac",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rosette"
+   ]
+  },
+  "22338": {
+   "nom": "Squiffiec",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22340": {
+   "nom": "Tonquédec",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer et Guindy"
+   ]
+  },
+  "22341": {
+   "nom": "Tramain",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Arguenon"
+   ]
+  },
+  "22348": {
+   "nom": "Trédias",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rosette"
+   ]
+  },
+  "22354": {
+   "nom": "Tréglamus",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22358": {
+   "nom": "Trégonneau",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Trieux"
+   ]
+  },
+  "22359": {
+   "nom": "Trégrom",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer et Guindy"
+   ]
+  },
+  "22361": {
+   "nom": "Tréguidel",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22362": {
+   "nom": "Tréguier",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22369": {
+   "nom": "Trémeur",
+   "troncons": [
+    "BT15"
+   ],
+   "cours_eau": [
+    "Rosette"
+   ]
+  },
+  "22370": {
+   "nom": "Tréméven",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22375": {
+   "nom": "Tressignaux",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22376": {
+   "nom": "Trévé",
+   "troncons": [
+    "BT7"
+   ],
+   "cours_eau": [
+    "Oust"
+   ]
+  },
+  "22378": {
+   "nom": "Trévérec",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  },
+  "22381": {
+   "nom": "Trézény",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Guindy"
+   ]
+  },
+  "22383": {
+   "nom": "Troguéry",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Jaudy"
+   ]
+  },
+  "22387": {
+   "nom": "Le Vieux-Marché",
+   "troncons": [
+    "BT13"
+   ],
+   "cours_eau": [
+    "Léguer"
+   ]
+  },
+  "22390": {
+   "nom": "Yvias",
+   "troncons": [
+    "BT14"
+   ],
+   "cours_eau": [
+    "Leff"
+   ]
+  }
+ }
+}

@@ -1,0 +1,1310 @@
+{
+ "developpement_2001_2020": {
+  "+24h|pluie_parfaite|arbres": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.521,
+    "auc": 0.993,
+    "detection_p0.2": 0.732,
+    "fausses_alertes_p0.2": 0.392,
+    "detection_p0.3": 0.651,
+    "fausses_alertes_p0.3": 0.316,
+    "detection_p0.5": 0.518,
+    "fausses_alertes_p0.5": 0.216
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.462,
+    "auc": 0.993,
+    "detection_p0.2": 0.675,
+    "fausses_alertes_p0.2": 0.435,
+    "detection_p0.3": 0.591,
+    "fausses_alertes_p0.3": 0.356,
+    "detection_p0.5": 0.449,
+    "fausses_alertes_p0.5": 0.25
+   }
+  },
+  "+24h|pluie_parfaite|climatologie": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.0,
+    "auc": 0.81,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.0,
+    "auc": 0.805,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+24h|pluie_parfaite|logistique": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.479,
+    "auc": 0.99,
+    "detection_p0.2": 0.718,
+    "fausses_alertes_p0.2": 0.456,
+    "detection_p0.3": 0.649,
+    "fausses_alertes_p0.3": 0.368,
+    "detection_p0.5": 0.498,
+    "fausses_alertes_p0.5": 0.256
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.414,
+    "auc": 0.988,
+    "detection_p0.2": 0.658,
+    "fausses_alertes_p0.2": 0.498,
+    "detection_p0.3": 0.582,
+    "fausses_alertes_p0.3": 0.41,
+    "detection_p0.5": 0.421,
+    "fausses_alertes_p0.5": 0.296
+   }
+  },
+  "+24h|pluie_parfaite_base|arbres": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.499,
+    "auc": 0.992,
+    "detection_p0.2": 0.708,
+    "fausses_alertes_p0.2": 0.397,
+    "detection_p0.3": 0.617,
+    "fausses_alertes_p0.3": 0.325,
+    "detection_p0.5": 0.487,
+    "fausses_alertes_p0.5": 0.21
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.438,
+    "auc": 0.991,
+    "detection_p0.2": 0.652,
+    "fausses_alertes_p0.2": 0.436,
+    "detection_p0.3": 0.551,
+    "fausses_alertes_p0.3": 0.361,
+    "detection_p0.5": 0.408,
+    "fausses_alertes_p0.5": 0.24
+   }
+  },
+  "+24h|pluie_parfaite_base|climatologie": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.0,
+    "auc": 0.81,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.0,
+    "auc": 0.805,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+24h|pluie_parfaite_base|logistique": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.461,
+    "auc": 0.989,
+    "detection_p0.2": 0.694,
+    "fausses_alertes_p0.2": 0.439,
+    "detection_p0.3": 0.6,
+    "fausses_alertes_p0.3": 0.35,
+    "detection_p0.5": 0.452,
+    "fausses_alertes_p0.5": 0.226
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.39,
+    "auc": 0.987,
+    "detection_p0.2": 0.612,
+    "fausses_alertes_p0.2": 0.479,
+    "detection_p0.3": 0.509,
+    "fausses_alertes_p0.3": 0.395,
+    "detection_p0.5": 0.361,
+    "fausses_alertes_p0.5": 0.259
+   }
+  },
+  "+24h|sans_pluie|arbres": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.112,
+    "auc": 0.955,
+    "detection_p0.2": 0.317,
+    "fausses_alertes_p0.2": 0.678,
+    "detection_p0.3": 0.254,
+    "fausses_alertes_p0.3": 0.638,
+    "detection_p0.5": 0.168,
+    "fausses_alertes_p0.5": 0.548
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.038,
+    "auc": 0.946,
+    "detection_p0.2": 0.191,
+    "fausses_alertes_p0.2": 0.766,
+    "detection_p0.3": 0.124,
+    "fausses_alertes_p0.3": 0.749,
+    "detection_p0.5": 0.052,
+    "fausses_alertes_p0.5": 0.722
+   }
+  },
+  "+24h|sans_pluie|climatologie": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.0,
+    "auc": 0.81,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.0,
+    "auc": 0.805,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+24h|sans_pluie|logistique": {
+   "depassement": {
+    "n": 139487,
+    "positifs": 1554,
+    "bss": 0.215,
+    "auc": 0.961,
+    "detection_p0.2": 0.463,
+    "fausses_alertes_p0.2": 0.64,
+    "detection_p0.3": 0.367,
+    "fausses_alertes_p0.3": 0.547,
+    "detection_p0.5": 0.221,
+    "fausses_alertes_p0.5": 0.399
+   },
+   "debut_de_crue": {
+    "n": 137993,
+    "positifs": 1128,
+    "bss": 0.124,
+    "auc": 0.952,
+    "detection_p0.2": 0.3,
+    "fausses_alertes_p0.2": 0.702,
+    "detection_p0.3": 0.199,
+    "fausses_alertes_p0.3": 0.612,
+    "detection_p0.5": 0.083,
+    "fausses_alertes_p0.5": 0.475
+   }
+  },
+  "+48h|pluie_parfaite|arbres": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.519,
+    "auc": 0.993,
+    "detection_p0.2": 0.733,
+    "fausses_alertes_p0.2": 0.385,
+    "detection_p0.3": 0.663,
+    "fausses_alertes_p0.3": 0.316,
+    "detection_p0.5": 0.505,
+    "fausses_alertes_p0.5": 0.219
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.47,
+    "auc": 0.993,
+    "detection_p0.2": 0.69,
+    "fausses_alertes_p0.2": 0.415,
+    "detection_p0.3": 0.609,
+    "fausses_alertes_p0.3": 0.344,
+    "detection_p0.5": 0.441,
+    "fausses_alertes_p0.5": 0.246
+   }
+  },
+  "+48h|pluie_parfaite|climatologie": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.0,
+    "auc": 0.806,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.0,
+    "auc": 0.802,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+48h|pluie_parfaite|logistique": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.477,
+    "auc": 0.99,
+    "detection_p0.2": 0.728,
+    "fausses_alertes_p0.2": 0.459,
+    "detection_p0.3": 0.64,
+    "fausses_alertes_p0.3": 0.372,
+    "detection_p0.5": 0.496,
+    "fausses_alertes_p0.5": 0.252
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.417,
+    "auc": 0.989,
+    "detection_p0.2": 0.675,
+    "fausses_alertes_p0.2": 0.503,
+    "detection_p0.3": 0.586,
+    "fausses_alertes_p0.3": 0.416,
+    "detection_p0.5": 0.438,
+    "fausses_alertes_p0.5": 0.29
+   }
+  },
+  "+48h|pluie_parfaite_base|arbres": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.503,
+    "auc": 0.992,
+    "detection_p0.2": 0.722,
+    "fausses_alertes_p0.2": 0.403,
+    "detection_p0.3": 0.636,
+    "fausses_alertes_p0.3": 0.317,
+    "detection_p0.5": 0.473,
+    "fausses_alertes_p0.5": 0.209
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.455,
+    "auc": 0.991,
+    "detection_p0.2": 0.68,
+    "fausses_alertes_p0.2": 0.442,
+    "detection_p0.3": 0.588,
+    "fausses_alertes_p0.3": 0.351,
+    "detection_p0.5": 0.41,
+    "fausses_alertes_p0.5": 0.228
+   }
+  },
+  "+48h|pluie_parfaite_base|climatologie": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.0,
+    "auc": 0.806,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.0,
+    "auc": 0.802,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+48h|pluie_parfaite_base|logistique": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.461,
+    "auc": 0.988,
+    "detection_p0.2": 0.702,
+    "fausses_alertes_p0.2": 0.44,
+    "detection_p0.3": 0.599,
+    "fausses_alertes_p0.3": 0.358,
+    "detection_p0.5": 0.446,
+    "fausses_alertes_p0.5": 0.241
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.395,
+    "auc": 0.987,
+    "detection_p0.2": 0.631,
+    "fausses_alertes_p0.2": 0.478,
+    "detection_p0.3": 0.522,
+    "fausses_alertes_p0.3": 0.404,
+    "detection_p0.5": 0.371,
+    "fausses_alertes_p0.5": 0.289
+   }
+  },
+  "+48h|sans_pluie|arbres": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.069,
+    "auc": 0.951,
+    "detection_p0.2": 0.292,
+    "fausses_alertes_p0.2": 0.727,
+    "detection_p0.3": 0.239,
+    "fausses_alertes_p0.3": 0.679,
+    "detection_p0.5": 0.163,
+    "fausses_alertes_p0.5": 0.582
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.004,
+    "auc": 0.945,
+    "detection_p0.2": 0.183,
+    "fausses_alertes_p0.2": 0.805,
+    "detection_p0.3": 0.127,
+    "fausses_alertes_p0.3": 0.784,
+    "detection_p0.5": 0.063,
+    "fausses_alertes_p0.5": 0.734
+   }
+  },
+  "+48h|sans_pluie|climatologie": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.0,
+    "auc": 0.806,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.0,
+    "auc": 0.802,
+    "detection_p0.2": 0.0,
+    "fausses_alertes_p0.2": 0.0,
+    "detection_p0.3": 0.0,
+    "fausses_alertes_p0.3": 0.0,
+    "detection_p0.5": 0.0,
+    "fausses_alertes_p0.5": 0.0
+   }
+  },
+  "+48h|sans_pluie|logistique": {
+   "depassement": {
+    "n": 139439,
+    "positifs": 1572,
+    "bss": 0.194,
+    "auc": 0.958,
+    "detection_p0.2": 0.432,
+    "fausses_alertes_p0.2": 0.673,
+    "detection_p0.3": 0.335,
+    "fausses_alertes_p0.3": 0.562,
+    "detection_p0.5": 0.205,
+    "fausses_alertes_p0.5": 0.387
+   },
+   "debut_de_crue": {
+    "n": 137933,
+    "positifs": 1214,
+    "bss": 0.121,
+    "auc": 0.951,
+    "detection_p0.2": 0.304,
+    "fausses_alertes_p0.2": 0.726,
+    "detection_p0.3": 0.202,
+    "fausses_alertes_p0.3": 0.62,
+    "detection_p0.5": 0.086,
+    "fausses_alertes_p0.5": 0.429
+   }
+  },
+  "+24h|fiabilite_avant_recalage": [
+   {
+    "tranche": "0-0.02",
+    "jours": 134792,
+    "annonce": 0.0,
+    "observe": 0.001
+   },
+   {
+    "tranche": "0.02-0.1",
+    "jours": 2145,
+    "annonce": 0.047,
+    "observe": 0.093
+   },
+   {
+    "tranche": "0.1-0.3",
+    "jours": 1071,
+    "annonce": 0.183,
+    "observe": 0.245
+   },
+   {
+    "tranche": "0.3-0.5",
+    "jours": 452,
+    "annonce": 0.395,
+    "observe": 0.456
+   },
+   {
+    "tranche": "0.5-0.7",
+    "jours": 369,
+    "annonce": 0.598,
+    "observe": 0.634
+   },
+   {
+    "tranche": "0.7-0.9",
+    "jours": 395,
+    "annonce": 0.805,
+    "observe": 0.8
+   },
+   {
+    "tranche": "0.9-1",
+    "jours": 263,
+    "annonce": 0.948,
+    "observe": 0.97
+   }
+  ],
+  "+48h|fiabilite_avant_recalage": [
+   {
+    "tranche": "0-0.02",
+    "jours": 134773,
+    "annonce": 0.0,
+    "observe": 0.001
+   },
+   {
+    "tranche": "0.02-0.1",
+    "jours": 2114,
+    "annonce": 0.047,
+    "observe": 0.077
+   },
+   {
+    "tranche": "0.1-0.3",
+    "jours": 1028,
+    "annonce": 0.179,
+    "observe": 0.258
+   },
+   {
+    "tranche": "0.3-0.5",
+    "jours": 508,
+    "annonce": 0.391,
+    "observe": 0.49
+   },
+   {
+    "tranche": "0.5-0.7",
+    "jours": 357,
+    "annonce": 0.599,
+    "observe": 0.63
+   },
+   {
+    "tranche": "0.7-0.9",
+    "jours": 364,
+    "annonce": 0.801,
+    "observe": 0.783
+   },
+   {
+    "tranche": "0.9-1",
+    "jours": 295,
+    "annonce": 0.95,
+    "observe": 0.963
+   }
+  ]
+ },
+ "final": {
+  "+24h|pluie_parfaite|arbres": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.675,
+    "auc": 0.995,
+    "detection_p0.2": 0.887,
+    "fausses_alertes_p0.2": 0.299,
+    "detection_p0.3": 0.856,
+    "fausses_alertes_p0.3": 0.27,
+    "detection_p0.5": 0.755,
+    "fausses_alertes_p0.5": 0.2
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.633,
+    "auc": 0.995,
+    "detection_p0.2": 0.85,
+    "fausses_alertes_p0.2": 0.333,
+    "detection_p0.3": 0.816,
+    "fausses_alertes_p0.3": 0.302,
+    "detection_p0.5": 0.711,
+    "fausses_alertes_p0.5": 0.225
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.54,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.96,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.76
+  },
+  "+24h|pluie_parfaite|logistique": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.648,
+    "auc": 0.994,
+    "detection_p0.2": 0.859,
+    "fausses_alertes_p0.2": 0.291,
+    "detection_p0.3": 0.797,
+    "fausses_alertes_p0.3": 0.244,
+    "detection_p0.5": 0.673,
+    "fausses_alertes_p0.5": 0.162
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.624,
+    "auc": 0.995,
+    "detection_p0.2": 0.823,
+    "fausses_alertes_p0.2": 0.309,
+    "detection_p0.3": 0.756,
+    "fausses_alertes_p0.3": 0.258,
+    "detection_p0.5": 0.62,
+    "fausses_alertes_p0.5": 0.154
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.3,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.41,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.21
+  },
+  "+24h|vraies_previsions|arbres": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.583,
+    "auc": 0.993,
+    "detection_p0.2": 0.814,
+    "fausses_alertes_p0.2": 0.334,
+    "detection_p0.3": 0.773,
+    "fausses_alertes_p0.3": 0.283,
+    "detection_p0.5": 0.689,
+    "fausses_alertes_p0.5": 0.219
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.542,
+    "auc": 0.993,
+    "detection_p0.2": 0.729,
+    "fausses_alertes_p0.2": 0.388,
+    "detection_p0.3": 0.684,
+    "fausses_alertes_p0.3": 0.311,
+    "detection_p0.5": 0.594,
+    "fausses_alertes_p0.5": 0.206
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.81,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.85,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.81
+  },
+  "+24h|vraies_previsions|logistique": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.565,
+    "auc": 0.992,
+    "detection_p0.2": 0.819,
+    "fausses_alertes_p0.2": 0.324,
+    "detection_p0.3": 0.744,
+    "fausses_alertes_p0.3": 0.278,
+    "detection_p0.5": 0.59,
+    "fausses_alertes_p0.5": 0.22
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.531,
+    "auc": 0.993,
+    "detection_p0.2": 0.748,
+    "fausses_alertes_p0.2": 0.366,
+    "detection_p0.3": 0.647,
+    "fausses_alertes_p0.3": 0.309,
+    "detection_p0.5": 0.553,
+    "fausses_alertes_p0.5": 0.205
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.67,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.68,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.55
+  },
+  "+24h|sans_pluie|arbres": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.321,
+    "auc": 0.983,
+    "detection_p0.2": 0.616,
+    "fausses_alertes_p0.2": 0.481,
+    "detection_p0.3": 0.516,
+    "fausses_alertes_p0.3": 0.461,
+    "detection_p0.5": 0.353,
+    "fausses_alertes_p0.5": 0.415
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.148,
+    "auc": 0.98,
+    "detection_p0.2": 0.477,
+    "fausses_alertes_p0.2": 0.621,
+    "detection_p0.3": 0.365,
+    "fausses_alertes_p0.3": 0.604,
+    "detection_p0.5": 0.124,
+    "fausses_alertes_p0.5": 0.667
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 5.33,
+   "fausses_alertes_jours_par_station_an_p0.3": 4.12,
+   "fausses_alertes_jours_par_station_an_p0.5": 2.34
+  },
+  "+24h|sans_pluie|logistique": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.385,
+    "auc": 0.984,
+    "detection_p0.2": 0.695,
+    "fausses_alertes_p0.2": 0.444,
+    "detection_p0.3": 0.558,
+    "fausses_alertes_p0.3": 0.435,
+    "detection_p0.5": 0.366,
+    "fausses_alertes_p0.5": 0.369
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.269,
+    "auc": 0.981,
+    "detection_p0.2": 0.59,
+    "fausses_alertes_p0.2": 0.569,
+    "detection_p0.3": 0.417,
+    "fausses_alertes_p0.3": 0.576,
+    "detection_p0.5": 0.199,
+    "fausses_alertes_p0.5": 0.465
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 5.19,
+   "fausses_alertes_jours_par_station_an_p0.3": 4.01,
+   "fausses_alertes_jours_par_station_an_p0.5": 2.0
+  },
+  "+24h|vraies_previsions|recale": {
+   "depassement": {
+    "n": 20327,
+    "positifs": 547,
+    "bss": 0.586,
+    "auc": 0.993,
+    "detection_p0.2": 0.837,
+    "fausses_alertes_p0.2": 0.352,
+    "detection_p0.3": 0.801,
+    "fausses_alertes_p0.3": 0.313,
+    "detection_p0.5": 0.724,
+    "fausses_alertes_p0.5": 0.253
+   },
+   "debut_de_crue": {
+    "n": 19788,
+    "positifs": 266,
+    "bss": 0.541,
+    "auc": 0.993,
+    "detection_p0.2": 0.767,
+    "fausses_alertes_p0.2": 0.414,
+    "detection_p0.3": 0.718,
+    "fausses_alertes_p0.3": 0.357,
+    "detection_p0.5": 0.632,
+    "fausses_alertes_p0.5": 0.266
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 4.25,
+   "fausses_alertes_jours_par_station_an_p0.3": 3.42,
+   "fausses_alertes_jours_par_station_an_p0.5": 2.29
+  },
+  "+24h|pluie_parfaite|debit": {
+   "couverture_p90": 0.917,
+   "erreur_mediane_relative_p50": 0.069
+  },
+  "+24h|vraies_previsions|debit": {
+   "couverture_p90": 0.849,
+   "erreur_mediane_relative_p50": 0.081,
+   "couverture_p90_recale": 0.897,
+   "couverture_p90_debit_soutenu": 0.821,
+   "couverture_p90_recale_debit_soutenu": 0.89
+  },
+  "+24h|vraies_previsions|fiabilite": {
+   "brute": [
+    {
+     "tranche": "0-0.02",
+     "jours": 19289,
+     "annonce": 0.0,
+     "observe": 0.001
+    },
+    {
+     "tranche": "0.02-0.1",
+     "jours": 275,
+     "annonce": 0.049,
+     "observe": 0.196
+    },
+    {
+     "tranche": "0.1-0.3",
+     "jours": 173,
+     "annonce": 0.191,
+     "observe": 0.272
+    },
+    {
+     "tranche": "0.3-0.5",
+     "jours": 107,
+     "annonce": 0.406,
+     "observe": 0.43
+    },
+    {
+     "tranche": "0.5-0.7",
+     "jours": 88,
+     "annonce": 0.59,
+     "observe": 0.648
+    },
+    {
+     "tranche": "0.7-0.9",
+     "jours": 185,
+     "annonce": 0.82,
+     "observe": 0.741
+    },
+    {
+     "tranche": "0.9-1",
+     "jours": 210,
+     "annonce": 0.955,
+     "observe": 0.871
+    }
+   ],
+   "recalee": [
+    {
+     "tranche": "0-0.02",
+     "jours": 19199,
+     "annonce": 0.0,
+     "observe": 0.001
+    },
+    {
+     "tranche": "0.02-0.1",
+     "jours": 304,
+     "annonce": 0.048,
+     "observe": 0.161
+    },
+    {
+     "tranche": "0.1-0.3",
+     "jours": 186,
+     "annonce": 0.184,
+     "observe": 0.258
+    },
+    {
+     "tranche": "0.3-0.5",
+     "jours": 108,
+     "annonce": 0.397,
+     "observe": 0.389
+    },
+    {
+     "tranche": "0.5-0.7",
+     "jours": 114,
+     "annonce": 0.599,
+     "observe": 0.518
+    },
+    {
+     "tranche": "0.7-0.9",
+     "jours": 168,
+     "annonce": 0.827,
+     "observe": 0.75
+    },
+    {
+     "tranche": "0.9-1",
+     "jours": 248,
+     "annonce": 0.955,
+     "observe": 0.851
+    }
+   ]
+  },
+  "+48h|pluie_parfaite|arbres": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.705,
+    "auc": 0.996,
+    "detection_p0.2": 0.919,
+    "fausses_alertes_p0.2": 0.266,
+    "detection_p0.3": 0.87,
+    "fausses_alertes_p0.3": 0.229,
+    "detection_p0.5": 0.753,
+    "fausses_alertes_p0.5": 0.169
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.644,
+    "auc": 0.996,
+    "detection_p0.2": 0.894,
+    "fausses_alertes_p0.2": 0.325,
+    "detection_p0.3": 0.826,
+    "fausses_alertes_p0.3": 0.269,
+    "detection_p0.5": 0.683,
+    "fausses_alertes_p0.5": 0.194
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.14,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.44,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.45
+  },
+  "+48h|pluie_parfaite|logistique": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.657,
+    "auc": 0.995,
+    "detection_p0.2": 0.888,
+    "fausses_alertes_p0.2": 0.317,
+    "detection_p0.3": 0.812,
+    "fausses_alertes_p0.3": 0.275,
+    "detection_p0.5": 0.686,
+    "fausses_alertes_p0.5": 0.174
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.579,
+    "auc": 0.995,
+    "detection_p0.2": 0.829,
+    "fausses_alertes_p0.2": 0.37,
+    "detection_p0.3": 0.744,
+    "fausses_alertes_p0.3": 0.329,
+    "detection_p0.5": 0.621,
+    "fausses_alertes_p0.5": 0.205
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.9,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.92,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.37
+  },
+  "+48h|vraies_previsions|arbres": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.569,
+    "auc": 0.992,
+    "detection_p0.2": 0.807,
+    "fausses_alertes_p0.2": 0.306,
+    "detection_p0.3": 0.758,
+    "fausses_alertes_p0.3": 0.278,
+    "detection_p0.5": 0.646,
+    "fausses_alertes_p0.5": 0.242
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.472,
+    "auc": 0.992,
+    "detection_p0.2": 0.751,
+    "fausses_alertes_p0.2": 0.38,
+    "detection_p0.3": 0.7,
+    "fausses_alertes_p0.3": 0.351,
+    "detection_p0.5": 0.57,
+    "fausses_alertes_p0.5": 0.318
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.37,
+   "fausses_alertes_jours_par_station_an_p0.3": 2.77,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.95
+  },
+  "+48h|vraies_previsions|logistique": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.546,
+    "auc": 0.991,
+    "detection_p0.2": 0.8,
+    "fausses_alertes_p0.2": 0.342,
+    "detection_p0.3": 0.74,
+    "fausses_alertes_p0.3": 0.314,
+    "detection_p0.5": 0.623,
+    "fausses_alertes_p0.5": 0.25
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.45,
+    "auc": 0.991,
+    "detection_p0.2": 0.747,
+    "fausses_alertes_p0.2": 0.414,
+    "detection_p0.3": 0.689,
+    "fausses_alertes_p0.3": 0.38,
+    "detection_p0.5": 0.56,
+    "fausses_alertes_p0.5": 0.308
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 3.93,
+   "fausses_alertes_jours_par_station_an_p0.3": 3.21,
+   "fausses_alertes_jours_par_station_an_p0.5": 1.97
+  },
+  "+48h|sans_pluie|arbres": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.289,
+    "auc": 0.982,
+    "detection_p0.2": 0.643,
+    "fausses_alertes_p0.2": 0.457,
+    "detection_p0.3": 0.522,
+    "fausses_alertes_p0.3": 0.473,
+    "detection_p0.5": 0.392,
+    "fausses_alertes_p0.5": 0.481
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.07,
+    "auc": 0.979,
+    "detection_p0.2": 0.454,
+    "fausses_alertes_p0.2": 0.622,
+    "detection_p0.3": 0.338,
+    "fausses_alertes_p0.3": 0.648,
+    "detection_p0.5": 0.16,
+    "fausses_alertes_p0.5": 0.734
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 5.13,
+   "fausses_alertes_jours_par_station_an_p0.3": 4.43,
+   "fausses_alertes_jours_par_station_an_p0.5": 3.43
+  },
+  "+48h|sans_pluie|logistique": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.363,
+    "auc": 0.983,
+    "detection_p0.2": 0.691,
+    "fausses_alertes_p0.2": 0.462,
+    "detection_p0.3": 0.569,
+    "fausses_alertes_p0.3": 0.451,
+    "detection_p0.5": 0.345,
+    "fausses_alertes_p0.5": 0.457
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.196,
+    "auc": 0.979,
+    "detection_p0.2": 0.546,
+    "fausses_alertes_p0.2": 0.601,
+    "detection_p0.3": 0.41,
+    "fausses_alertes_p0.3": 0.6,
+    "detection_p0.5": 0.16,
+    "fausses_alertes_p0.5": 0.669
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 5.62,
+   "fausses_alertes_jours_par_station_an_p0.3": 4.43,
+   "fausses_alertes_jours_par_station_an_p0.5": 2.75
+  },
+  "+48h|vraies_previsions|recale": {
+   "depassement": {
+    "n": 20303,
+    "positifs": 554,
+    "bss": 0.577,
+    "auc": 0.992,
+    "detection_p0.2": 0.834,
+    "fausses_alertes_p0.2": 0.337,
+    "detection_p0.3": 0.794,
+    "fausses_alertes_p0.3": 0.3,
+    "detection_p0.5": 0.688,
+    "fausses_alertes_p0.5": 0.25
+   },
+   "debut_de_crue": {
+    "n": 19762,
+    "positifs": 293,
+    "bss": 0.476,
+    "auc": 0.991,
+    "detection_p0.2": 0.788,
+    "fausses_alertes_p0.2": 0.414,
+    "detection_p0.3": 0.747,
+    "fausses_alertes_p0.3": 0.372,
+    "detection_p0.5": 0.621,
+    "fausses_alertes_p0.5": 0.321
+   },
+   "fausses_alertes_jours_par_station_an_p0.2": 4.02,
+   "fausses_alertes_jours_par_station_an_p0.3": 3.23,
+   "fausses_alertes_jours_par_station_an_p0.5": 2.17
+  },
+  "+48h|pluie_parfaite|debit": {
+   "couverture_p90": 0.917,
+   "erreur_mediane_relative_p50": 0.076
+  },
+  "+48h|vraies_previsions|debit": {
+   "couverture_p90": 0.833,
+   "erreur_mediane_relative_p50": 0.099,
+   "couverture_p90_recale": 0.895,
+   "couverture_p90_debit_soutenu": 0.8,
+   "couverture_p90_recale_debit_soutenu": 0.879
+  },
+  "+48h|vraies_previsions|fiabilite": {
+   "brute": [
+    {
+     "tranche": "0-0.02",
+     "jours": 19298,
+     "annonce": 0.0,
+     "observe": 0.002
+    },
+    {
+     "tranche": "0.02-0.1",
+     "jours": 247,
+     "annonce": 0.049,
+     "observe": 0.15
+    },
+    {
+     "tranche": "0.1-0.3",
+     "jours": 176,
+     "annonce": 0.182,
+     "observe": 0.341
+    },
+    {
+     "tranche": "0.3-0.5",
+     "jours": 110,
+     "annonce": 0.385,
+     "observe": 0.564
+    },
+    {
+     "tranche": "0.5-0.7",
+     "jours": 106,
+     "annonce": 0.6,
+     "observe": 0.557
+    },
+    {
+     "tranche": "0.7-0.9",
+     "jours": 136,
+     "annonce": 0.815,
+     "observe": 0.75
+    },
+    {
+     "tranche": "0.9-1",
+     "jours": 230,
+     "annonce": 0.964,
+     "observe": 0.857
+    }
+   ],
+   "recalee": [
+    {
+     "tranche": "0-0.02",
+     "jours": 19191,
+     "annonce": 0.001,
+     "observe": 0.002
+    },
+    {
+     "tranche": "0.02-0.1",
+     "jours": 291,
+     "annonce": 0.045,
+     "observe": 0.11
+    },
+    {
+     "tranche": "0.1-0.3",
+     "jours": 192,
+     "annonce": 0.181,
+     "observe": 0.271
+    },
+    {
+     "tranche": "0.3-0.5",
+     "jours": 121,
+     "annonce": 0.396,
+     "observe": 0.488
+    },
+    {
+     "tranche": "0.5-0.7",
+     "jours": 105,
+     "annonce": 0.603,
+     "observe": 0.533
+    },
+    {
+     "tranche": "0.7-0.9",
+     "jours": 141,
+     "annonce": 0.806,
+     "observe": 0.738
+    },
+    {
+     "tranche": "0.9-1",
+     "jours": 262,
+     "annonce": 0.963,
+     "observe": 0.844
+    }
+   ]
+  },
+  "periode_test": [
+   "2024-09-01",
+   "2026-12-20"
+  ],
+  "stations_evaluees": 27,
+  "episodes": 118,
+  "hauteurs": {
+   "+24h": {
+    "tous_les_jours": {
+     "jours": 20093,
+     "erreur_mediane_cm": 0.9,
+     "erreur_moyenne_cm": 3.1,
+     "biais_cm": -1.0,
+     "a_moins_de_10_cm": 0.922,
+     "a_moins_de_25_cm": 0.981,
+     "sous_la_hauteur_haute": 0.874,
+     "montee_25_cm_dans_la_hauteur_haute": 0.053,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 5.5,
+     "bornes_basses": 19,
+     "bornes_basses_atteintes": 0.211
+    },
+    "jours_de_montee_25_cm": {
+     "jours": 569,
+     "erreur_mediane_cm": 21.0,
+     "erreur_moyenne_cm": 24.5,
+     "biais_cm": -18.7,
+     "a_moins_de_10_cm": 0.227,
+     "a_moins_de_25_cm": 0.596,
+     "sous_la_hauteur_haute": 0.55,
+     "montee_25_cm_dans_la_hauteur_haute": 0.794,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 48.5,
+     "bornes_basses": 7,
+     "bornes_basses_atteintes": 0.286
+    },
+    "jours_de_debit_tres_eleve": {
+     "jours": 451,
+     "erreur_mediane_cm": 11.3,
+     "erreur_moyenne_cm": 16.4,
+     "biais_cm": -11.6,
+     "a_moins_de_10_cm": 0.468,
+     "a_moins_de_25_cm": 0.792,
+     "sous_la_hauteur_haute": 0.729,
+     "montee_25_cm_dans_la_hauteur_haute": 0.477,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 29.8,
+     "bornes_basses": 19,
+     "bornes_basses_atteintes": 0.211
+    },
+    "montees_de_25_cm_prevues": {
+     "jours": 377,
+     "erreur_mediane_cm": 15.3,
+     "erreur_moyenne_cm": 18.9,
+     "biais_cm": 3.1,
+     "a_moins_de_10_cm": 0.363,
+     "a_moins_de_25_cm": 0.729,
+     "sous_la_hauteur_haute": 0.889,
+     "montee_25_cm_dans_la_hauteur_haute": 1.0,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 45.5,
+     "bornes_basses": 0
+    },
+    "jours_annonces_a_risque": {
+     "jours": 524,
+     "erreur_mediane_cm": 10.5,
+     "erreur_moyenne_cm": 14.6,
+     "biais_cm": -0.7,
+     "a_moins_de_10_cm": 0.485,
+     "a_moins_de_25_cm": 0.819,
+     "sous_la_hauteur_haute": 0.899,
+     "montee_25_cm_dans_la_hauteur_haute": 0.513,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 29.1,
+     "bornes_basses": 19,
+     "bornes_basses_atteintes": 0.211
+    }
+   },
+   "+48h": {
+    "tous_les_jours": {
+     "jours": 20048,
+     "erreur_mediane_cm": 1.0,
+     "erreur_moyenne_cm": 3.6,
+     "biais_cm": -1.2,
+     "a_moins_de_10_cm": 0.909,
+     "a_moins_de_25_cm": 0.974,
+     "sous_la_hauteur_haute": 0.877,
+     "montee_25_cm_dans_la_hauteur_haute": 0.063,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 6.4,
+     "bornes_basses": 19,
+     "bornes_basses_atteintes": 0.158
+    },
+    "jours_de_montee_25_cm": {
+     "jours": 678,
+     "erreur_mediane_cm": 22.6,
+     "erreur_moyenne_cm": 26.2,
+     "biais_cm": -22.0,
+     "a_moins_de_10_cm": 0.224,
+     "a_moins_de_25_cm": 0.574,
+     "sous_la_hauteur_haute": 0.527,
+     "montee_25_cm_dans_la_hauteur_haute": 0.749,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 48.9,
+     "bornes_basses": 6,
+     "bornes_basses_atteintes": 0.167
+    },
+    "jours_de_debit_tres_eleve": {
+     "jours": 443,
+     "erreur_mediane_cm": 12.9,
+     "erreur_moyenne_cm": 18.4,
+     "biais_cm": -13.8,
+     "a_moins_de_10_cm": 0.429,
+     "a_moins_de_25_cm": 0.754,
+     "sous_la_hauteur_haute": 0.684,
+     "montee_25_cm_dans_la_hauteur_haute": 0.515,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 33.3,
+     "bornes_basses": 17,
+     "bornes_basses_atteintes": 0.176
+    },
+    "montees_de_25_cm_prevues": {
+     "jours": 479,
+     "erreur_mediane_cm": 19.4,
+     "erreur_moyenne_cm": 23.9,
+     "biais_cm": 4.2,
+     "a_moins_de_10_cm": 0.301,
+     "a_moins_de_25_cm": 0.601,
+     "sous_la_hauteur_haute": 0.866,
+     "montee_25_cm_dans_la_hauteur_haute": 1.0,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 42.6,
+     "bornes_basses": 0
+    },
+    "jours_annonces_a_risque": {
+     "jours": 494,
+     "erreur_mediane_cm": 11.7,
+     "erreur_moyenne_cm": 16.5,
+     "biais_cm": 0.8,
+     "a_moins_de_10_cm": 0.441,
+     "a_moins_de_25_cm": 0.773,
+     "sous_la_hauteur_haute": 0.874,
+     "montee_25_cm_dans_la_hauteur_haute": 0.599,
+     "erreur_moyenne_si_hauteur_d_hier_cm": 29.9,
+     "bornes_basses": 19,
+     "bornes_basses_atteintes": 0.158
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "releve_le": "2026-12-21",
+ "source": "Liste du site Crues 22 (onglet « Webcams », src/lib/crues/webcams.json) : caméras publiques des communes, ports et offices de tourisme. Images non vérifiées par Crues 22 ; une caméra peut être arrêtée.",
+ "webcams": [
+  {
+   "id": "perros-douaniers",
+   "nom": "Sentier des douaniers",
+   "lieu": "Perros-Guirec · Ploumanac’h",
+   "secteur": "Trégor",
+   "page": "https://www.perros-guirec.com/accueil/haut-de-page/webcams/",
+   "lat": 48.8283,
+   "lon": -3.4835
+  },
+  {
+   "id": "trestraou",
+   "nom": "Plage de Trestraou",
+   "lieu": "Perros-Guirec",
+   "secteur": "Trégor",
+   "page": "https://www.perros-guirec.com/accueil/haut-de-page/webcams/",
+   "lat": 48.8183,
+   "lon": -3.454
+  },
+  {
+   "id": "saint-guirec",
+   "nom": "Plage Saint-Guirec",
+   "lieu": "Perros-Guirec · Ploumanac’h",
+   "secteur": "Trégor",
+   "page": "https://www.perros-guirec.com/accueil/haut-de-page/webcams/",
+   "lat": 48.8288,
+   "lon": -3.4865
+  },
+  {
+   "id": "port-perros",
+   "nom": "Port de Perros-Guirec",
+   "lieu": "Perros-Guirec",
+   "secteur": "Trégor",
+   "page": "https://www.perros-guirec.com/accueil/haut-de-page/webcams/",
+   "lat": 48.8145,
+   "lon": -3.4438
+  },
+  {
+   "id": "ploumanach-port",
+   "nom": "Port de Ploumanac’h",
+   "lieu": "Perros-Guirec",
+   "secteur": "Trégor",
+   "page": "https://www.perros-guirec.com/accueil/haut-de-page/webcams/",
+   "lat": 48.828,
+   "lon": -3.4905
+  },
+  {
+   "id": "tregastel",
+   "nom": "Trégastel",
+   "lieu": "Côte de granit rose",
+   "secteur": "Trégor",
+   "page": "https://www.vision-environnement.com/livecams/webcam.php?webcam=tregastel",
+   "lat": 48.831,
+   "lon": -3.508
+  },
+  {
+   "id": "trestel",
+   "nom": "Plage de Trestel",
+   "lieu": "Trévou-Tréguignec",
+   "secteur": "Trégor",
+   "page": "https://trevou-treguignec.bzh/trestel-en-webcam/",
+   "lat": 48.8164,
+   "lon": -3.3575
+  },
+  {
+   "id": "lannion",
+   "nom": "Lannion",
+   "lieu": "Léguer",
+   "secteur": "Trégor",
+   "page": "https://www.vision-environnement.com/livecams/webcam.php?webcam=lannion",
+   "lat": 48.7326,
+   "lon": -3.459
+  },
+  {
+   "id": "lannion-aero",
+   "nom": "Aéroport de Lannion",
+   "lieu": "Servel",
+   "secteur": "Trégor",
+   "page": "https://www.windy.com/webcams/1614240801",
+   "lat": 48.7544,
+   "lon": -3.4719
+  },
+  {
+   "id": "loguivy",
+   "nom": "Port de Loguivy-de-la-Mer",
+   "lieu": "Ploubazlanec · Goëlo",
+   "secteur": "Goëlo",
+   "page": "https://www.vision-environnement.com/livecams/webcam.php?webcam=loguivy",
+   "lat": 48.815,
+   "lon": -3.0765
+  },
+  {
+   "id": "brehec",
+   "nom": "Bréhec",
+   "lieu": "Plouézec · Goëlo",
+   "secteur": "Goëlo",
+   "page": "https://www.vision-environnement.com/livecams/webcam.php?webcam=brehec",
+   "lat": 48.7195,
+   "lon": -2.947
+  },
+  {
+   "id": "saint-quay",
+   "nom": "Saint-Quay-Portrieux",
+   "lieu": "Plage du Casino",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.saintquayportrieux.com/webcam/",
+   "lat": 48.6515,
+   "lon": -2.8305
+  },
+  {
+   "id": "port-armor",
+   "nom": "Port d’Armor",
+   "lieu": "Saint-Quay-Portrieux",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.port-armor.com/webcam/",
+   "lat": 48.649,
+   "lon": -2.821
+  },
+  {
+   "id": "binic",
+   "nom": "Port de Binic",
+   "lieu": "Binic-Étables-sur-Mer",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.binicetablessurmer.com/webcam/",
+   "lat": 48.6014,
+   "lon": -2.8218
+  },
+  {
+   "id": "etables",
+   "nom": "Étables-sur-Mer",
+   "lieu": "Plage des Godelins",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.binicetablessurmer.com/webcam/",
+   "lat": 48.6275,
+   "lon": -2.8355
+  },
+  {
+   "id": "legue",
+   "nom": "Port du Légué",
+   "lieu": "Saint-Brieuc — embouchure du Gouët",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.baiedesaintbrieuc.com/webcams/",
+   "lat": 48.5365,
+   "lon": -2.7178
+  },
+  {
+   "id": "rosaires",
+   "nom": "Plage des Rosaires",
+   "lieu": "Plérin",
+   "secteur": "Baie de Saint-Brieuc",
+   "page": "https://www.baiedesaintbrieuc.com/webcams/",
+   "lat": 48.555,
+   "lon": -2.71
+  },
+  {
+   "id": "valandre",
+   "nom": "Plage du Val-André",
+   "lieu": "Pléneuf-Val-André",
+   "secteur": "Penthièvre",
+   "page": "https://www.pleneufvalandretourisme.fr/webcam-du-val-andre/",
+   "lat": 48.5918,
+   "lon": -2.5475
+  },
+  {
+   "id": "dahouet",
+   "nom": "Port de Dahouët",
+   "lieu": "Pléneuf-Val-André",
+   "secteur": "Penthièvre",
+   "page": "https://www.pleneufvalandretourisme.fr/webcam-du-port-de-dahouet/",
+   "lat": 48.5783,
+   "lon": -2.5695
+  },
+  {
+   "id": "erquy",
+   "nom": "Port d’Erquy",
+   "lieu": "Cap d’Erquy",
+   "secteur": "Penthièvre",
+   "page": "https://www.ville-erquy.com/publications/webcam/",
+   "lat": 48.6312,
+   "lon": -2.4628
+  },
+  {
+   "id": "saint-cast-plage",
+   "nom": "Grande plage",
+   "lieu": "Saint-Cast-le-Guildo",
+   "secteur": "Rance et Côte d’Émeraude",
+   "page": "https://villedesaintcastleguildo.fr/webcams/",
+   "lat": 48.6298,
+   "lon": -2.259
+  },
+  {
+   "id": "saint-cast",
+   "nom": "Saint-Cast-le-Guildo",
+   "lieu": "Port et front de mer",
+   "secteur": "Rance et Côte d’Émeraude",
+   "page": "https://villedesaintcastleguildo.fr/webcams/",
+   "lat": 48.64,
+   "lon": -2.247
+  },
+  {
+   "id": "lancieux",
+   "nom": "Lancieux",
+   "lieu": "Plage · estuaire de l’Arguenon",
+   "secteur": "Rance et Côte d’Émeraude",
+   "page": "https://www.mairie-lancieux.fr/webcam-lancieux.html",
+   "lat": 48.6075,
+   "lon": -2.1508
+  },
+  {
+   "id": "dinan",
+   "nom": "Dinan",
+   "lieu": "Rance",
+   "secteur": "Rance et Côte d’Émeraude",
+   "page": "https://www.vision-environnement.com/livecams/webcam.php?webcam=dinan",
+   "lat": 48.454,
+   "lon": -2.046
+  }
+ ]
+}

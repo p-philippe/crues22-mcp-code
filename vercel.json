@@ -1,0 +1,36 @@
+{
+  "regions": [
+    "cdg1"
+  ],
+  "rewrites": [
+    {
+      "source": "/stations.json",
+      "destination": "/api/stations"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/",
+      "destination": "/api/mcp"
+    }
+  ],
+  "schedules": {
+    "prevision": {
+      "schedule": "5 7 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "prevision-second-passage": {
+      "schedule": "5 8 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "verification": {
+      "schedule": "43 9 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    }
+  }
+}

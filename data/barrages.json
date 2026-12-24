@@ -1,0 +1,272 @@
+{
+ "extrait_le": "2026-11-12",
+ "source": "Référentiel des obstacles à l’écoulement (ROE), Sandre / OFB",
+ "critere": "ouvrages existants de type barrage, chute de 5 m ou plus, dans les Côtes-d’Armor ou en limite",
+ "barrages": [
+  {
+   "nom": "Barrage de Guerlédan",
+   "code_roe": "ROE22841",
+   "cours_eau": "Blavet",
+   "commune": "Guerlédan",
+   "lat": 48.1949,
+   "lon": -3.0174,
+   "hauteur_chute_m": 45.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Energie et hydroélectricité",
+    "Loisirs et sports aquatiques"
+   ]
+  },
+  {
+   "nom": "Barrage de saint-barthélémy",
+   "code_roe": "ROE33099",
+   "cours_eau": "Gouët",
+   "commune": "Ploufragan",
+   "lat": 48.5039,
+   "lon": -2.8287,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": 37.0,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Sécurité des biens et des personnes",
+    "Energie et hydroélectricité"
+   ]
+  },
+  {
+   "nom": "Barrage de Rophémel",
+   "code_roe": "ROE16879",
+   "cours_eau": "Rance",
+   "commune": "Guenroc",
+   "lat": 48.3193,
+   "lon": -2.0612,
+   "hauteur_chute_m": 26.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Alimentation en eau potable",
+    "Energie et hydroélectricité"
+   ]
+  },
+  {
+   "nom": "Barrage du Pont Ruffier",
+   "code_roe": "ROE25306",
+   "cours_eau": "Guinefort",
+   "commune": "Le Hinglé",
+   "lat": 48.3915,
+   "lon": -2.0879,
+   "hauteur_chute_m": 25.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Etang du Korong",
+   "code_roe": "ROE24723",
+   "cours_eau": "Kerjean",
+   "commune": "Glomel",
+   "lat": 48.2198,
+   "lon": -3.3858,
+   "hauteur_chute_m": 16.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": []
+  },
+  {
+   "nom": "Barrage de Bosméléac",
+   "code_roe": "ROE44071",
+   "cours_eau": "Oust",
+   "commune": "Merléac",
+   "lat": 48.3001,
+   "lon": -2.9019,
+   "hauteur_chute_m": 14.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Transports et soutien de navigation",
+    "Suivi technique et scientifique (débit, température)"
+   ]
+  },
+  {
+   "nom": "Barrage du Bois Joli",
+   "code_roe": "ROE58447",
+   "cours_eau": "Frémur",
+   "commune": null,
+   "lat": 48.5731,
+   "lon": -2.0947,
+   "hauteur_chute_m": 13.5,
+   "hauteur_ouvrage_m": 17.0,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Suivi technique et scientifique (débit, température)",
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Barrage de la Ville Hatte",
+   "code_roe": "ROE25419",
+   "cours_eau": "Arguenon",
+   "commune": "Val-d'Arguenon",
+   "lat": 48.491,
+   "lon": -2.2973,
+   "hauteur_chute_m": 13.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Etang de Châtelaudren",
+   "code_roe": "ROE22761",
+   "cours_eau": "Leff",
+   "commune": "Châtelaudren-Plouagat",
+   "lat": 48.541,
+   "lon": -2.9698,
+   "hauteur_chute_m": 9.6,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Energie et hydroélectricité"
+   ]
+  },
+  {
+   "nom": "Barrage de Kernéhuel",
+   "code_roe": "ROE20783",
+   "cours_eau": "Blavet",
+   "commune": "Lanrivain",
+   "lat": 48.3472,
+   "lon": -3.2521,
+   "hauteur_chute_m": 9.3,
+   "hauteur_ouvrage_m": 10.0,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Etang du Guébriand",
+   "code_roe": "ROE25334",
+   "cours_eau": "Guébriand",
+   "commune": "Val-d'Arguenon",
+   "lat": 48.5281,
+   "lon": -2.2882,
+   "hauteur_chute_m": 7.0,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": []
+  },
+  {
+   "nom": "Etang de Jugon",
+   "code_roe": "ROE25467",
+   "cours_eau": "Rosette",
+   "commune": "Jugon-les-Lacs",
+   "lat": 48.4069,
+   "lon": -2.3208,
+   "hauteur_chute_m": 5.3,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Loisirs et sports aquatiques"
+   ]
+  },
+  {
+   "nom": "Barrage de la Vallée verte",
+   "code_roe": "ROE19740",
+   "cours_eau": "Guervilly",
+   "commune": "Callac",
+   "lat": 48.3999,
+   "lon": -3.4362,
+   "hauteur_chute_m": 5.0,
+   "hauteur_ouvrage_m": 8.6,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Loisirs et sports aquatiques"
+   ]
+  },
+  {
+   "nom": "Barrage de l'Etang du Guic (Trogoarédec)",
+   "code_roe": "ROE22915",
+   "cours_eau": "Guic",
+   "commune": "Plougras",
+   "lat": 48.5211,
+   "lon": -3.564,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": [
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Etang du Quélénnec",
+   "code_roe": "ROE28042",
+   "cours_eau": null,
+   "commune": "Saint-Gildas",
+   "lat": 48.4394,
+   "lon": -3.0195,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Loisirs et sports aquatiques"
+   ]
+  },
+  {
+   "nom": "Barrage du Légué",
+   "code_roe": "ROE33022",
+   "cours_eau": "Gouët",
+   "commune": "Saint-Brieuc",
+   "lat": 48.5271,
+   "lon": -2.7382,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Transports et soutien de navigation"
+   ]
+  },
+  {
+   "nom": "Barrage des Ponts Neufs",
+   "code_roe": "ROE38459",
+   "cours_eau": "Gouessant",
+   "commune": "Hillion",
+   "lat": 48.506,
+   "lon": -2.6133,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Energie et hydroélectricité"
+   ]
+  },
+  {
+   "nom": "Plan d'eau de Saint Trimoël",
+   "code_roe": "ROE39478",
+   "cours_eau": "Gouessant",
+   "commune": "Saint-Trimoël",
+   "lat": 48.3873,
+   "lon": -2.5248,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "De 5m à inférieure à 10m",
+   "usages": [
+    "Alimentation en eau potable"
+   ]
+  },
+  {
+   "nom": "Barrage de Pont Rolland",
+   "code_roe": "ROE59736",
+   "cours_eau": "Gouessant",
+   "commune": "Lamballe-Armor",
+   "lat": 48.5181,
+   "lon": -2.6201,
+   "hauteur_chute_m": null,
+   "hauteur_ouvrage_m": null,
+   "classe_chute": "Supérieure ou égale à 10m",
+   "usages": []
+  }
+ ]
+}

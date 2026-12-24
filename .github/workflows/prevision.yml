@@ -1,0 +1,100 @@
+name: Prévision des crues demain et après-demain (calcul quotidien)
+# Chaque matin, prévision émise AUJOURD'HUI pour DEMAIN et APRÈS-DEMAIN
+# (ml/prevision_du_jour.py → data/prevision_j0.json, outil get_prevision) :
+# débits d'hier (élaborés ou estimés en temps réel), pluies, sols, pluie,
+# pression et vent prévus, marée ; modèle appris sur tout l'historique.
+# Les pluies Météo-France de l'avant-veille sont publiées vers 07 h UTC, d'où
+# le calcul lancé par Vercel dès 07:05 UTC, avec un second passage à 08:05 UTC
+# (utile seulement si le premier a manqué ou est parti avant ces pluies). Ce
+# planning GitHub, souvent en retard de plusieurs heures, reste en secours ; la
+# garde évite de refaire un calcul complet. Le fichier est validé
+# par les tests puis publié ; un échec n'écrit rien et ouvre un ticket : le
+# connecteur signale de lui-même un calcul ancien.
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  # Tâche Vercel (api/declencher, vercel.json) : lancement « automatique »,
+  # soumis à la garde comme le planning GitHub ; un lancement manuel calcule toujours.
+  workflow_dispatch:
+    inputs:
+      automatique:
+        description: "Lancement automatique (tâche Vercel) : ne rien faire si le calcul du jour est déjà publié"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: prevision-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  garde:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    # Planning GitHub (souvent en retard de plusieurs heures) ou tâche Vercel :
+    # pas de calcul avant 07 h UTC, ni deux fois le même jour sauf si le premier
+    # est parti sans les dernières pluies mesurées (scripts/garde-calcul.js).
+    runs-on: ubuntu-latest
+    outputs:
+      faire: ${{ steps.garde.outputs.faire }}
+    steps:
+      # Dernier état de la branche (pas le commit du déclenchement) : un calcul
+      # publié entre-temps par l'autre lancement doit être vu.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: garde
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatique }}" != "true" ]; then
+            echo "Lancement manuel : calcul." && echo "faire=true" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/garde-calcul.js data/prevision_j0.json
+          fi
+  prevision:
+    needs: garde
+    if: needs.garde.outputs.faire == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r ml/requirements.txt
+      - name: Prévision du jour
+        working-directory: ml
+        run: python prevision_du_jour.py
+      - name: Suivi (prévision du matin gardée, prévisions passées comparées aux mesures)
+        continue-on-error: true
+        working-directory: ml
+        run: python suivi_previsions.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tests
+        run: npm test
+      - name: Publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prevision_j0.json ml/suivi
+          git diff --cached --quiet && { echo "Rien à publier."; exit 0; }
+          git commit -m "Prévision demain / après-demain du $(date -u +%F)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+      - name: Ticket en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titre="Prévision demain / après-demain en échec"
+          lien="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Nouvel échec : $lien"
+          else
+            gh issue create --title "$titre" --body "Le calcul quotidien a échoué : $lien. Le connecteur sert le dernier calcul réussi et le signale comme ancien."
+          fi

@@ -1,0 +1,621 @@
+{
+ "_lisez_moi": "Format réel du service previsions.json de Vigicrues (relevé sur Blois K447001001 le 10/12/2026 : clés, commentaire du SPC, pas horaire) ; valeurs fictives d'une crue à St-Julien pour les tests.",
+ "H": {
+  "Simul": {
+   "CdStationHydro": "J151301001",
+   "LbStationHydro": "St-Julien [La Saudraie]",
+   "Link": "services/station.json?CdStationHydro=J151301001",
+   "GrdSimul": "H",
+   "DtProdSimul": "2026-12-10T05:30:00+00:00",
+   "CommentSimul": "Date de production 09/12/2026 08:58 - Comment lire les courbes de prévision (tendances) : la tendance basse a 9 chances sur 10 d'être dépassée ; la tendance centrale a 5 chances sur 10 d'être dépassée ; la tendance haute a 1 chance sur 10 d'être dépassée. Cela signifie notamment que les observations peuvent se situer en dehors de l'intervalle de prévision (en moyenne dans 20% du temps).",
+   "Prevs": [
+    {
+     "DtPrev": "2026-12-10T00:00:00+00:00",
+     "ResMinPrev": 0.68,
+     "ResMoyPrev": 0.8,
+     "ResMaxPrev": 0.96
+    },
+    {
+     "DtPrev": "2026-12-10T01:00:00+00:00",
+     "ResMinPrev": 0.72,
+     "ResMoyPrev": 0.85,
+     "ResMaxPrev": 1.02
+    },
+    {
+     "DtPrev": "2026-12-10T02:00:00+00:00",
+     "ResMinPrev": 0.77,
+     "ResMoyPrev": 0.9,
+     "ResMaxPrev": 1.08
+    },
+    {
+     "DtPrev": "2026-12-10T03:00:00+00:00",
+     "ResMinPrev": 0.81,
+     "ResMoyPrev": 0.95,
+     "ResMaxPrev": 1.14
+    },
+    {
+     "DtPrev": "2026-12-10T04:00:00+00:00",
+     "ResMinPrev": 0.85,
+     "ResMoyPrev": 1.0,
+     "ResMaxPrev": 1.2
+    },
+    {
+     "DtPrev": "2026-12-10T05:00:00+00:00",
+     "ResMinPrev": 0.89,
+     "ResMoyPrev": 1.05,
+     "ResMaxPrev": 1.26
+    },
+    {
+     "DtPrev": "2026-12-10T06:00:00+00:00",
+     "ResMinPrev": 0.94,
+     "ResMoyPrev": 1.1,
+     "ResMaxPrev": 1.32
+    },
+    {
+     "DtPrev": "2026-12-10T07:00:00+00:00",
+     "ResMinPrev": 0.98,
+     "ResMoyPrev": 1.15,
+     "ResMaxPrev": 1.38
+    },
+    {
+     "DtPrev": "2026-12-10T08:00:00+00:00",
+     "ResMinPrev": 1.02,
+     "ResMoyPrev": 1.2,
+     "ResMaxPrev": 1.44
+    },
+    {
+     "DtPrev": "2026-12-10T09:00:00+00:00",
+     "ResMinPrev": 1.06,
+     "ResMoyPrev": 1.25,
+     "ResMaxPrev": 1.5
+    },
+    {
+     "DtPrev": "2026-12-10T10:00:00+00:00",
+     "ResMinPrev": 1.1,
+     "ResMoyPrev": 1.3,
+     "ResMaxPrev": 1.56
+    },
+    {
+     "DtPrev": "2026-12-10T11:00:00+00:00",
+     "ResMinPrev": 1.15,
+     "ResMoyPrev": 1.35,
+     "ResMaxPrev": 1.62
+    },
+    {
+     "DtPrev": "2026-12-10T12:00:00+00:00",
+     "ResMinPrev": 1.19,
+     "ResMoyPrev": 1.4,
+     "ResMaxPrev": 1.68
+    },
+    {
+     "DtPrev": "2026-12-10T13:00:00+00:00",
+     "ResMinPrev": 1.23,
+     "ResMoyPrev": 1.45,
+     "ResMaxPrev": 1.74
+    },
+    {
+     "DtPrev": "2026-12-10T14:00:00+00:00",
+     "ResMinPrev": 1.27,
+     "ResMoyPrev": 1.5,
+     "ResMaxPrev": 1.8
+    },
+    {
+     "DtPrev": "2026-12-10T15:00:00+00:00",
+     "ResMinPrev": 1.32,
+     "ResMoyPrev": 1.55,
+     "ResMaxPrev": 1.86
+    },
+    {
+     "DtPrev": "2026-12-10T16:00:00+00:00",
+     "ResMinPrev": 1.36,
+     "ResMoyPrev": 1.6,
+     "ResMaxPrev": 1.92
+    },
+    {
+     "DtPrev": "2026-12-10T17:00:00+00:00",
+     "ResMinPrev": 1.4,
+     "ResMoyPrev": 1.65,
+     "ResMaxPrev": 1.98
+    },
+    {
+     "DtPrev": "2026-12-10T18:00:00+00:00",
+     "ResMinPrev": 1.44,
+     "ResMoyPrev": 1.7,
+     "ResMaxPrev": 2.04
+    },
+    {
+     "DtPrev": "2026-12-10T19:00:00+00:00",
+     "ResMinPrev": 1.49,
+     "ResMoyPrev": 1.75,
+     "ResMaxPrev": 2.1
+    },
+    {
+     "DtPrev": "2026-12-10T20:00:00+00:00",
+     "ResMinPrev": 1.53,
+     "ResMoyPrev": 1.8,
+     "ResMaxPrev": 2.16
+    },
+    {
+     "DtPrev": "2026-12-10T21:00:00+00:00",
+     "ResMinPrev": 1.57,
+     "ResMoyPrev": 1.85,
+     "ResMaxPrev": 2.22
+    },
+    {
+     "DtPrev": "2026-12-10T22:00:00+00:00",
+     "ResMinPrev": 1.61,
+     "ResMoyPrev": 1.9,
+     "ResMaxPrev": 2.28
+    },
+    {
+     "DtPrev": "2026-12-10T23:00:00+00:00",
+     "ResMinPrev": 1.66,
+     "ResMoyPrev": 1.95,
+     "ResMaxPrev": 2.34
+    },
+    {
+     "DtPrev": "2026-12-11T00:00:00+00:00",
+     "ResMinPrev": 1.7,
+     "ResMoyPrev": 2.0,
+     "ResMaxPrev": 2.4
+    },
+    {
+     "DtPrev": "2026-12-11T01:00:00+00:00",
+     "ResMinPrev": 1.74,
+     "ResMoyPrev": 2.05,
+     "ResMaxPrev": 2.46
+    },
+    {
+     "DtPrev": "2026-12-11T02:00:00+00:00",
+     "ResMinPrev": 1.78,
+     "ResMoyPrev": 2.1,
+     "ResMaxPrev": 2.52
+    },
+    {
+     "DtPrev": "2026-12-11T03:00:00+00:00",
+     "ResMinPrev": 1.83,
+     "ResMoyPrev": 2.15,
+     "ResMaxPrev": 2.58
+    },
+    {
+     "DtPrev": "2026-12-11T04:00:00+00:00",
+     "ResMinPrev": 1.87,
+     "ResMoyPrev": 2.2,
+     "ResMaxPrev": 2.64
+    },
+    {
+     "DtPrev": "2026-12-11T05:00:00+00:00",
+     "ResMinPrev": 1.91,
+     "ResMoyPrev": 2.25,
+     "ResMaxPrev": 2.7
+    },
+    {
+     "DtPrev": "2026-12-11T06:00:00+00:00",
+     "ResMinPrev": 1.95,
+     "ResMoyPrev": 2.3,
+     "ResMaxPrev": 2.76
+    },
+    {
+     "DtPrev": "2026-12-11T07:00:00+00:00",
+     "ResMinPrev": 1.91,
+     "ResMoyPrev": 2.25,
+     "ResMaxPrev": 2.7
+    },
+    {
+     "DtPrev": "2026-12-11T08:00:00+00:00",
+     "ResMinPrev": 1.87,
+     "ResMoyPrev": 2.2,
+     "ResMaxPrev": 2.64
+    },
+    {
+     "DtPrev": "2026-12-11T09:00:00+00:00",
+     "ResMinPrev": 1.83,
+     "ResMoyPrev": 2.15,
+     "ResMaxPrev": 2.58
+    },
+    {
+     "DtPrev": "2026-12-11T10:00:00+00:00",
+     "ResMinPrev": 1.78,
+     "ResMoyPrev": 2.1,
+     "ResMaxPrev": 2.52
+    },
+    {
+     "DtPrev": "2026-12-11T11:00:00+00:00",
+     "ResMinPrev": 1.74,
+     "ResMoyPrev": 2.05,
+     "ResMaxPrev": 2.46
+    },
+    {
+     "DtPrev": "2026-12-11T12:00:00+00:00",
+     "ResMinPrev": 1.7,
+     "ResMoyPrev": 2.0,
+     "ResMaxPrev": 2.4
+    },
+    {
+     "DtPrev": "2026-12-11T13:00:00+00:00",
+     "ResMinPrev": 1.66,
+     "ResMoyPrev": 1.95,
+     "ResMaxPrev": 2.34
+    },
+    {
+     "DtPrev": "2026-12-11T14:00:00+00:00",
+     "ResMinPrev": 1.61,
+     "ResMoyPrev": 1.9,
+     "ResMaxPrev": 2.28
+    },
+    {
+     "DtPrev": "2026-12-11T15:00:00+00:00",
+     "ResMinPrev": 1.57,
+     "ResMoyPrev": 1.85,
+     "ResMaxPrev": 2.22
+    },
+    {
+     "DtPrev": "2026-12-11T16:00:00+00:00",
+     "ResMinPrev": 1.53,
+     "ResMoyPrev": 1.8,
+     "ResMaxPrev": 2.16
+    },
+    {
+     "DtPrev": "2026-12-11T17:00:00+00:00",
+     "ResMinPrev": 1.49,
+     "ResMoyPrev": 1.75,
+     "ResMaxPrev": 2.1
+    },
+    {
+     "DtPrev": "2026-12-11T18:00:00+00:00",
+     "ResMinPrev": 1.44,
+     "ResMoyPrev": 1.7,
+     "ResMaxPrev": 2.04
+    },
+    {
+     "DtPrev": "2026-12-11T19:00:00+00:00",
+     "ResMinPrev": 1.4,
+     "ResMoyPrev": 1.65,
+     "ResMaxPrev": 1.98
+    },
+    {
+     "DtPrev": "2026-12-11T20:00:00+00:00",
+     "ResMinPrev": 1.36,
+     "ResMoyPrev": 1.6,
+     "ResMaxPrev": 1.92
+    },
+    {
+     "DtPrev": "2026-12-11T21:00:00+00:00",
+     "ResMinPrev": 1.32,
+     "ResMoyPrev": 1.55,
+     "ResMaxPrev": 1.86
+    },
+    {
+     "DtPrev": "2026-12-11T22:00:00+00:00",
+     "ResMinPrev": 1.27,
+     "ResMoyPrev": 1.5,
+     "ResMaxPrev": 1.8
+    },
+    {
+     "DtPrev": "2026-12-11T23:00:00+00:00",
+     "ResMinPrev": 1.23,
+     "ResMoyPrev": 1.45,
+     "ResMaxPrev": 1.74
+    }
+   ]
+  },
+  "VersionFlux": "Beta 0.4f"
+ },
+ "Q": {
+  "Simul": {
+   "CdStationHydro": "J151301001",
+   "LbStationHydro": "St-Julien [La Saudraie]",
+   "Link": "services/station.json?CdStationHydro=J151301001",
+   "GrdSimul": "Q",
+   "DtProdSimul": "2026-12-10T05:30:00+00:00",
+   "CommentSimul": "Date de production 09/12/2026 08:58 - Comment lire les courbes de prévision (tendances) : la tendance basse a 9 chances sur 10 d'être dépassée ; la tendance centrale a 5 chances sur 10 d'être dépassée ; la tendance haute a 1 chance sur 10 d'être dépassée. Cela signifie notamment que les observations peuvent se situer en dehors de l'intervalle de prévision (en moyenne dans 20% du temps).",
+   "Prevs": [
+    {
+     "DtPrev": "2026-12-10T00:00:00+00:00",
+     "ResMinPrev": 2.55,
+     "ResMoyPrev": 3.0,
+     "ResMaxPrev": 3.6
+    },
+    {
+     "DtPrev": "2026-12-10T01:00:00+00:00",
+     "ResMinPrev": 2.89,
+     "ResMoyPrev": 3.4,
+     "ResMaxPrev": 4.08
+    },
+    {
+     "DtPrev": "2026-12-10T02:00:00+00:00",
+     "ResMinPrev": 3.23,
+     "ResMoyPrev": 3.8,
+     "ResMaxPrev": 4.56
+    },
+    {
+     "DtPrev": "2026-12-10T03:00:00+00:00",
+     "ResMinPrev": 3.57,
+     "ResMoyPrev": 4.2,
+     "ResMaxPrev": 5.04
+    },
+    {
+     "DtPrev": "2026-12-10T04:00:00+00:00",
+     "ResMinPrev": 3.91,
+     "ResMoyPrev": 4.6,
+     "ResMaxPrev": 5.52
+    },
+    {
+     "DtPrev": "2026-12-10T05:00:00+00:00",
+     "ResMinPrev": 4.25,
+     "ResMoyPrev": 5.0,
+     "ResMaxPrev": 6.0
+    },
+    {
+     "DtPrev": "2026-12-10T06:00:00+00:00",
+     "ResMinPrev": 4.59,
+     "ResMoyPrev": 5.4,
+     "ResMaxPrev": 6.48
+    },
+    {
+     "DtPrev": "2026-12-10T07:00:00+00:00",
+     "ResMinPrev": 4.93,
+     "ResMoyPrev": 5.8,
+     "ResMaxPrev": 6.96
+    },
+    {
+     "DtPrev": "2026-12-10T08:00:00+00:00",
+     "ResMinPrev": 5.27,
+     "ResMoyPrev": 6.2,
+     "ResMaxPrev": 7.44
+    },
+    {
+     "DtPrev": "2026-12-10T09:00:00+00:00",
+     "ResMinPrev": 5.61,
+     "ResMoyPrev": 6.6,
+     "ResMaxPrev": 7.92
+    },
+    {
+     "DtPrev": "2026-12-10T10:00:00+00:00",
+     "ResMinPrev": 5.95,
+     "ResMoyPrev": 7.0,
+     "ResMaxPrev": 8.4
+    },
+    {
+     "DtPrev": "2026-12-10T11:00:00+00:00",
+     "ResMinPrev": 6.29,
+     "ResMoyPrev": 7.4,
+     "ResMaxPrev": 8.88
+    },
+    {
+     "DtPrev": "2026-12-10T12:00:00+00:00",
+     "ResMinPrev": 6.63,
+     "ResMoyPrev": 7.8,
+     "ResMaxPrev": 9.36
+    },
+    {
+     "DtPrev": "2026-12-10T13:00:00+00:00",
+     "ResMinPrev": 6.97,
+     "ResMoyPrev": 8.2,
+     "ResMaxPrev": 9.84
+    },
+    {
+     "DtPrev": "2026-12-10T14:00:00+00:00",
+     "ResMinPrev": 7.31,
+     "ResMoyPrev": 8.6,
+     "ResMaxPrev": 10.32
+    },
+    {
+     "DtPrev": "2026-12-10T15:00:00+00:00",
+     "ResMinPrev": 7.65,
+     "ResMoyPrev": 9.0,
+     "ResMaxPrev": 10.8
+    },
+    {
+     "DtPrev": "2026-12-10T16:00:00+00:00",
+     "ResMinPrev": 7.99,
+     "ResMoyPrev": 9.4,
+     "ResMaxPrev": 11.28
+    },
+    {
+     "DtPrev": "2026-12-10T17:00:00+00:00",
+     "ResMinPrev": 8.33,
+     "ResMoyPrev": 9.8,
+     "ResMaxPrev": 11.76
+    },
+    {
+     "DtPrev": "2026-12-10T18:00:00+00:00",
+     "ResMinPrev": 8.67,
+     "ResMoyPrev": 10.2,
+     "ResMaxPrev": 12.24
+    },
+    {
+     "DtPrev": "2026-12-10T19:00:00+00:00",
+     "ResMinPrev": 9.01,
+     "ResMoyPrev": 10.6,
+     "ResMaxPrev": 12.72
+    },
+    {
+     "DtPrev": "2026-12-10T20:00:00+00:00",
+     "ResMinPrev": 9.35,
+     "ResMoyPrev": 11.0,
+     "ResMaxPrev": 13.2
+    },
+    {
+     "DtPrev": "2026-12-10T21:00:00+00:00",
+     "ResMinPrev": 9.69,
+     "ResMoyPrev": 11.4,
+     "ResMaxPrev": 13.68
+    },
+    {
+     "DtPrev": "2026-12-10T22:00:00+00:00",
+     "ResMinPrev": 10.03,
+     "ResMoyPrev": 11.8,
+     "ResMaxPrev": 14.16
+    },
+    {
+     "DtPrev": "2026-12-10T23:00:00+00:00",
+     "ResMinPrev": 10.37,
+     "ResMoyPrev": 12.2,
+     "ResMaxPrev": 14.64
+    },
+    {
+     "DtPrev": "2026-12-11T00:00:00+00:00",
+     "ResMinPrev": 10.71,
+     "ResMoyPrev": 12.6,
+     "ResMaxPrev": 15.12
+    },
+    {
+     "DtPrev": "2026-12-11T01:00:00+00:00",
+     "ResMinPrev": 11.05,
+     "ResMoyPrev": 13.0,
+     "ResMaxPrev": 15.6
+    },
+    {
+     "DtPrev": "2026-12-11T02:00:00+00:00",
+     "ResMinPrev": 11.39,
+     "ResMoyPrev": 13.4,
+     "ResMaxPrev": 16.08
+    },
+    {
+     "DtPrev": "2026-12-11T03:00:00+00:00",
+     "ResMinPrev": 11.73,
+     "ResMoyPrev": 13.8,
+     "ResMaxPrev": 16.56
+    },
+    {
+     "DtPrev": "2026-12-11T04:00:00+00:00",
+     "ResMinPrev": 12.07,
+     "ResMoyPrev": 14.2,
+     "ResMaxPrev": 17.04
+    },
+    {
+     "DtPrev": "2026-12-11T05:00:00+00:00",
+     "ResMinPrev": 12.41,
+     "ResMoyPrev": 14.6,
+     "ResMaxPrev": 17.52
+    },
+    {
+     "DtPrev": "2026-12-11T06:00:00+00:00",
+     "ResMinPrev": 12.75,
+     "ResMoyPrev": 15.0,
+     "ResMaxPrev": 18.0
+    },
+    {
+     "DtPrev": "2026-12-11T07:00:00+00:00",
+     "ResMinPrev": 12.41,
+     "ResMoyPrev": 14.6,
+     "ResMaxPrev": 17.52
+    },
+    {
+     "DtPrev": "2026-12-11T08:00:00+00:00",
+     "ResMinPrev": 12.07,
+     "ResMoyPrev": 14.2,
+     "ResMaxPrev": 17.04
+    },
+    {
+     "DtPrev": "2026-12-11T09:00:00+00:00",
+     "ResMinPrev": 11.73,
+     "ResMoyPrev": 13.8,
+     "ResMaxPrev": 16.56
+    },
+    {
+     "DtPrev": "2026-12-11T10:00:00+00:00",
+     "ResMinPrev": 11.39,
+     "ResMoyPrev": 13.4,
+     "ResMaxPrev": 16.08
+    },
+    {
+     "DtPrev": "2026-12-11T11:00:00+00:00",
+     "ResMinPrev": 11.05,
+     "ResMoyPrev": 13.0,
+     "ResMaxPrev": 15.6
+    },
+    {
+     "DtPrev": "2026-12-11T12:00:00+00:00",
+     "ResMinPrev": 10.71,
+     "ResMoyPrev": 12.6,
+     "ResMaxPrev": 15.12
+    },
+    {
+     "DtPrev": "2026-12-11T13:00:00+00:00",
+     "ResMinPrev": 10.37,
+     "ResMoyPrev": 12.2,
+     "ResMaxPrev": 14.64
+    },
+    {
+     "DtPrev": "2026-12-11T14:00:00+00:00",
+     "ResMinPrev": 10.03,
+     "ResMoyPrev": 11.8,
+     "ResMaxPrev": 14.16
+    },
+    {
+     "DtPrev": "2026-12-11T15:00:00+00:00",
+     "ResMinPrev": 9.69,
+     "ResMoyPrev": 11.4,
+     "ResMaxPrev": 13.68
+    },
+    {
+     "DtPrev": "2026-12-11T16:00:00+00:00",
+     "ResMinPrev": 9.35,
+     "ResMoyPrev": 11.0,
+     "ResMaxPrev": 13.2
+    },
+    {
+     "DtPrev": "2026-12-11T17:00:00+00:00",
+     "ResMinPrev": 9.01,
+     "ResMoyPrev": 10.6,
+     "ResMaxPrev": 12.72
+    },
+    {
+     "DtPrev": "2026-12-11T18:00:00+00:00",
+     "ResMinPrev": 8.67,
+     "ResMoyPrev": 10.2,
+     "ResMaxPrev": 12.24
+    },
+    {
+     "DtPrev": "2026-12-11T19:00:00+00:00",
+     "ResMinPrev": 8.33,
+     "ResMoyPrev": 9.8,
+     "ResMaxPrev": 11.76
+    },
+    {
+     "DtPrev": "2026-12-11T20:00:00+00:00",
+     "ResMinPrev": 7.99,
+     "ResMoyPrev": 9.4,
+     "ResMaxPrev": 11.28
+    },
+    {
+     "DtPrev": "2026-12-11T21:00:00+00:00",
+     "ResMinPrev": 7.65,
+     "ResMoyPrev": 9.0,
+     "ResMaxPrev": 10.8
+    },
+    {
+     "DtPrev": "2026-12-11T22:00:00+00:00",
+     "ResMinPrev": 7.31,
+     "ResMoyPrev": 8.6,
+     "ResMaxPrev": 10.32
+    },
+    {
+     "DtPrev": "2026-12-11T23:00:00+00:00",
+     "ResMinPrev": 6.97,
+     "ResMoyPrev": 8.2,
+     "ResMaxPrev": 9.84
+    }
+   ]
+  },
+  "VersionFlux": "Beta 0.4f"
+ },
+ "vide": {
+  "Simul": {
+   "CdStationHydro": "J151301001",
+   "LbStationHydro": "St-Julien [La Saudraie]",
+   "Link": "services/station.json?CdStationHydro=J151301001",
+   "GrdSimul": "H",
+   "DtProdSimul": [],
+   "CommentSimul": "",
+   "Prevs": []
+  },
+  "VersionFlux": "Beta 0.4f"
+ },
+ "pas_station_prevision": {
+  "error_msg": "Cette station n'est pas une station de prévisions",
+  "code": 400
+ }
+}

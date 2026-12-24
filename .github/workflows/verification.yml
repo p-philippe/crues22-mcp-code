@@ -1,0 +1,73 @@
+name: Vérification quotidienne du connecteur
+# Chaque matin, après le calcul de la prévision (07:05 UTC, au plus tard 08:17) :
+#  - tests du code ;
+#  - chaque outil appelé sur les vraies sources (test/smoke.js) ;
+#  - connecteur en ligne comparé au code et interrogé comme un client
+#    (scripts/verif-production.js).
+# Un échec ouvre (ou complète) le ticket « Vérification quotidienne en échec » ;
+# un passage réussi le ferme. 
+on:
+  schedule:
+    - cron: '43 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: verification
+  cancel-in-progress: false
+jobs:
+  verifier:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tests du code
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee tests.log
+      - name: Outils sur les vraies sources
+        id: smoke
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          node test/smoke.js 2>&1 | tee smoke.log
+      - name: Connecteur en ligne
+        id: production
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          node scripts/verif-production.js 2>&1 | tee production.log
+      - name: Ticket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.tests.outcome }}
+          SMOKE: ${{ steps.smoke.outcome }}
+          PRODUCTION: ${{ steps.production.outcome }}
+        run: |
+          titre="Vérification quotidienne en échec"
+          lien="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number')
+          if [ "$TESTS" = success ] && [ "$SMOKE" = success ] && [ "$PRODUCTION" = success ]; then
+            if [ -n "$n" ]; then gh issue close "$n" --comment "Vérification de nouveau réussie : $lien"; fi
+            exit 0
+          fi
+          {
+            echo "Vérification du $(date -u +%F) : $lien"
+            echo
+            echo "- Tests du code : $TESTS"
+            echo "- Outils sur les vraies sources : $SMOKE"
+            echo "- Connecteur en ligne : $PRODUCTION"
+            echo
+            echo '```'
+            grep -h -E '^(✗|not ok|# fail|[0-9]+ écart|- )' tests.log smoke.log production.log | head -40
+            echo '```'
+          } > corps.md
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file corps.md; else gh issue create --title "$titre" --body-file corps.md; fi
+          exit 1

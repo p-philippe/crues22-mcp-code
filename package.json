@@ -1,0 +1,18 @@
+{
+  "name": "crues22-mcp",
+  "private": true,
+  "version": "1.18.1",
+  "description": "MCP lecture seule — vigilance crues Côtes-d'Armor",
+  "license": "EUPL-1.2",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "smoke": "node test/smoke.js",
+    "referentiels": "node scripts/sync-referentiels.js",
+    "enjeux": "node scripts/sync-enjeux.js",
+    "plans": "node scripts/sync-plans-prevention.js"
+  }
+}
