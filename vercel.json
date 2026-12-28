@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "case \"$VERCEL_ENV:$VERCEL_GIT_COMMIT_MESSAGE\" in *\"[archive-vigicrues]\"*) exit 0;; *\"[apercu]\"*) exit 1;; preview:*) exit 0;; *) exit 1;; esac",
   "regions": [
     "cdg1"
   ],
@@ -6,6 +7,10 @@
     {
       "source": "/stations.json",
       "destination": "/api/stations"
+    },
+    {
+      "source": "/pluie-mf.json",
+      "destination": "/api/pluie-mf"
     },
     {
       "source": "/mcp",
@@ -29,6 +34,151 @@
     },
     "verification": {
       "schedule": "43 9 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-00": {
+      "schedule": "25 0 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-01": {
+      "schedule": "25 1 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-02": {
+      "schedule": "25 2 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-03": {
+      "schedule": "25 3 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-04": {
+      "schedule": "25 4 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-05": {
+      "schedule": "25 5 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-06": {
+      "schedule": "25 6 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-07": {
+      "schedule": "25 7 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-08": {
+      "schedule": "25 8 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-09": {
+      "schedule": "25 9 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-10": {
+      "schedule": "25 10 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-11": {
+      "schedule": "25 11 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-12": {
+      "schedule": "25 12 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-13": {
+      "schedule": "25 13 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-14": {
+      "schedule": "25 14 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-15": {
+      "schedule": "25 15 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-16": {
+      "schedule": "25 16 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-17": {
+      "schedule": "25 17 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-18": {
+      "schedule": "25 18 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-19": {
+      "schedule": "25 19 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-20": {
+      "schedule": "25 20 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-21": {
+      "schedule": "25 21 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-22": {
+      "schedule": "25 22 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-23": {
+      "schedule": "25 23 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "archive-vigicrues-mesures": {
+      "schedule": "35 4 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "pluie-mf-03": {
+      "schedule": "50 3 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "pluie-mf-09": {
+      "schedule": "50 9 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "pluie-mf-15": {
+      "schedule": "50 15 * * *",
+      "path": "/api/declencher",
+      "requestMethod": "GET"
+    },
+    "pluie-mf-21": {
+      "schedule": "50 21 * * *",
       "path": "/api/declencher",
       "requestMethod": "GET"
     }

@@ -1,0 +1,67 @@
+name: Pluie prévue Météo-France (secours d'Open-Meteo)
+# Quatre fois par jour, après les calculs AROME et ARPEGE de 00, 06, 12 et
+# 18 h UTC : pluie de chaque heure lue en direct chez Météo-France (« Données
+# PNT », data.gouv.fr) aux points des bassins et des secteurs météo
+# (ml/pluie_prevue_mf.py → data/pluie_prevue_mf.json). Le connecteur ne s'en
+# sert que si Open-Meteo refuse ou ne répond pas (lib/pluie_prevue_mf.js).
+# Lancé par les tâches Vercel (api/declencher) ; ce planning GitHub, souvent en
+# retard, reste en secours. Publication sur main : Vercel redéploie le
+# connecteur avec le nouveau relevé. Un échec n'écrit rien : le relevé
+# précédent reste servi tant qu'il a moins de 18 h.
+on:
+  schedule:
+    - cron: '20 4,10,16,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: pluie-mf
+  cancel-in-progress: false
+jobs:
+  pluie:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy eccodes requests
+      - name: Pluie prévue AROME puis ARPEGE aux points utiles
+        working-directory: ml
+        run: python pluie_prevue_mf.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tests
+        run: npm test
+      - name: Publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pluie_prevue_mf.json
+          git diff --cached --quiet && { echo "Rien de nouveau."; exit 0; }
+          git commit -m "Pluie prévue Météo-France du $(date -u '+%F %H:%M') UTC (secours d'Open-Meteo)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+      - name: Ticket en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titre="Pluie prévue Météo-France (secours) en échec"
+          lien="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Nouvel échec : $lien"
+          else
+            gh issue create --title "$titre" --body "La lecture de la pluie prévue chez Météo-France a échoué : $lien. Le connecteur garde le relevé précédent comme secours tant qu'il a moins de 18 h ; Open-Meteo reste la source principale."
+          fi

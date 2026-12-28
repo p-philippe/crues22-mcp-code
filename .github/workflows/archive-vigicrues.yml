@@ -1,0 +1,65 @@
+name: Archive des prévisions Vigicrues (comparaison avec le site et les mesures)
+# Vigicrues ne garde aucune archive publique de ses prévisions : on les relève.
+# La tâche Vercel horaire (api/declencher → lib/archive_vigicrues.js) lit les
+# prévisions Vigicrues des stations du 22 et, seulement quand une production
+# est récente, calcule la prévision horaire du site au même instant et lance
+# ce calcul avec les deux en entrée (donnees). Une fois par jour, sans entrée,
+# il lit les hauteurs mesurées (Hub'Eau) et refait le bilan.
+# Résultat : ml/suivi/vigicrues/ (scripts/archive-vigicrues.js). Les envois
+# portent [archive-vigicrues] : Vercel ne redéploie pas pour eux (vercel.json).
+on:
+  # Secours si les tâches Vercel manquent : mesures et bilan, chaque lundi.
+  schedule:
+    - cron: '50 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      donnees:
+        description: "Relevé compressé envoyé par le connecteur (vide : mesures et bilan seulement)"
+        type: string
+        default: ''
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: archive-vigicrues
+  cancel-in-progress: false
+jobs:
+  archive:
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: vars.TACHES_ACTIVES == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Archive, mesures et bilan
+        env:
+          DONNEES: ${{ inputs.donnees }}
+        run: node scripts/archive-vigicrues.js
+      - name: Publication
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ml/suivi/vigicrues
+          git diff --cached --quiet && { echo "Rien de nouveau."; exit 0; }
+          git commit -m "Archive Vigicrues du $(date -u '+%F %H:%M') UTC [archive-vigicrues]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 15))
+          done
+          exit 1
+      - name: Ticket en cas d'échec
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titre="Archive des prévisions Vigicrues en échec"
+          lien="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --state open --search "$titre in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body "Nouvel échec : $lien"
+          else
+            gh issue create --title "$titre" --body "L'archive des prévisions Vigicrues a échoué : $lien. Une production non archivée est perdue si elle n'est plus récente au prochain relevé."
+          fi

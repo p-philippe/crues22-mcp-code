@@ -4,8 +4,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { SECTEURS, conditionsLittoral, etatSol, lireMeteo, manquesMeteo, resoudreSecteur, resumeSecteur, solA, ventDeMer } from '../lib/meteo.js';
+import { METEO_COMMUNE, SECTEURS, conditionsLittoral, etatSol, lireMeteo, manquesMeteo, resoudreSecteur, resumeSecteur, solA, ventDeMer } from '../lib/meteo.js';
 import { CALAGE_PERROS, PORTS, concordance, extremaModele, lireMarees, parseExtrema, portDeduit } from '../lib/marees.js';
+import { MAREGRAPHE, lireMesuresShom, lireSurcoteShom, parseMesures, parseSurcote, resumeMesures, surcoteA } from '../lib/shom.js';
+import { POINTS_SHOM, lireModeleShom, lireValeurShom, modeleAPleineMer, picParabole, shomAPleineMer, urlShom } from '../lib/shom_modele.js';
 import { dateBulletin, lireBulletin } from '../lib/bulletin_spc.js';
 import { REPERES, aSurveiller, heurePremierSeuil } from '../lib/surveillance.js';
 import { PLANS, etablissementsDuPlan, fichePlan, merFacePlan, resoudrePlans, webcams } from '../lib/littoral.js';
@@ -89,10 +91,40 @@ test('météo : une pluie manquante n’est jamais lue comme 0 mm', () => {
   assert.equal(resume(vieille.map(() => 1), [0, 0, 0], vieille).pluie.prochaines_24h_mm, null);
 });
 
+test('lecture commune du site : reprise si elle a moins de 2 h, sinon Open-Meteo en direct', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+  t.after(() => lireMeteo.vider());
+  const { time } = serie(6 * 24, () => 0);
+  const zones = (mm) => SECTEURS.map(() => ({ hourly: { time, precipitation: time.map(() => mm) }, daily: {} }));
+  const il_y_a = (h) => new Date(NOW - h * H * 1000).toISOString();
+  const lire = async (commune) => {
+    lireMeteo.vider();
+    const directs = [];
+    t.mock.method(globalThis, 'fetch', async (url) => {
+      if (String(url) === METEO_COMMUNE) return commune ? Response.json(commune) : new Response('', { status: 502 });
+      directs.push(new URL(url).searchParams.get('hourly').startsWith('soil') ? 'sols' : 'pluie');
+      return Response.json(zones(2));
+    });
+    const m = await lireMeteo();
+    return { m, directs: directs.sort() };
+  };
+  const bonne = { lu_le: il_y_a(1), meteo: zones(1), sols_lus_le: il_y_a(1), sols: zones(1) };
+  const a = await lire(bonne);
+  assert.deepEqual(a.directs, []);
+  assert.equal(a.m.lu_le, bonne.lu_le, 'date de la lecture commune, pas celle de la question');
+  assert.equal(a.m.meteo[0].hourly.precipitation[0], 1);
+  assert.deepEqual((await lire({ ...bonne, sols: [], sols_lus_le: null })).directs, ['sols']);
+  assert.deepEqual((await lire({ ...bonne, lu_le: il_y_a(3), sols_lus_le: il_y_a(3) })).directs, ['pluie', 'sols']);
+  assert.deepEqual((await lire({ ...bonne, meteo: zones(1).slice(1) })).directs, ['pluie']);
+  const panne = await lire(null);
+  assert.deepEqual(panne.directs, ['pluie', 'sols']);
+  assert.equal(panne.m.lu_le, il_y_a(0));
+});
+
 test('sols en panne : la pluie reste donnée, le manque est dit partout', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: NOW });
-  for (const m of [lireMeteo, lireMarees]) m.vider();
-  t.after(() => { for (const m of [lireMeteo, lireMarees]) m.vider(); });
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider();
+  t.after(() => { for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider(); });
   t.mock.method(globalThis, 'fetch', async (url) => {
     const u = new URL(url);
     if (u.hostname !== 'api.open-meteo.com' || u.searchParams.get('hourly').startsWith('soil')) return new Response('', { status: 404 });
@@ -126,8 +158,8 @@ test('à surveiller : pluie sur sol très humide, forte pluie, cumul, mer, dépr
   const pm = (h, o) => ({ port: 'Perros-Guirec', a: new Date(NOW + h * H * 1000).toISOString(), cote_m_ngf: 5, ...o });
   const mer = aSurveiller({ secteurs: [], pleines_mers: [
     pm(-1, { coefficient: 110 }), // passée : ignorée
-    pm(3, { coefficient: 98, surcote_barometrique_cm: 5 }),
-    pm(15, { coefficient: 85, surcote_barometrique_cm: 12, pression_hpa: 1001 }),
+    pm(3, { coefficient: 98, surcote_cm: 5, surcote_source: 'pression' }),
+    pm(15, { coefficient: 85, surcote_cm: 12, surcote_source: 'pression', pression_hpa: 1001 }),
     pm(27, { coefficient: 60, rafale_kmh: 80, vent_de_mer: true }),
     pm(80, { coefficient: 115 }), // au-delà de 72 h
   ] }, NOW);
@@ -135,6 +167,10 @@ test('à surveiller : pluie sur sol très humide, forte pluie, cumul, mer, dépr
     [['grande_maree'], 'fort'],
     [['vives_eaux', 'basse_pression'], 'fort'],
   ], 'deux pleines mers au plus, les plus marquées');
+  // Même mer, pression haute : la surcote du Shom (vent compris) est signalée.
+  const [shom] = aSurveiller({ secteurs: [], pleines_mers: [pm(5, { coefficient: 60, surcote_cm: 45, surcote_source: 'shom', surcote_barometrique_cm: -3 })] }, NOW);
+  assert.deepEqual(shom.motifs, ['surcote']);
+  assert.match(shom.resume, /45 cm que la marée calculée \(prévision du Shom\)/);
   const creux = aSurveiller({ secteurs: [{ ...sec('E', [0], 50), pression: { min_72h_hpa: 990, a: '2026-12-22T06:00:00Z' } }], pleines_mers: [] }, NOW);
   assert.equal(creux[0].type, 'depression');
   assert.equal(REPERES.creusement_hpa, 995);
@@ -179,6 +215,64 @@ test('marées sans clé : modèle recalé sur le Shom (avance de 39 min, + 6,00 
   assert.equal(ext.find((e) => e.type === 'pleine_mer').hauteur_m, 8);
 });
 
+// Réponse du Shom, un point toutes les 10 minutes à partir de `debut` (ms).
+const pointShom = (t, value, o = {}) => ({ idstation: 506, idsource: 9, value, timestamp: new Date(t).toISOString().slice(0, 19).replace(/-/g, '/').replace('T', ' '), ...o });
+const serieShom = (debut, n, f) => ({ data: Array.from({ length: n }, (_, i) => pointShom(debut + i * 600000, f(i))) });
+
+test('surcote du Shom : mètres et UTC, entrées douteuses écartées, trous non comblés', () => {
+  const serie = parseSurcote({ data: [
+    pointShom(NOW + 600000, 0.12),
+    pointShom(NOW, -0.03),
+    pointShom(NOW, 0.5, { idsource: 1 }), // hauteur mesurée, pas une surcote
+    pointShom(NOW, 0.5, { idstation: 54 }),
+    pointShom(NOW, 9.99),
+    pointShom(NOW, null),
+    pointShom(NOW, 0.5, { timestamp: 'hier' }),
+    null,
+  ] });
+  assert.deepEqual(serie, [{ t: NOW, cm: -3 }, { t: NOW + 600000, cm: 12 }]);
+  assert.equal(surcoteA(serie, NOW + 8 * 60000), 12);
+  assert.equal(surcoteA(serie, NOW + 20 * 60000), 12);
+  assert.equal(surcoteA(serie, NOW + 21 * 60000), null, 'au-delà de 10 minutes');
+  assert.equal(surcoteA(undefined, NOW), null);
+  assert.deepEqual(parseSurcote({ erreur: 'x' }), []);
+});
+
+// Marée de 5 m d'amplitude autour de 6,5 m, pleine mer à `pm`, une mesure par minute.
+const mesuresShom = (fin, pm, n = 14 * 60) => ({ data: Array.from({ length: n + 1 }, (_, i) => {
+  const t = fin - (n - i) * 60000;
+  return pointShom(t, 6.5 + 5 * Math.cos((2 * Math.PI * (t - pm)) / (12.42 * H * 1000)), { idsource: 1 });
+}) });
+
+test('mer mesurée : sens, dernière pleine mer, mesure isolée ou ancienne', () => {
+  const pm = NOW - 3 * H * 1000;
+  const json = mesuresShom(NOW - 5 * 60000, pm);
+  json.data[400].value = 15.9; // pic isolé
+  const r = resumeMesures(parseMesures(json), NOW);
+  assert.equal(r.tendance, 'descend');
+  assert.equal(r.derniere.age_min, 5);
+  assert.equal(r.derniere.cote_m_ngf, +(r.derniere.hauteur_m + MAREGRAPHE.zh).toFixed(2));
+  assert.equal(r.derniere_pleine_mer.hauteur_m, 11.5, 'le pic isolé n’est pas une pleine mer');
+  assert.ok(Math.abs(Date.parse(r.derniere_pleine_mer.a) - pm) <= 10 * 60000);
+  assert.ok(!('etat' in r));
+  // Pleine mer pas encore passée, fenêtre courte : rien d'inventé.
+  const monte = resumeMesures(parseMesures(mesuresShom(NOW, NOW + 2 * H * 1000, 120)), NOW);
+  assert.equal(monte.tendance, 'monte');
+  assert.equal(monte.derniere_pleine_mer, null);
+  assert.equal(resumeMesures(parseMesures(mesuresShom(NOW, NOW - 10 * 60000, 60)), NOW).tendance, 'étale');
+  assert.equal(resumeMesures(parseMesures(mesuresShom(NOW, NOW, 5)), NOW).tendance, null, 'trop peu de mesures');
+  assert.equal(resumeMesures(parseMesures(json), NOW + 2 * H * 1000).etat, 'ancien');
+  // Deux pleines mers dans la fenêtre : la plus récente, même moins haute.
+  const deux = mesuresShom(NOW, NOW - H * 1000);
+  deux.data.slice(0, 120).forEach((x) => { x.value += 0.5; });
+  assert.ok(Date.parse(resumeMesures(parseMesures(deux), NOW).derniere_pleine_mer.a) > NOW - 2 * H * 1000);
+  // Mesures perdues autour du sommet : pas de pleine mer annoncée.
+  const troue = mesuresShom(NOW, pm);
+  troue.data = troue.data.filter((x) => Math.abs(Date.parse(`${x.timestamp.replace(/\//g, '-').replace(' ', 'T')}Z`) - pm) > 40 * 60000);
+  assert.equal(resumeMesures(parseMesures(troue), NOW).derniere_pleine_mer, null);
+  assert.deepEqual(parseMesures({ data: [pointShom(NOW, 0.2)] }), [], 'une surcote n’est pas une hauteur');
+});
+
 test('bulletin local : texte repris tel quel, heure de Paris en UTC', () => {
   const b = lireBulletin(readFileSync(new URL('./donnees/bulletin_local_8.html', import.meta.url), 'utf8'));
   assert.equal(b.publie_le, '2026-12-21T14:55:00Z');
@@ -204,10 +298,10 @@ test('plans de prévention : 11 plans, six où joue la mer, établissements ratt
   assert.deepEqual(resoudrePlans('Hillion').map((p) => p.code).sort(), ['PPRI_BAIESB', 'PPRI_GOUESSANT']);
   assert.throws(() => resoudrePlans('Rostrenen'), /ne veut pas dire/);
   const perros = PLANS.plans.find((p) => p.code === 'PPRI_PERROS');
-  const [pm] = merFacePlan(perros, [{ a: 'x', coefficient: 100, cote_m_ngf: 4.5, surcote_barometrique_cm: 20 }]);
+  const [pm] = merFacePlan(perros, [{ a: 'x', coefficient: 100, cote_m_ngf: 4.5, surcote_cm: 20, surcote_source: 'shom' }]);
   assert.equal(pm.niveau_approche_m_ngf, 4.7);
   assert.equal(pm.sous_les_plus_hautes_eaux_du_plan_m, +(perros.plus_hautes_eaux_m_ngf - 4.7).toFixed(2));
-  const [haute] = merFacePlan(perros, [{ a: 'x', cote_m_ngf: 4.5, surcote_barometrique_cm: -10 }]);
+  const [haute] = merFacePlan(perros, [{ a: 'x', cote_m_ngf: 4.5, surcote_cm: -10 }]);
   assert.equal(haute.niveau_approche_m_ngf, 4.5, 'pression haute : la mer n’est pas abaissée');
   assert.ok(webcams('Perros').length >= 4);
   assert.equal(webcams('zzz').length, 0);
@@ -215,10 +309,13 @@ test('plans de prévention : 11 plans, six où joue la mer, établissements ratt
 
 test('outils météo et mer via MCP : sources simulées, panne dite', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: NOW });
-  for (const m of [lireMeteo, lireMarees]) m.vider();
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider();
   process.env.API_MAREE_KEY = 'cle-de-test';
   t.after(() => { delete process.env.API_MAREE_KEY; });
   const vus = [];
+  // Le Shom répond d'abord (30 cm, puis 31), puis tombe en panne.
+  let shom = () => Response.json(serieShom(NOW - H * 1000, 74 * 6, (i) => 0.3 + (i % 2) / 100));
+  let mesures = () => Response.json(mesuresShom(NOW - 5 * 60000, NOW - 3 * H * 1000));
   t.mock.method(globalThis, 'fetch', async (url, init) => {
     const u = new URL(url);
     vus.push(u.hostname);
@@ -239,6 +336,17 @@ test('outils météo et mer via MCP : sources simulées, panne dite', async (t) 
       if (u.searchParams.get('site') === 'erquy') return new Response('', { status: 401 });
       return Response.json({ data: [{ date: '2026-12-21', extrema: [{ type: 'PM', time: '18:00', height: 10.2, coef: 96 }, { type: 'BM', time: '23:50', height: 1.5 }] }] });
     }
+    // Modèle du Shom au port muet ici : la surcote de Saint-Quay-Portrieux sert.
+    if (u.hostname === 'services.data.shom.fr' && u.pathname === '/ncwms2/wms') return new Response('', { status: 404 });
+    if (u.hostname === 'services.data.shom.fr') {
+      assert.equal(u.pathname, '/maregraphie/observation/json/506');
+      if (u.searchParams.get('sources') === '1') {
+        assert.equal(u.searchParams.get('dtEnd'), '2026-12-21T12:00:00Z');
+        return mesures();
+      }
+      assert.deepEqual(Object.fromEntries(u.searchParams), { sources: '9', dtStart: '2026-12-21T11:00:00Z', dtEnd: '2026-12-24T13:00:00Z' });
+      return shom();
+    }
     throw new Error(`source inattendue ${u.hostname}`);
   });
 
@@ -251,9 +359,15 @@ test('outils météo et mer via MCP : sources simulées, panne dite', async (t) 
   assert.ok(marees.erreurs.some((e) => /Erquy/.test(e)), 'port muet : dit');
   const paimpol = marees.ports.find((p) => p.id === 'paimpol');
   assert.equal(paimpol.pleines_mers_a_venir[0].coefficient, 96);
-  assert.equal(paimpol.pleines_mers_a_venir[0].surcote_barometrique_cm, 13);
+  assert.equal(paimpol.pleines_mers_a_venir[0].surcote_cm, 30);
+  assert.equal(paimpol.pleines_mers_a_venir[0].surcote_source, 'shom');
+  assert.equal(paimpol.pleines_mers_a_venir[0].surcote_barometrique_cm, 13, 'toujours donnée à côté');
+  assert.match(marees.source_surcote, /Saint-Quay-Portrieux/);
+  assert.ok(!('surcote_shom' in marees));
+  assert.equal(marees.modele_shom.etat, 'indisponible', 'modèle au port muet : dit');
+  assert.equal(paimpol.pleines_mers_a_venir[0].modele_shom, undefined, 'pas de valeur inventée');
   assert.equal(marees.ports.find((p) => p.id === 'lezardrieux').deduit_de, 'Paimpol');
-  assert.deepEqual(marees.a_surveiller_72h[0].motifs, ['grande_maree', 'basse_pression']);
+  assert.deepEqual(marees.a_surveiller_72h[0].motifs, ['grande_maree', 'surcote']);
   assert.match((await appeler('get_marees', { port: 'Erquy' })).structuredContent.indisponible ?? '', /Erquy/);
 
   const sub = (await appeler('get_submersion_marine', {})).structuredContent;
@@ -263,11 +377,103 @@ test('outils météo et mer via MCP : sources simulées, panne dite', async (t) 
   const perros = sub.secteurs.find((s) => s.code === 'PPRI_PERROS');
   assert.equal(perros.mer.plus_haute_a_venir.coefficient, 96);
   assert.ok(perros.mer.plus_haute_a_venir.sous_les_plus_hautes_eaux_du_plan_m > 0);
+  assert.equal(perros.mer.plus_haute_a_venir.niveau_approche_m_ngf, +(perros.mer.plus_haute_a_venir.maree_m_ngf + 0.3).toFixed(2));
   assert.equal((await appeler('get_submersion_marine', { secteur: 'Guingamp' })).isError, true);
+
+  // Shom en panne, muet ou figé : la pression prend le relais, et c'est dit.
+  for (const panne of [
+    () => new Response('', { status: 404 }),
+    () => Response.json({ data: [] }),
+    () => Response.json(serieShom(NOW - H * 1000, 74 * 6, () => 0)),
+  ]) {
+    shom = panne;
+    lireSurcoteShom.vider();
+    const m = (await appeler('get_marees', { port: 'Paimpol' })).structuredContent;
+    assert.equal(m.ports[0].pleines_mers_a_venir[0].surcote_cm, 13);
+    assert.equal(m.ports[0].pleines_mers_a_venir[0].surcote_source, 'pression');
+    assert.equal(m.surcote_shom.etat, 'indisponible');
+    assert.ok(!('source_surcote' in m));
+    assert.deepEqual(m.a_surveiller_72h[0].motifs, ['grande_maree', 'basse_pression']);
+    const p = (await appeler('get_submersion_marine', { secteur: 'Perros' })).structuredContent;
+    assert.equal(p.surcote_shom.etat, 'indisponible');
+    assert.equal(p.secteurs[0].mer.plus_haute_a_venir.surcote_source, 'pression');
+  }
+  // Série trop courte pour la pleine mer : la pression pour cette heure-là.
+  shom = () => Response.json(serieShom(NOW - H * 1000, 12, (i) => i / 100));
+  lireSurcoteShom.vider();
+  const court = (await appeler('get_marees', { port: 'Paimpol' })).structuredContent;
+  assert.equal(court.ports[0].pleines_mers_a_venir[0].surcote_source, 'pression');
 
   const conditions = conditionsLittoral(await lireMeteo(), NOW + 6 * H * 1000);
   assert.equal(conditions.pression_hpa, 1000);
   assert.ok(vus.includes('api-maree.fr'));
+});
+
+test('modèle du Shom au port : valeur, point à terre, heure hors du run', async () => {
+  assert.equal(lireValeurShom('<FeatureInfoResponse><value>-0.0649</value></FeatureInfoResponse>'), -0.0649);
+  assert.equal(lireValeurShom('<FeatureInfoResponse><longitude>-3.09</longitude></FeatureInfoResponse>'), null, 'à terre : pas de valeur');
+  assert.equal(lireValeurShom('<ServiceExceptionReport><ServiceException code="InvalidDimensionValue">time 2027 not valid</ServiceException></ServiceExceptionReport>'), 'hors_echeance');
+  assert.throws(() => lireValeurShom('<html>maintenance</html>'), /format inattendu/);
+  const pic = picParabole(3.59, 3.73, 2.93);
+  assert.ok(pic.decalage_h < 0 && pic.valeur > 3.73 && pic.valeur < 3.8);
+  assert.match(urlShom('surge', 48.83, -3.43, Date.parse('2026-12-25T19:00:00Z')), /LAYERS=NIVEAUX_TOLOSA_R1130_ARMOR-200M%2Fsurge.*TIME=2026-12-25T19%3A00%3A00.000Z/);
+  assert.deepEqual(Object.keys(POINTS_SHOM).sort(), PORTS.map((p) => p.id).concat('lezardrieux').sort(), 'un point par port suivi');
+  // Pleine mer à 18 h 40 : heures 18, 19 et 20 ; la plus haute est 19 h.
+  const lire = async (v, ms) => (v === 'surge' ? -0.07 : { 18: 3.59, 19: 3.73, 20: 2.93 }[new Date(ms).getUTCHours()]);
+  const r = await shomAPleineMer(Date.parse('2026-12-25T18:40:00Z'), lire);
+  assert.equal(r.surcote_cm, -7);
+  assert.equal(r.pic_a.slice(0, 13), '2026-12-25T18');
+  assert.deepEqual(await shomAPleineMer(0, async () => 'hors_echeance'), { indisponible: 'au-delà de l’échéance du run du Shom' });
+  assert.deepEqual(await shomAPleineMer(0, async () => null), { indisponible: 'point du modèle sans valeur' });
+  assert.equal(modeleAPleineMer({ ports: {} }, 'inconnu', 'x'), null, 'port sans point : rien');
+  assert.deepEqual(modeleAPleineMer({ ports: {} }, 'perros', 'x'), { indisponible: 'pleine mer non lue au Shom' });
+});
+
+test('get_marees : surcote du modèle du Shom au port retenue d’abord, niveau total donné, pression en contrôle', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom]) m.vider();
+  process.env.API_MAREE_KEY = 'cle-de-test';
+  t.after(() => { delete process.env.API_MAREE_KEY; for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom]) m.vider(); });
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const u = new URL(url);
+    if (u.hostname === 'api.open-meteo.com') {
+      const { time } = serie(6 * 24, () => 0);
+      const un = {
+        hourly: { time, precipitation: time.map(() => 0), wind_gusts_10m: time.map(() => 30), wind_direction_10m: time.map(() => 120), pressure_msl: time.map(() => 1000) },
+        daily: { time: [0, 1, 2, 3, 4].map((i) => Date.parse('2026-12-20T23:00:00Z') / 1000 + i * 24 * H), precipitation_sum: [0, 0, 0, 0, 0] },
+      };
+      return Response.json(SECTEURS.map(() => un));
+    }
+    if (u.hostname === 'api-maree.fr') return Response.json({ data: [{ date: '2026-12-21', extrema: [{ type: 'PM', time: '18:00', height: 10.2, coef: 96 }] }] });
+    if (u.pathname === '/ncwms2/wms') {
+      // Niveau total : pic à 18 h 00 (4,00 m) ; surcote +25 cm.
+      const dh = (Date.parse(u.searchParams.get('TIME')) - Date.parse('2026-12-21T18:00:00Z')) / 3600000;
+      const v = u.searchParams.get('LAYERS').endsWith('/surge') ? 0.25 : 4 - 0.3 * dh * dh;
+      return new Response(`<FeatureInfoResponse><Feature><FeatureInfo><value>${v}</value></FeatureInfo></Feature></FeatureInfoResponse>`);
+    }
+    if (u.pathname.startsWith('/maregraphie/')) return Response.json(serieShom(NOW - H * 1000, 74 * 6, () => 0.05));
+    throw new Error(`source inattendue ${u.hostname}`);
+  });
+  const marees = (await appeler('get_marees', {})).structuredContent;
+  const pm = marees.ports.find((p) => p.id === 'paimpol').pleines_mers_a_venir[0];
+  assert.equal(pm.surcote_cm, 25);
+  assert.equal(pm.surcote_source, 'shom_modele');
+  assert.deepEqual(pm.modele_shom, { pic_a: '2026-12-21T18:00:00Z', niveau_total_m: 4, surcote_cm: 25 });
+  assert.equal(pm.surcote_barometrique_cm, 13, 'pression : contrôle, toujours donnée à côté');
+  assert.equal(marees.ports.find((p) => p.id === 'paimpol').point_shom.lieu, 'entrée de l’anse de Paimpol');
+  const locquemeau = marees.ports.find((p) => p.id === 'locquemeau');
+  assert.equal(locquemeau.deduit_de, undefined, 'marée lue, pas déduite');
+  assert.equal(locquemeau.pleines_mers_a_venir[0].cote_m_ngf, 5.28);
+  assert.equal(locquemeau.pleines_mers_a_venir[0].surcote_source, 'shom_modele');
+  assert.equal((await appeler('get_marees', { port: 'Lannion' })).structuredContent.ports[0].id, 'locquemeau');
+  assert.equal(marees.modele_shom.etat, undefined);
+  assert.match(marees.modele_shom.source, /200 m/);
+  assert.ok(marees.lecture.some((l) => /ne s’ajoute jamais/.test(l)));
+  assert.deepEqual(marees.a_surveiller_72h[0].motifs, ['grande_maree', 'surcote']);
+  const sub = (await appeler('get_submersion_marine', { secteur: 'Perros' })).structuredContent;
+  const haute = sub.secteurs[0].mer.plus_haute_a_venir;
+  assert.equal(haute.surcote_source, 'shom_modele');
+  assert.equal(haute.niveau_approche_m_ngf, +(haute.maree_m_ngf + 0.25).toFixed(2));
 });
 
 test('outils sans réseau : plans de prévention et webcams', async () => {

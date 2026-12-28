@@ -53,6 +53,45 @@ class HauteurPrevue(unittest.TestCase):
         h = self.h.assign(origine_q=tr.ESTIME)  # débits estimés en temps réel : exclus
         self.assertNotIn("A", M.courbes_tarage(h, D))
 
+    def avec_douteux(self, *couples):
+        """Couples (date, hauteur, débit) au débit classé douteux, ajoutés à la série."""
+        d = pd.DataFrame([{"code": "A", "date": j, "h_max_m": h, "q_max_m3s": q, "h_avant_reference": 0,
+                           "qualif_q_max_m3s": 12, "qualif_h_max_m": 20} for j, h, q in couples])
+        return pd.concat([self.h.assign(qualif_h_max_m=20), d], ignore_index=True)
+
+    def test_debits_douteux_prolongent_la_courbe(self):
+        # Le plus haut couple au débit jugé bon : 24,8 m³/s à 1,69 m.
+        c = M.courbes_tarage(self.avec_douteux(("2015-01-10", 2.0, 40.0), ("2014-02-07", 2.5, 60.0)), D)["A"]
+        x = M.hauteur_attendue(c, 50.0)
+        self.assertAlmostEqual(x["m"], 2.25, places=2)
+        self.assertTrue(x["prolongee"])
+        self.assertEqual(M.hauteur_attendue(c, 100.0)["superieure_a_m"], 2.5)  # toujours pas d'extrapolation
+
+    def test_debits_douteux_sans_effet_sous_la_courbe(self):
+        c = M.courbes_tarage(self.avec_douteux(("2015-01-10", 1.2, 40.0)), D)["A"]
+        for q in (3.0, 15.0, 100.0):
+            self.assertEqual(M.hauteur_attendue(c, q), M.hauteur_attendue(self.c, q))
+        self.assertNotIn("prolongee", M.hauteur_attendue(c, 15.0))
+
+    def test_couple_douteux_contredit_par_un_plus_recent(self):
+        # Comme à Mantallot : 73 m³/s à 3,0 m en 1999, puis 49 m³/s à 3,2 m en 2010.
+        c = M.courbes_tarage(self.avec_douteux(("1999-12-28", 3.0, 73.0), ("2010-02-28", 3.2, 49.0)), D)["A"]
+        self.assertEqual(M.hauteur_attendue(c, 60.0)["superieure_a_m"], 3.2)
+        self.assertAlmostEqual(M.hauteur_attendue(c, 49.0)["m"], 3.2, places=2)
+
+    def test_debit_recent_sans_qualification(self):
+        # Relu sans qualification : ne fait pas passer les hauteurs voisines pour sûres.
+        h = self.avec_douteux(("2015-01-10", 2.0, 40.0), ("2026-12-10", 2.2, 48.0))
+        h.loc[h["date"] == "2026-12-10", "qualif_q_max_m3s"] = np.nan
+        x = M.hauteur_attendue(M.courbes_tarage(h, D)["A"], 40.0)
+        self.assertAlmostEqual(x["m"], 2.0, places=2)
+        self.assertTrue(x["prolongee"])
+
+    def test_hauteur_douteuse_ecartee(self):
+        h = self.avec_douteux(("2015-01-10", 2.0, 40.0))
+        h.loc[h["qualif_q_max_m3s"] == 12, "qualif_h_max_m"] = 12
+        self.assertAlmostEqual(M.hauteur_attendue(M.courbes_tarage(h, D)["A"], 100.0)["superieure_a_m"], 1.69, places=2)
+
     def test_resume(self):
         r = M.resume_courbes(self.c)
         self.assertEqual(r["recente"]["couples"], 730)

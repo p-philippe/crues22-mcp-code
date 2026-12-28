@@ -31,7 +31,14 @@ test('declencher : appelle workflow_dispatch sur main avec les bons paramètres'
     assert.equal(r.status, 200);
     assert.equal(r.corps.lance, true);
   }
-  assert.equal(appels.length, 2);
+  assert.equal(appels.length, 5);
+  // Archive Vigicrues : même workflow, relevé passé dans « donnees » (vide pour les mesures).
+  const arch = appels.filter((x) => x.url.endsWith('/archive-vigicrues.yml/dispatches'));
+  assert.equal(arch.length, 2);
+  for (const x of arch) assert.deepEqual(JSON.parse(x.opts.body), { ref: 'main', inputs: { donnees: '' } });
+  const avecDonnees = [];
+  await declencher('archive_vigicrues', { token: 'jeton', lire: async (url, opts) => { avecDonnees.push(JSON.parse(opts.body)); return { status: 204, text: async () => '' }; }, inputs: { donnees: 'abc' } });
+  assert.deepEqual(avecDonnees, [{ ref: 'main', inputs: { donnees: 'abc' } }]);
   const v = appels.find((x) => x.url.endsWith('/verification.yml/dispatches'));
   assert.equal(v.url, 'https://api.github.com/repos/p-philippe/crues22-mcp-code/actions/workflows/verification.yml/dispatches');
   assert.deepEqual(JSON.parse(v.opts.body), { ref: 'main', inputs: {} });
@@ -144,4 +151,9 @@ test('vercel.json : tâches planifiées valides sur l’offre Hobby, conformes a
   assert.deepEqual(heures('prevision').sort(), [7, 8]);
   // Vérification : après la prévision, chaque matin.
   assert.deepEqual(heures('verification'), [9]);
+  // Archive Vigicrues : un relevé à chaque heure, mesures et bilan une fois par jour.
+  assert.deepEqual(heures('archive_vigicrues').sort((a, b) => a - b), Array.from({ length: 24 }, (_, h) => h));
+  assert.deepEqual(heures('archive_vigicrues_mesures'), [4]);
+  // Secours pluie Météo-France : après chaque calcul AROME/ARPEGE de 00, 06, 12, 18 h UTC.
+  assert.deepEqual(heures('pluie_mf').sort((a, b) => a - b), [3, 9, 15, 21]);
 });

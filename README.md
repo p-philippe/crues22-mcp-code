@@ -29,13 +29,14 @@ Notice d’utilisation pour tout public : [docs/notice-connecteur.md](docs/notic
 | `simulate_flood` | Inondation approchée autour d’une station pour une hauteur à l’échelle : surface, bâtiments sous 0,5 m d’eau ou plus et bâtiments atteints par classe de hauteur PPRi et par commune, routes impraticables (30 cm), comparaison PPRi. Une hauteur ou un niveau, pas les deux. Sans hauteur : scénarios actuelle (mesure de moins de 2 h exigée), s1, s2, s3, record |
 | `get_commune` | Population, superficie et densité d’une commune du 22 |
 | `list_dams` | Barrages de 5 m de chute ou plus : cours d’eau, commune, hauteur, usages |
-| `get_meteo` | Cinq secteurs (Saint-Brieuc, Lannion, Guingamp, Loudéac, Dinan) : pluie des 12 dernières et 24 prochaines heures, pluie par jour sur 5 jours, cumul 3 jours, rafale et pression extrêmes sur 72 h, humidité du sol (indice et état, par tranche de profondeur) ; évolutions à surveiller d’ici 72 h (Open-Meteo, sans clé) |
-| `get_marees` | Pleines et basses mers d’hier à J+3 de six ports (Paimpol, Lézardrieux déduit, Perros-Guirec, Le Légué, Erquy, Saint-Cast) : hauteur, cote NGF, coefficient ; à chaque pleine mer, pression, surcote barométrique et vent de mer. Clé `API_MAREE_KEY` (api-maree.fr) ; sans elle, Perros-Guirec seul par Open-Meteo Marine recalé, sans coefficient, dit dans la réponse |
-| `get_submersion_marine` | Six plans de prévention où joue la mer : pleines mers des 72 h au port voisin + surcote, comparées aux plus hautes eaux retenues par le plan ; zone officielle et établissements sensibles. Ordre de grandeur (ni houle ni vent) |
+| `get_meteo` | Cinq secteurs (Saint-Brieuc, Lannion, Guingamp, Loudéac, Dinan) : pluie des 12 dernières et 24 prochaines heures, pluie par jour sur 5 jours, cumul 3 jours, rafale et pression extrêmes sur 72 h, humidité du sol (indice et état, par tranche de profondeur) ; évolutions à surveiller d’ici 72 h (Open-Meteo, sans clé) ; pluie **mesurée** par secteur à 14 pluviomètres de Météo-France (dernière heure, 6 h, 24 h), avec une clé |
+| `get_marees` | Pleines et basses mers d’hier à J+3 de sept ports (Paimpol, Lézardrieux déduit, Perros-Guirec, Locquémeau, Le Légué, Erquy, Saint-Cast) : hauteur, cote NGF, coefficient ; à chaque pleine mer, surcote retenue (`surcote_cm`) et son origine (`surcote_source` : `shom_modele`, `shom` ou `pression`), niveau d’eau total du modèle du Shom au port (`modele_shom`), pression et vent de mer ; hauteur de la mer mesurée à Saint-Quay-Portrieux (`mesure_en_direct` : dernière mesure datée, sens de la marée, dernière pleine mer mesurée). Clé `API_MAREE_KEY` (api-maree.fr) ; sans elle, Perros-Guirec seul par Open-Meteo Marine recalé, sans coefficient, dit dans la réponse |
+| `get_submersion_marine` | Six plans de prévention où joue la mer : pleines mers des 72 h au port voisin + surcote, comparées aux plus hautes eaux retenues par le plan ; zone officielle et établissements sensibles. Ordre de grandeur (sans la houle) |
 | `get_plans_prevention` | Les 11 PPR du 22 : communes, phénomène, surface, bâtiments (dont habitations) et routes par classe d’aléa, établissements sensibles en zone ou à moins de 50 m ; plus hautes eaux pour le littoral |
 | `get_webcams` | 24 webcams publiques du littoral et des rivières, par secteur, avec le lien de leur page |
 | `get_enjeux_sensibles` | Établissements sensibles d’une commune, d’un tronçon ou d’une station, et leur exposition officielle : zone PPRi, Atlas des zones inondables, à moins de 50 m, non déterminable |
 | `get_prevision` | Prévision expérimentale par apprentissage automatique, émise aujourd’hui pour demain et après-demain : probabilité de dépasser le Q99 de chaque station, débit attendu (médiane, haut) et hauteur attendue à l’échelle (courbe de tarage empirique, jamais extrapolée) située par rapport aux seuils s1/s2/s3, facteurs défavorables réunis, évaluation sur 2024-2026 ; indicateur estuaire expérimental (non évalué). Calcul quotidien daté. À côté, lues à l’appel : prévision officielle Vigicrues (qui prime) et vigilance du tronçon |
+| `get_prevision_horaire` | Prévision **expérimentale** du site, heure par heure sur 48 h, de la hauteur d’eau aux 16 stations que Vigicrues ne prévoit pas (jamais une prévision Vigicrues) : hauteur centrale et fourchette à 80 %, plus haute hauteur attendue située par rapport aux seuils s1/s2/s3, émission = dernière hauteur mesurée. Calcul à l’appel (Hub’Eau, pluie mesurée Météo-France, pluie prévue Open-Meteo), gardé 15 min. Évaluation chiffrée jointe |
 
 `code` accepte un code Hub’Eau ou un fragment de nom (« Bon-Repos », « Gouët »).
 
@@ -51,8 +52,8 @@ pas des seuils officiels.
 | Forte pluie | 25 mm sur une journée |
 | Cumul | 40 mm sur 3 jours, aujourd’hui compris |
 | Grande marée | coefficient 95 ou plus |
-| Vives-eaux et pression basse | coefficient 80 ou plus avec une surcote d’au moins 10 cm |
-| Pression basse | surcote de 20 cm ou plus (environ 993 hPa) |
+| Vives-eaux et surcote | coefficient 80 ou plus avec une surcote d’au moins 10 cm |
+| Surcote | 20 cm ou plus (par la pression seule : environ 993 hPa) |
 | Vent de mer | rafales de 70 km/h ou plus venant de l’ouest-sud-ouest au nord-nord-est, à pleine mer |
 | Dépression | 995 hPa ou moins, si aucune pleine mer n’est déjà signalée |
 
@@ -66,13 +67,46 @@ valeur n’est jamais comptée comme 0 mm. Sans la clé d’api-maree.fr, les co
 **Clé des marées** : `API_MAREE_KEY` (compte gratuit sur api-maree.fr), dans les
 variables d’environnement du projet Vercel du connecteur, puis un redéploiement.
 La même clé que celle du site convient (360 requêtes par heure ; le connecteur
-en fait au plus 5 par heure et par instance).
+en fait au plus 6 par heure et par instance).
+
+**Clé de la pluie mesurée** : `METEOFRANCE_API_KEY`, au même endroit (compte
+gratuit sur portail-api.meteofrance.fr). S’abonner à l’API « Package
+Observations » **avant** de générer le jeton (l’abonnement est inscrit dedans),
+type « API Key », avec une longue durée ; à son expiration, en générer un autre.
+Sans clé, ou clé refusée, `get_meteo` le dit et donne la prévision seule
+(`lib/pluie_mesuree.js`, une requête par 5 minutes et par instance au plus).
+
+**Surcote** : d’abord celle du **modèle du Shom au plus près de chaque port**
+(`lib/shom_modele.js`, `surcote_source: "shom_modele"`) : « Modèle hydrodynamique 2D
+de niveaux d’eau et surcotes » (data.gouv.fr, Licence Ouverte 2.0), service WMS sans
+clé `services.data.shom.fr/ncwms2`, couches `NIVEAUX_TOLOSA_R1130_ARMOR-200M/surge`
+(surcote, pression et vent compris) et `/ssh` (niveau d’eau total au-dessus du niveau
+moyen, donné dans `modele_shom`). Lecture point par point, 4 requêtes par pleine mer
+(niveau aux trois heures qui l’entourent, pic par parabole ; surcote à l’heure la plus
+proche), 12 à la fois, budget de 20 s, gardée 2 h ; la synthèse ne l’attend pas (elle
+prend la dernière lecture, sinon la relance en arrière-plan). Le niveau total du Shom
+n’est pas converti en NGF : l’essai du 25/12/2026 donne des écarts de ±15 à 35 cm avec
+la marée d’api-maree.fr selon le port.
+
+À défaut, la surcote prévue par le Shom au marégraphe de Saint-Quay-Portrieux, le seul des
+Côtes-d’Armor, pression et vent compris (`lib/shom.js`, service sans clé de
+data.shom.fr). La même valeur sert alors à toute la côte. Cette série n’étant pas décrite
+dans l’aide du Shom, elle est contrôlée à la lecture ; absente, illisible, figée ou
+trop courte, elle laisse la place à l’estimation par la pression seule, et la réponse
+le dit (`surcote_source: "pression"`, `surcote_shom`, ou `limites` dans la synthèse).
+Les repères de 10 et 20 cm sont les mêmes dans tous les cas. La surcote barométrique
+reste donnée à côté (`surcote_barometrique_cm`), comme contrôle ; elle ne s’ajoute
+jamais au niveau total du Shom.
+
+**Mer mesurée** : même marégraphe, une mesure brute par minute (`get_marees`,
+`mesure_en_direct`), lissée par une médiane sur 5 points. `etat` vaut `ancien`
+au-delà de 60 minutes, `indisponible` si le Shom ne répond pas.
 
 **Plans de prévention** : `data/plans_prevention.json` est recopié des secteurs
 de la carte 3D du site (`npm run plans`, à relancer quand le site refait ses
 secteurs). Les plus hautes eaux d’un plan du littoral sont celles qu’il retient,
-en m NGF ; la comparaison avec la pleine mer prévue (plus la surcote due à la
-pression) n’est qu’un ordre de grandeur : ni houle, ni vent, ni déferlement.
+en m NGF ; la comparaison avec la pleine mer prévue (plus la surcote)
+n’est qu’un ordre de grandeur : ni houle, ni déferlement.
 
 ## Point de situation pour une équipe de permanence
 
@@ -102,7 +136,7 @@ pression) n’est qu’un ordre de grandeur : ni houle, ni vent, ni déferlement
 | `avertissement_communal` | Nombre de communes signalées (liste dans `apic_22` ou `vigicrues_flash_22`) ; `carte` si elle est ancienne | Consulter la carte officielle et la commune |
 | `mesures_hydrometriques` | Nombre de stations à mesure récente au voisinage ou au-dessus d’un repère, ou en hausse : lignes de `en_alerte` et `en_hausse` sans `donnee_ancienne` | Hydrogramme, observations locales |
 | `mesures_anciennes_proches_repere` | Codes des stations sans mesure récente dont la dernière, datée, était au voisinage ou au-dessus d’un repère | Contrôler la station et le terrain en priorité |
-| `evolution_a_surveiller` | Secteurs où la pluie prévue franchit un repère (forte pluie, pluie sur sol très humide, cumul 3 jours), nombre de pleines mers marquées (grande marée, pression basse, vent de mer), dépression ; `niveau: fort` si l’une l’est | Suivre la météo et la marée du secteur ; ce n’est pas une alerte officielle |
+| `evolution_a_surveiller` | Secteurs où la pluie prévue franchit un repère (forte pluie, pluie sur sol très humide, cumul 3 jours), nombre de pleines mers marquées (grande marée, surcote, vent de mer), dépression ; `niveau: fort` si l’une l’est | Suivre la météo et la marée du secteur ; ce n’est pas une alerte officielle |
 | `prevision_experimentale` | Codes des stations dont la probabilité de dépasser le Q99 demain ou après-demain atteint le seuil d’alerte de l’évaluation (30 %) ou dont la hauteur haute attendue atteint au moins le premier seuil, noms des estuaires où deux facteurs ou plus sont réunis ; `calcul` s’il est ancien. Toujours en dernier | Consulter la prévision officielle (`vigicrues_prevision` de `get_prevision`), puis la prévision expérimentale |
 
 Pour chaque source de `a_confirmer`, consulter la source pour le secteur
@@ -185,7 +219,9 @@ estuaires, et les stations à prévision Vigicrues en cours (`vigicrues`).
   par an : repère statistique, pas un seuil de débordement) ; débit maximal
   attendu (médiane, haut à 90 %) et **hauteur attendue** à l’échelle (courbe de
   tarage empirique des couples journaliers élaborés, 3 dernières années sinon
-  depuis la référence altimétrique, jamais extrapolée : au-delà, borne basse),
+  depuis la référence altimétrique, jamais extrapolée : au-delà, borne basse ;
+  au-dessus des débits jugés bons, prolongée par ceux que Hub’Eau classe
+  douteux, sauf si une crue plus récente les contredit : champ « prolongee »),
   située par rapport à s1, s2, s3 ; facteurs défavorables réunis.
 - **Évaluation** : test du 01/09/2024 au 20/12/2026 avec les prévisions
   réellement émises, modèle réappris chaque 1er septembre avec le seul passé :
@@ -193,13 +229,124 @@ estuaires, et les stations à prévision Vigicrues en cours (`vigicrues`).
   (probabilité ≥ 30 %), environ 3 jours de fausse alerte par station et par an.
 - **Hauteurs** : écart moyen de 3 cm la veille tous jours confondus. Quand une
   montée d’au moins 25 cm est prévue, la hauteur médiane est juste en moyenne
-  (3 cm trop haute). Mais des montées ne sont pas vues venir : sur l’ensemble
-  des jours où l’eau est montée d’au moins 25 cm, elle est trop basse de 19 cm
+  (5 cm trop haute). Mais des montées ne sont pas vues venir : sur l’ensemble
+  des jours où l’eau est montée d’au moins 25 cm, elle est trop basse de 17 cm
   en moyenne ; la hauteur haute montrait une telle montée 4 fois sur 5. Une
   hauteur prévue n’est pas un maximum.
 - **Suivi** : chaque prévision du matin est gardée telle quelle dans
   `ml/suivi/previsions.csv`, puis comparée aux mesures ; le bilan est repris
   dans `evaluation.suivi_des_previsions_du_matin`.
+
+### Heure par heure, aux stations sans prévision Vigicrues
+
+`get_prevision_horaire` (`lib/prevision_horaire.js`, modèle
+`data/prevision_horaire.json` appris par `ml/prevision_horaire.py`) donne une
+courbe de hauteur heure par heure sur 48 h, avec une fourchette, comme
+Vigicrues, mais **seulement pour les 16 stations que Vigicrues ne prévoit
+pas**. Une station suivie par Vigicrues renvoie vers sa prévision officielle.
+Ce n’est pas une prévision Vigicrues, et la réponse le dit. Avec
+`avec_stations_vigicrues: true`, les 11 stations que Vigicrues prévoit sont
+calculées aussi (`station_prevue_par_vigicrues: true`), pour comparer aux
+prévisions officielles : jamais pour les afficher à leur place. La pluie
+prévue est lue aux seuls points utiles : 34 points pour les 16 stations,
+49 avec les 11 autres (Open-Meteo compte un appel par point).
+
+- **Apprentissage** : hauteurs instantanées des 27 stations depuis 2005
+  (HydroPortail, puis Hub’Eau chaque mois ; fichier absent de cette copie
+  publique), ramenées à l’heure ronde ; pluie
+  horaire des 14 pluviomètres Météo-France du 22 lus aussi en temps réel
+  (fichiers horaires data.gouv.fr), moyenne de chaque bassin. Un modèle
+  d’arbres boostés (LightGBM) par quantile (10, 50, 90 %), toutes stations
+  ensemble ; il prévoit la variation de hauteur à 1, 3, 6… 48 h.
+- **Entrées à l’heure d’émission** : hauteur et ses variations (1 h à
+  7 jours), pluie tombée sur le bassin (1 à 72 h), pluie prévue jusqu’à
+  l’échéance, premier seuil, surface du bassin, saison.
+- **À l’appel** : hauteurs Hub’Eau des 7 derniers jours, pluie mesurée
+  (Météo-France, Package Observations, clé `METEOFRANCE_API_KEY`), pluie
+  prévue heure par heure (Open-Meteo `meteofrance_seamless`, 34 points, lue
+  au plus une fois par heure). Émission = dernière heure dont la hauteur et
+  la pluie du bassin sont connues ; pas de prévision si la hauteur a plus de
+  6 h ou si une pluie manque (le motif est donné).
+- **Fourchette** : apprise avec la pluie observée, elle était trop étroite
+  face aux erreurs de la pluie prévue ; elle est élargie par échéance et par
+  pluie prévue (facteurs appris sur les prévisions réellement émises,
+  `elargissement`).
+- **Parité** : les variables et les arbres sont recalculés en JavaScript ;
+  `test/prevision-horaire.test.js` compare au calcul Python sur des crues
+  réelles (`test/donnees/prevision_horaire_cas.json`, produit par
+  `python prevision_horaire.py --cas`).
+- **Évaluation** : voir `evaluation` dans la réponse et
+  `ml/resultats/prevision_horaire/evaluation.json` ; résumé dans
+  `ml/README.md`.
+- **Réapprendre** : `cd ml && python prevision_horaire.py --evaluer --servir --cas`
+  (environ 1 h 30 sur 4 cœurs). Le modèle n’est pas réappris automatiquement.
+
+### Pluie prévue : secours Météo-France en direct
+
+Open-Meteo (`meteofrance_seamless`) reste la source de la pluie prévue. S'il
+refuse (quota, 429) ou ne répond pas, le connecteur prend la pluie des
+**mêmes modèles** lue à la source chez Météo-France, préparée à l'avance :
+
+- **Lecture** (`ml/pluie_prevue_mf.py`, `.github/workflows/pluie-mf.yml`,
+  lancée par Vercel à 03:50, 09:50, 15:50 et 21:50 UTC) : « Données PNT » de
+  data.gouv.fr (licence ouverte, sans clé, fichiers gardés 14 jours), AROME
+  0,025° (calcul toutes les 3 h, jusqu'à 51 h) puis ARPEGE 0,1° (jusqu'à
+  102 h). Seuls les messages de pluie totale sont téléchargés (requêtes
+  partielles sur les en-têtes GRIB2) : environ 70 Mo et 45 s par lecture, au
+  lieu de plus de 1 Go. Pluie de chaque heure interpolée aux 49 points des
+  bassins et aux 5 secteurs météo, 24 h passées comprises
+  (`data/pluie_prevue_mf.json`, dixièmes de mm, ~15 Ko).
+- **Usage** (`lib/pluie_prevue_mf.js`) : prévision horaire, archive Vigicrues,
+  `get_meteo` et la synthèse (pluie seule : ni vent, ni pression, ni sols ; les
+  outils de la mer ne le prennent pas), et la prévision du jour
+  (`prevision_du_jour.py`, lecture directe de 5 jours). Jamais en silence :
+  `pluie_prevue_secours` donne la source, les calculs AROME et ARPEGE et la
+  raison. Relevé de plus de 18 h : refusé.
+- **Pression et vent côtiers** de la prévision du jour (ECMWF IFS 0,25° par
+  Open-Meteo) : en cas de panne, le même modèle est lu dans les données
+  ouvertes d'ECMWF (`ml/cote_prevue_ecmwf.py`, data.ecmwf.int puis sa copie
+  Google Cloud, CC BY 4.0, sans clé) : msl, 10u et 10v seuls, par l'index de
+  chaque échéance (~2 Mo par échéance de 3 h, ~20 s). Dit dans
+  `cote_prevue_secours`.
+- **Relevé public** : `GET https://crues22-mcp-git.vercel.app/pluie-mf.json`
+  (ou `/api/pluie-mf`), sans jeton, CORS ouvert. Le site Crues 22 le prend
+  pour ses onglets Météo et Carte quand Open-Meteo ne répond pas.
+- **Contrôle** du 27/12/2026 (même calcul AROME de 09 h UTC qu'Open-Meteo,
+  temps calme) : cumul 48 h des 27 bassins à 0,07 mm près en moyenne (au plus
+  0,3 mm) ; aux 5 secteurs, sur 94 h, écart horaire moyen ≤ 0,03 mm et
+  corrélation 0,99 à 1,00.
+
+### Archive des prévisions Vigicrues, comparées au site et aux mesures
+
+Vigicrues ne garde aucune archive publique de ses prévisions : son service
+`previsions.json` ne donne que la production en cours, et rien n’est publié
+sur data.gouv.fr (vérifié le 27/12/2026). Pour juger leur fiabilité sur nos
+rivières, le connecteur les relève lui-même (`lib/archive_vigicrues.js`,
+`scripts/archive-vigicrues.js`, `.github/workflows/archive-vigicrues.yml`) :
+
+- **Relevé** : chaque heure (hh:25 UTC), la tâche Vercel lit les prévisions
+  Vigicrues des 27 stations. Sans production publiée depuis moins de 3 h (le
+  cas hors crue), rien d’autre n’est fait : ni calcul GitHub, ni pluie prévue.
+- **Même instant** : pour chaque production récente, la prévision horaire du
+  site est calculée à la même station avec les hauteurs et les pluies
+  mesurées coupées à l’heure de production de Vigicrues ; seule la pluie
+  prévue est celle du relevé (Open-Meteo, aux seuls points des stations
+  concernées, au plus une lecture par heure). Le calcul se fait sur Vercel,
+  qui a la clé Météo-France.
+- **Archive** : les deux prévisions partent, compressées, vers le calcul
+  GitHub, qui les ajoute à `ml/suivi/vigicrues/` (`productions.json`,
+  `previsions.csv`) sans jamais réécrire une production déjà gardée. Ces
+  envois portent `[archive-vigicrues]` : Vercel ne redéploie pas pour eux.
+- **Mesures et bilan** : chaque jour (04:35 UTC), hauteurs mesurées à ces
+  heures (Hub’Eau temps réel, même passage à l’heure ronde que la prévision
+  horaire ; une heure manquante est cherchée 25 jours, Hub’Eau ne gardant
+  qu’environ un mois) dans `mesures.csv`, puis `bilan.json` : part des
+  heures dans la fourchette, écart moyen et biais (+ = trop d’eau prévue)
+  par échéance (comptée depuis la production Vigicrues pour les deux),
+  pendant les montées (≥ 25 cm au-dessus de la hauteur à la production), et
+  pic mesuré face aux pics prévus. La comparaison ne retient que les heures où
+  les deux prévisions et une mesure existent. Sous 10 productions comparées,
+  le bilan se dit trop court pour conclure.
 
 ### Débits pas encore élaborés
 
@@ -414,6 +561,8 @@ donc `api/declencher.js`, qui lance le calcul GitHub par l’API
 | --- | --- | --- |
 | Prévision demain / après-demain | 07:05, second passage 08:05 | 08:17 |
 | Vérification quotidienne du connecteur | 09:43 | 09:43 |
+| Archive des prévisions Vigicrues : relevé (calcul GitHub seulement si production récente) | chaque heure à hh:25 | — |
+| Archive des prévisions Vigicrues : mesures et bilan | 04:35 | lundi 05:50 |
 
 Le calcul lui-même ne change pas. Garde (`scripts/garde-calcul.js`) : un
 lancement automatique de la prévision ne calcule

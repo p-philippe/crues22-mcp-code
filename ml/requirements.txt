@@ -1,3 +1,7 @@
 pandas>=2.2
 numpy>=1.26
 scikit-learn>=1.4
+lightgbm>=4.3
+# Secours pluie Météo-France (pluie_prevue_mf.py) : lecture GRIB2 (bibliothèque ecCodes incluse) et requêtes partielles.
+eccodes>=2.50
+requests>=2.31

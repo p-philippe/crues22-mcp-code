@@ -1,6 +1,6 @@
 # Notice du connecteur MCP Crues 22
 
-Notice à jour au 22/12/2026, version 1.18.1 du connecteur.
+Notice à jour au 25/12/2026, version 1.23.0 du connecteur.
 
 Crues 22 permet de demander à un assistant d’intelligence artificielle, comme Claude ou Mistral, où en sont les crues dans les Côtes-d’Armor, et d’obtenir une réponse tirée des données officielles.
 
@@ -32,6 +32,7 @@ Vous posez vos questions avec vos mots, sans connaître de vocabulaire technique
 | Quels établissements sensibles sont en zone inondable | « Quelles écoles ou EHPAD sont en zone inondable à Guingamp ? » |
 | S’il va beaucoup pleuvoir et si les sols sont déjà gorgés d’eau | « Va-t-il beaucoup pleuvoir sur le Trégor ces trois prochains jours ? » |
 | L’heure et la force des marées | « Quand est la prochaine grande marée à Paimpol ? » |
+| Où en est la mer en ce moment | « La mer monte-t-elle encore à Saint-Quay-Portrieux ? » |
 | Si la mer peut monter haut sur le littoral | « La mer risque-t-elle de déborder à Perros-Guirec ce week-end ? » |
 | Ce que couvre un plan de prévention des inondations | « Combien de bâtiments sont en zone inondable à Guingamp ? » |
 | Voir l’état de la mer ou d’un estuaire | « Y a-t-il une webcam sur le port du Légué ? » |
@@ -75,9 +76,13 @@ Toutes les informations viennent de sources publiques et officielles. Crues 22 n
 | Écoles, établissements de santé, EHPAD, sites industriels | Annuaires publics de l’État (éducation, santé, Géorisques) | Vérifiés chaque mois |
 | Population des communes | [geo.api.gouv.fr](https://geo.api.gouv.fr) | À chaque question |
 | Relief, bâtiments et routes, pour estimer les zones inondées | [IGN](https://geoservices.ign.fr), Institut national de l’information géographique | Calculés à l’avance |
-| Météo (pluie, vent, pression) et humidité des sols | [Open-Meteo](https://open-meteo.com), à partir des modèles de Météo-France | À chaque question (prévision) ; chaque matin pour la prévision expérimentale |
+| Météo (pluie, vent, pression) et humidité des sols | [Open-Meteo](https://open-meteo.com), à partir des modèles de Météo-France | Une fois par heure, en une seule lecture commune avec le site Crues 22 et Ruissellement 22 (en direct si elle manque) ; chaque matin pour la prévision expérimentale |
+| Pluie réellement tombée, heure par heure, à 14 pluviomètres du département | [Météo-France](https://www.data.gouv.fr/dataservices/6661e8c72c7b039de7e8a28a), mesures brutes | À chaque question (une mesure par heure) |
 | Texte du bulletin de vigilance crues | [Vigicrues](https://www.vigicrues.gouv.fr/bulletin_local/8), service de prévision des crues Vilaine et côtiers bretons | Bulletin publié au moins deux fois par jour |
 | Marées (heures, hauteurs, coefficients) | [api-maree.fr](https://api-maree.fr) (Ifremer), cotes du [Shom](https://www.shom.fr) | À chaque question |
+| Écart prévu entre la mer et la marée calculée (vent et pression), et niveau d’eau total, au plus près de chaque port | [Shom](https://www.data.gouv.fr/datasets/modele-hydrodynamique-2d-de-niveaux-deau-et-surcotes), modèle de niveaux d’eau et surcotes (emprise Armor, 200 m) | Toutes les 2 heures (un calcul du Shom par jour) |
+| Même écart, quand le modèle au port manque | [Shom](https://data.shom.fr), marégraphe de Saint-Quay-Portrieux | À chaque question |
+| Hauteur de la mer mesurée à Saint-Quay-Portrieux | [Shom](https://data.shom.fr) | Une mesure par minute, non vérifiée |
 | Webcams | Pages publiques des communes, ports et offices de tourisme | Images en direct, non vérifiées |
 
 La prévision expérimentale pour demain et après-demain est calculée chaque matin à partir de l’historique des rivières, de la pluie tombée et prévue sur tout le bassin de chaque rivière, et de la météo. Chaque prévision est gardée, puis comparée à ce que la rivière a fait.

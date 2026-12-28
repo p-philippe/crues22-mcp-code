@@ -1,5 +1,6 @@
 name: Base d'apprentissage (machine learning)
 # Met à jour les séries historiques de la prévision du jour (prevision_du_jour.py)
+# et les hauteurs instantanées de la prévision heure par heure (prevision_horaire.py)
 # à partir des sources officielles : Hub'Eau (hauteurs, débits), Météo-France
 # (pluies journalières, data.gouv.fr), ERA5-Land et ERA5 (sols, pression et vent
 # côtiers), et l'archive Open-Meteo des prévisions réellement émises. Les séries de ml/donnees/ sont publiées sur la branche qui a lancé
@@ -35,6 +36,11 @@ jobs:
       - name: Hauteurs et débits (Hub'Eau)
         working-directory: ml
         run: python hydro.py
+      - name: Hauteurs instantanées (Hub'Eau), pour la prévision heure par heure
+        # Un échec ne bloque pas le reste ; au-delà de 29 jours, le trou est signalé au passage suivant.
+        continue-on-error: true
+        working-directory: ml
+        run: python hauteurs_horaires.py
       - name: Pluies journalières (Météo-France)
         working-directory: ml
         run: python pluie.py

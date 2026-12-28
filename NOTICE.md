@@ -17,9 +17,10 @@ gardent la licence de leur producteur.
 |---|---|---|
 | Hauteurs et débits (Hub’Eau), repères de crue (Hydroportail) | SCHAPI, SPC Vilaine et côtiers bretons (DREAL Bretagne) | Licence Ouverte Etalab 2.0 |
 | Vigilance crues, prévisions, Vigicrues Flash | Vigicrues (SCHAPI) | Licence Ouverte Etalab 2.0 |
-| APIC, pluies journalières | Météo-France | Licence Ouverte Etalab 2.0 |
+| APIC, pluies mesurées, pluie prévue en secours (AROME et ARPEGE, « Données PNT ») | Météo-France | Licence Ouverte Etalab 2.0 |
 | Pluie prévue, humidité des sols, pression, vent, niveau de la mer | Open-Meteo, d’après notamment ERA5 et ERA5-Land (Copernicus) | CC BY 4.0, citation obligatoire |
 | Marées, coefficients | api-maree.fr, d’après l’atlas Ifremer / PREVIMER | CC BY, citation obligatoire |
+| Surcotes, niveaux de la mer mesurés et prévus | Shom, réseau REFMAR (data.shom.fr) | Licence Ouverte Etalab 2.0 |
 | Relief (RGE ALTI), BD TOPO, Admin Express | IGN | Licence Ouverte Etalab 2.0 |
 | Zones des PPRi | Source : DDTM 22, publiées sur GéoBretagne | Licence indiquée par chaque fiche GéoBretagne |
 | Zones des PPR submersion marine de Perros-Guirec et d’Erquy–Pléneuf-Val-André | Source : DDTM 22, publiées sur Géo-IDE | Licence Ouverte Etalab 2.0 |

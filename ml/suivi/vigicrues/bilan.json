@@ -1,0 +1,41 @@
+{
+ "calcule_le": "2026-12-27T12:43:56.062Z",
+ "lecture": "Écart = hauteur centrale prévue − hauteur mesurée, à la même heure ; biais positif = trop d’eau prévue. Fourchette Vigicrues : tendances basse et haute du service de prévision des crues (8 chances sur 10 d’y être, d’après son commentaire) ; fourchette du site : 10 % à 90 %, élargie selon la pluie prévue. Échéance comptée depuis l’heure de production de Vigicrues, pour les deux. « Comparaison » : seulement les heures où les deux prévisions et une mesure existent, à la même station et pour la même production.",
+ "productions_archivees": 0,
+ "productions_vigicrues_avec_mesures": 0,
+ "productions_comparees": 0,
+ "avertissement": "Trop peu de productions comparées (0, il en faut au moins 10) pour conclure.",
+ "comparaison": {
+  "n_heures": 0,
+  "ensemble": {
+   "vigicrues": {
+    "n": 0
+   },
+   "modele": {
+    "n": 0
+   }
+  },
+  "par_echeance": {
+   "vigicrues": {},
+   "modele": {}
+  },
+  "pendant_les_montees": {
+   "vigicrues": {
+    "n": 0
+   },
+   "modele": {
+    "n": 0
+   }
+  },
+  "pics": []
+ },
+ "vigicrues_toutes_productions": {
+  "ensemble": {
+   "n": 0
+  },
+  "par_echeance": {},
+  "pendant_les_montees": {
+   "n": 0
+  }
+ }
+}

@@ -8,6 +8,8 @@ import { TOOLS } from '../lib/tools.js';
 import { readFileSync } from 'node:fs';
 import { lireMeteo } from '../lib/meteo.js';
 import { lireMarees } from '../lib/marees.js';
+import { lireSurcoteShom } from '../lib/shom.js';
+import { lireModeleShom } from '../lib/shom_modele.js';
 import { bulletinLocal } from '../lib/bulletin_spc.js';
 
 const NOW = Date.parse('2026-12-07T15:20:00Z');
@@ -125,6 +127,7 @@ test('point de décision : signaux récents séparés des lacunes, via MCP HTTP'
   assert.ok(!('etat' in s.a_surveiller_72h));
   assert.deepEqual(s.a_surveiller_72h.evolutions, []);
   assert.match(s.a_surveiller_72h.limites[0], /Clé api-maree\.fr non configurée/);
+  assert.match(s.a_surveiller_72h.limites[1], /Surcote prévue du Shom non lue .* surcote estimée par la pression seule/);
   assert.equal(s.vigilance.bulletin_local.publie_le, '2026-12-21T14:55:00Z');
   assert.equal(s.vigilance.bulletin_local.commentaire, 'Pas de vigilance particulière requise.');
   // Ce que les vérifications désignent par code est décrit, daté, dans les blocs.
@@ -168,7 +171,7 @@ test('point de décision : signaux récents séparés des lacunes, via MCP HTTP'
 
 test('point de décision : une source mal formée ne produit pas un zéro confirmé', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: NOW + 180000 });
-  for (const m of [lireMeteo, lireMarees, bulletinLocal]) m.vider();
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, bulletinLocal]) m.vider();
   const { troncons } = await getConfig();
   t.mock.method(globalThis, 'fetch', async (url) => {
     const u = new URL(url);

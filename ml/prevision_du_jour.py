@@ -51,8 +51,9 @@ PREVISION = ["https://api.open-meteo.com/v1/forecast", "https://previous-runs-ap
 SUIVI = RACINE / "ml" / "suivi" / "bilan.json"
 SEUIL_ALERTE = 0.3
 # Méthode : 1 jusqu'au 22/12/2026 ; 2 : pluie de bassin, vraies prévisions apprises, recalage ;
-# 3 : débit attendu appris comme variation depuis hier (hauteurs plus justes quand l'eau monte).
-VERSION = "3"
+# 3 : débit attendu appris comme variation depuis hier (hauteurs plus justes quand l'eau monte) ;
+# 4 : courbe débit-hauteur prolongée par les débits « douteux » des plus fortes crues.
+VERSION = "4"
 
 # Estuaires : stations amont (débit prévu par le modèle) et communes exposées.
 ESTUAIRES = [
@@ -99,23 +100,42 @@ def cumuls_rr(heures: pd.Series, D: pd.Timestamp, decalages=range(-4, 3)) -> dic
     return out
 
 
-def pluies_prevues(D: pd.Timestamp) -> dict[str, dict[int, float]]:
-    """Pluie prévue moyenne de chaque bassin ; absente si un point du bassin manque."""
+def heures_meteo_france(pts: pd.DataFrame, D: pd.Timestamp, maintenant: datetime) -> tuple[dict, dict]:
+    """Secours d'Open-Meteo : mêmes modèles (AROME puis ARPEGE) lus en direct chez Météo-France
+    (pluie_prevue_mf.py), heures passées depuis D−5 comprises (calculs AROME précédents)."""
+    import pluie_prevue_mf as MF
+    cles = [(round(float(a), 4), round(float(o), 4)) for a, o in zip(pts["lat"], pts["lon"])]
+    passees = int((maintenant - (D - pd.Timedelta(days=5)).to_pydatetime().replace(tzinfo=timezone.utc)) / timedelta(hours=1))
+    a = MF.assembler(maintenant, passees, pts=cles)
+    index = pd.DatetimeIndex(sorted(a["serie"]))
+    heures = {k: pd.Series([a["serie"][t][n] for t in index], index=index.tz_localize(None), dtype=float)
+              for n, k in enumerate(zip(pts["lat"], pts["lon"]))}
+    iso = lambda t: t.strftime("%Y-%m-%dT%H:%M:%SZ") if t else None  # noqa: E731
+    return heures, {"source": MF.SOURCE, "calcul_arome": iso(a["arome"]), "calcul_arpege": iso(a["arpege"])}
+
+
+def pluies_prevues(D: pd.Timestamp, maintenant: datetime | None = None) -> tuple[dict[str, dict[int, float]], dict | None]:
+    """Pluie prévue moyenne de chaque bassin ; absente si un point du bassin manque.
+
+    Open-Meteo d'abord ; s'il refuse ou tombe en panne, secours Météo-France en direct (dit dans la sortie)."""
     bassins = points_bassin("prevue")
     pts = pd.concat(bassins.values())[["lat", "lon"]].drop_duplicates()
-    heures = {}
-    for i in range(0, len(pts), 10):
-        lot = pts.iloc[i:i + 10]
-        for k, r in zip(zip(lot["lat"], lot["lon"]), lire_prevision(lot["lat"], lot["lon"], ["precipitation"], "meteofrance_seamless")):
-            heures[k] = pd.Series(r["hourly"]["precipitation"], index=pd.to_datetime(r["hourly"]["time"]), dtype=float)
-    return {code: cumuls_rr(sum(heures[(a, o)] * w for a, o, w in p.itertuples(index=False)) / p["poids"].sum(), D)
-            for code, p in bassins.items()}
+    heures, secours = {}, None
+    try:
+        for i in range(0, len(pts), 10):
+            lot = pts.iloc[i:i + 10]
+            for k, r in zip(zip(lot["lat"], lot["lon"]), lire_prevision(lot["lat"], lot["lon"], ["precipitation"], "meteofrance_seamless")):
+                heures[k] = pd.Series(r["hourly"]["precipitation"], index=pd.to_datetime(r["hourly"]["time"]), dtype=float)
+    except Exception as e:
+        print(f"Pluie prévue Open-Meteo indisponible ({e}) : secours Météo-France en direct.")
+        heures, secours = heures_meteo_france(pts, D, maintenant or datetime.now(timezone.utc))
+        secours["pourquoi"] = f"Open-Meteo indisponible ({e})"
+    return ({code: cumuls_rr(sum(heures[(a, o)] * w for a, o, w in p.itertuples(index=False)) / p["poids"].sum(), D)
+             for code, p in bassins.items()}, secours)
 
 
-def cote_prevue(D: pd.Timestamp) -> dict[int, dict]:
+def cote_jours(rs: list[dict], D: pd.Timestamp) -> dict[int, dict]:
     """Pression minimale et vent de mer de demain (1) et d'après-demain (2), mêmes définitions que la réanalyse."""
-    rs = lire_prevision([p[0] for p in COTE.values()], [p[1] for p in COTE.values()],
-                        ["pressure_msl", "wind_speed_10m", "wind_direction_10m"], "ecmwf_ifs025", passes=1)
     jours = {}
     for r in rs:
         h = pd.DataFrame(r["hourly"])
@@ -131,6 +151,22 @@ def cote_prevue(D: pd.Timestamp) -> dict[int, dict]:
                 a["pmin"] = min(a["pmin"], float(g.at[j, "p"]))
                 a["vent_mer"] = max(a["vent_mer"], float(g.at[j, "vm"]))
     return jours
+
+
+def cote_prevue(D: pd.Timestamp, maintenant: datetime | None = None) -> tuple[dict[int, dict], dict | None]:
+    """Pression et vent côtiers prévus (ECMWF IFS) : Open-Meteo d'abord ; s'il refuse ou tombe en
+    panne, le même modèle lu en direct dans les données ouvertes d'ECMWF (cote_prevue_ecmwf.py)."""
+    try:
+        rs = lire_prevision([p[0] for p in COTE.values()], [p[1] for p in COTE.values()],
+                            ["pressure_msl", "wind_speed_10m", "wind_direction_10m"], "ecmwf_ifs025", passes=1)
+        return cote_jours(rs, D), None
+    except Exception as e:
+        print(f"Pression et vent Open-Meteo indisponibles ({e}) : secours ECMWF en direct.")
+        import cote_prevue_ecmwf as EC
+        debut = (D + pd.Timedelta(days=1)).to_pydatetime().replace(tzinfo=timezone.utc)
+        rs, calcul = EC.lire(list(COTE.values()), debut, debut + timedelta(days=1, hours=23), maintenant)
+        return cote_jours(rs, D), {"source": EC.SOURCE, "calcul": calcul.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                    "pourquoi": f"Open-Meteo indisponible ({e})"}
 
 
 def sols_recents(fiches: pd.DataFrame, D: pd.Timestamp) -> pd.DataFrame:
@@ -159,13 +195,46 @@ def sols_recents(fiches: pd.DataFrame, D: pd.Timestamp) -> pd.DataFrame:
 # années (le lit et l'échelle bougent), sinon sur toute la période de la
 # référence altimétrique en vigueur. Jamais d'extrapolation au-delà du plus fort
 # couple connu : la hauteur est alors donnée comme borne basse.
+# Hub'Eau classe « douteux » le débit de presque toutes les plus fortes crues, mais
+# pas la hauteur : ces couples prolongent la courbe au-dessus des débits jugés bons,
+# sans rien changer en dessous (prolonger).
 COURBE_ANNEES = 3
+ECART_CONTRADICTION = 0.15  # écart de débit au-delà duquel un couple plus récent en écarte un ancien
 METHODE_HAUTEUR = ("Débit prévu converti en hauteur à l'échelle par la courbe de tarage empirique de la station : "
                    "couples journaliers élaborés Hub'Eau (hauteur et débit instantanés maximaux du jour), hauteurs "
-                   "antérieures à la référence altimétrique en vigueur et débits douteux exclus ; d'abord les "
-                   f"{COURBE_ANNEES} dernières années, sinon toute la période depuis la référence. Pas d'extrapolation "
+                   "antérieures à la référence altimétrique en vigueur exclues ; d'abord les "
+                   f"{COURBE_ANNEES} dernières années, sinon toute la période depuis la référence. Les débits "
+                   "classés douteux par Hub'Eau ne servent qu'au-dessus de la plus forte hauteur au débit jugé bon "
+                   "(« prolongee »), sauf si un couple plus récent les contredit : hauteur moins sûre. Pas d'extrapolation "
                    "au-delà du plus fort couple connu : la hauteur est alors une borne basse (« superieure_a_m »). "
                    "Les maxima journaliers de hauteur et de débit ne sont pas toujours simultanés : ordre de grandeur.")
+
+
+def prolonger(g: pd.DataFrame) -> tuple[pd.DataFrame, float]:
+    """Couples d'une station gardés pour la courbe, et plus forte hauteur au débit jugé bon.
+
+    Un débit douteux n'est gardé qu'au-dessus de cette hauteur, si la hauteur elle-même
+    n'est pas douteuse, et si aucun couple plus récent ne le contredit : même hauteur ou
+    plus pour un débit nettement plus faible, ou l'inverse. À Mantallot, les couples de
+    1999 et 2001 (73 m³/s à 3,04 m) sont écartés par celui de 2010 (49 m³/s à 3,25 m).
+    """
+    if "qualif_q_max_m3s" not in g:
+        return g, float(g["h_max_m"].max())
+    douteux = g["qualif_q_max_m3s"] == QUALIF_DOUTEUSE
+    # Les 60 derniers jours sont relus sans qualification : gardés, mais pas comptés comme débits jugés bons.
+    sommet = float(g.loc[~douteux & g["qualif_q_max_m3s"].notna(), "h_max_m"].max())
+    ajout = douteux & (g["h_max_m"] > sommet)
+    if "qualif_h_max_m" in g:
+        ajout &= g["qualif_h_max_m"] != QUALIF_DOUTEUSE
+    gardes = ~douteux | ajout
+    g, ajout = g[gardes], ajout[gardes].to_numpy()
+    h, q, jour = g["h_max_m"].to_numpy(float), g["q_max_m3s"].to_numpy(float), g["date"].to_numpy()
+    garde = np.ones(len(g), bool)
+    for i in np.flatnonzero(ajout):
+        recent = jour > jour[i]
+        garde[i] = not (recent & (((h >= h[i]) & (q < (1 - ECART_CONTRADICTION) * q[i]))
+                                  | ((h <= h[i]) & ((1 - ECART_CONTRADICTION) * q > q[i])))).any()
+    return g[garde], sommet
 
 
 def courbes_tarage(hydro: pd.DataFrame, D: pd.Timestamp) -> dict[str, dict]:
@@ -174,21 +243,22 @@ def courbes_tarage(hydro: pd.DataFrame, D: pd.Timestamp) -> dict[str, dict]:
     ok = (h["date"] < D) & h["h_max_m"].notna() & h["q_max_m3s"].notna()
     if "h_avant_reference" in h:
         ok &= h["h_avant_reference"].fillna(0) == 0
-    if "qualif_q_max_m3s" in h:
-        ok &= h["qualif_q_max_m3s"] != QUALIF_DOUTEUSE
     if "origine_q" in h:
         ok &= h["origine_q"].isna() | (h["origine_q"] == tr.ELABORE)
     h = h[ok]
     debut = D - pd.DateOffset(years=COURBE_ANNEES)
     out = {}
     for code, g in h.groupby("code"):
-        g = g.drop_duplicates("date", keep="last")
+        g, sommet = prolonger(g.drop_duplicates("date", keep="last"))
+        if g.empty:
+            continue
         r = g[g["date"] >= debut]
         out[code] = {
             "recente": tr.courbe_tarage(r["h_max_m"].to_numpy(), r["q_max_m3s"].to_numpy()),
             "recente_periode": [r["date"].min().strftime("%Y-%m-%d"), r["date"].max().strftime("%Y-%m-%d")] if len(r) else None,
             "longue": tr.courbe_tarage(g["h_max_m"].to_numpy(), g["q_max_m3s"].to_numpy()),
             "longue_periode": [g["date"].min().strftime("%Y-%m-%d"), g["date"].max().strftime("%Y-%m-%d")],
+            "sommet_debits_bons_m": sommet,
         }
     return out
 
@@ -200,7 +270,7 @@ def hauteur_attendue(c: dict | None, q: float) -> dict:
     for cle in ("recente", "longue"):
         h = tr.hauteur_pour_debit(c[cle], q)
         if h is not None:
-            return {"m": round(h, 2), "courbe": cle}
+            return {"m": round(h, 2), "courbe": cle, **({"prolongee": True} if h > c["sommet_debits_bons_m"] else {})}
     ref = c["longue"] or c["recente"]
     if ref is None:
         return {"m": None, "motif": "pas de courbe de tarage exploitable pour cette station"}
@@ -353,8 +423,8 @@ def main() -> None:
         except Exception as e:
             sys.exit(f"Pluie récente indisponible ({e}) : data/prevision_j0.json n'est pas modifié.")
     try:
-        prevues = pluies_prevues(D)
-        cote_j = cote_prevue(D)
+        prevues, secours_pluie = pluies_prevues(D, maintenant)
+        cote_j, secours_cote = cote_prevue(D, maintenant)
         sols = sols_recents(fiches, D)
     except Exception as e:
         sys.exit(f"Prévisions météo indisponibles ({e}) : data/prevision_j0.json n'est pas modifié.")
@@ -524,6 +594,8 @@ def main() -> None:
                           "comparées."),
             "hauteur": METHODE_HAUTEUR,
         },
+        **({"pluie_prevue_secours": secours_pluie} if secours_pluie else {}),
+        **({"cote_prevue_secours": secours_cote} if secours_cote else {}),
         "mer": mer,
         "evaluation": evaluation,
         "avertissements": [
@@ -539,6 +611,8 @@ def main() -> None:
             "Hub'Eau hydrométrie (débits élaborés et temps réel)",
             "Météo-France, données climatologiques quotidiennes RR (data.gouv.fr)",
             "Open-Meteo : prévisions Météo-France (AROME, ARPEGE) et ECMWF IFS ; réanalyse ERA5 / ERA5-Land (Copernicus)",
+            *([f"Pluie prévue de ce calcul : {secours_pluie['source']} (Open-Meteo indisponible)"] if secours_pluie else []),
+            *([f"Pression et vent côtiers de ce calcul : {secours_cote['source']} (Open-Meteo indisponible)"] if secours_cote else []),
         ],
         "stations": sortie,
         "estuaires": estuaires,

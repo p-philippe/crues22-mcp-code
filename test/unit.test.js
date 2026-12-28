@@ -283,6 +283,7 @@ test('JSON-RPC : initialize, notification, outil inconnu, méthode inconnue', as
   assert.match(instructions, /Ne jamais rassurer à tort/);
   assert.match(instructions, /heure de Paris/);
   assert.match(instructions, /vigicrues_prevision/);
+  assert.match(instructions, /get_prevision_horaire.*pas de Vigicrues/);
 });
 
 test('fetchJson : relance sur 503, budget global, réponse illisible', async (t) => {
