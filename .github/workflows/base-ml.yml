@@ -19,8 +19,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   base:
-    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
-    if: vars.TACHES_ACTIVES == 'oui'
+    # Actif dans le dépôt du connecteur. Ailleurs, pour l'activer : variable de dépôt TACHES_ACTIVES = oui.
+    if: github.repository == 'p-philippe/crues22-mcp-code' || vars.TACHES_ACTIVES == 'oui'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -23,7 +23,7 @@ jobs:
     # si la vérification lancée par Vercel n'a pas déjà réussi aujourd'hui.
     # Liste des passages illisible : on vérifie. Inutile (et non comptée) pour un
     # lancement par Vercel ou à la main, qui vérifie toujours.
-    if: vars.TACHES_ACTIVES == 'oui' && github.event_name == 'schedule'
+    if: (github.repository == 'p-philippe/crues22-mcp-code' || vars.TACHES_ACTIVES == 'oui') && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     outputs:
       faire: ${{ steps.garde.outputs.faire }}
@@ -38,8 +38,8 @@ jobs:
           echo "faire=$faire" >> "$GITHUB_OUTPUT"
   verifier:
     needs: garde
-    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
-    if: ${{ !cancelled() && vars.TACHES_ACTIVES == 'oui' && (github.event_name != 'schedule' || needs.garde.outputs.faire == 'true') }}
+    # Actif dans le dépôt du connecteur. Ailleurs, pour l'activer : variable de dépôt TACHES_ACTIVES = oui.
+    if: ${{ !cancelled() && (github.repository == 'p-philippe/crues22-mcp-code' || vars.TACHES_ACTIVES == 'oui') && (github.event_name != 'schedule' || needs.garde.outputs.faire == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
