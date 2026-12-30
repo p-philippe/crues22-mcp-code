@@ -13,6 +13,86 @@
       "destination": "/api/pluie-mf"
     },
     {
+      "source": "/commun/meteo.json",
+      "destination": "/api/commun?quoi=meteo"
+    },
+    {
+      "source": "/commun/pluie-communes.json",
+      "destination": "/api/commun?quoi=pluie-communes"
+    },
+    {
+      "source": "/commun/vent-communes.json",
+      "destination": "/api/commun?quoi=vent-communes"
+    },
+    {
+      "source": "/commun/sols-communes.json",
+      "destination": "/api/commun?quoi=sols-communes"
+    },
+    {
+      "source": "/commun/sols-comparaisons.json",
+      "destination": "/api/commun?quoi=sols-comparaisons"
+    },
+    {
+      "source": "/commun/rivieres.json",
+      "destination": "/api/commun?quoi=rivieres"
+    },
+    {
+      "source": "/commun/debits.json",
+      "destination": "/api/commun?quoi=debits"
+    },
+    {
+      "source": "/commun/vigilance.json",
+      "destination": "/api/commun?quoi=vigilance"
+    },
+    {
+      "source": "/commun/bulletins.json",
+      "destination": "/api/commun?quoi=bulletins"
+    },
+    {
+      "source": "/commun/previsions.json",
+      "destination": "/api/commun?quoi=previsions"
+    },
+    {
+      "source": "/commun/marees.json",
+      "destination": "/api/commun?quoi=marees"
+    },
+    {
+      "source": "/commun/series-stations.json",
+      "destination": "/api/commun?quoi=series-stations"
+    },
+    {
+      "source": "/commun/serie.json",
+      "destination": "/api/commun?quoi=serie"
+    },
+    {
+      "source": "/commun/sim2-recent.json",
+      "destination": "/api/commun?quoi=sim2-recent"
+    },
+    {
+      "source": "/commun/sim2-mois.json",
+      "destination": "/api/commun?quoi=sim2-mois"
+    },
+    {
+      "source": "/commun/sim2-jours.json",
+      "destination": "/api/commun?quoi=sim2-jours"
+    },
+    {
+      "source": "/commun/restrictions.json",
+      "destination": "/api/commun?quoi=restrictions"
+    },
+    {
+      "source": "/commun/ruisseaux.json",
+      "destination": "/api/commun?quoi=ruisseaux"
+    },
+    {
+      "source": "/commun/seuils-rivieres.json",
+      "destination": "/api/commun?quoi=seuils-rivieres"
+    },
+    {
+      "source": "/commun/pluie-stations.json",
+      "destination": "/api/commun?quoi=pluie-stations"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp"
     },

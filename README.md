@@ -12,6 +12,51 @@ Limitation de débit : 60 requêtes par minute et par adresse IP, puis `429` ave
 en mémoire de chaque instance Vercel : c’est un garde-fou contre un client qui
 boucle, pas une protection contre une attaque répartie.
 
+**Lectures communes** : le connecteur lit la météo une fois par heure (dès HH:05,
+Open-Meteo en choix automatique : AROME, ARPEGE, puis modèles plus larges) pour ses
+outils et pour les sites Crues 22, Ruissellement 22 et Eau 22, qui affichent ainsi
+les mêmes chiffres. `/commun/meteo.json` : cinq secteurs, Saint-Brieuc ;
+`/commun/pluie-communes.json` : pluie de chaque commune pour Eau 22 et la carte Météo
+de Crues 22 ; `/commun/vent-communes.json` : vent et rafales aux mêmes points, lus dans la
+même demande (aucun appel de plus à Open-Meteo). Le secours Météo-France
+(`/pluie-mf.json`) donne aussi la pluie à ces points. Valeurs gardées
+dans le cache d’exécution de Vercel (`lib/partage.js`), données 3 h au plus si
+Open-Meteo ne répond plus ; ensuite chaque site a son propre secours.
+`/commun/sols-communes.json` : humidité du sol (indice SWI du modèle SIM2 de
+Météo-France, data.gouv.fr) des 30 derniers jours publiés, au carré de 8 km de chaque
+commune, pour l’onglet Sols de Crues 22 ; fichier « latest » de Météo-France relu
+chaque heure par demande conditionnelle (rechargé seulement s’il a changé, une fois
+par jour vers 8 h UTC), carrés des communes dans `data/sols_communes_sim2.json`
+(`scripts/sync-sols-carres.js`). `/commun/sols-comparaisons.json` : « Sols face à la
+saison » (Eau 22, chaque commune : moyenne sur 30 jours, normale, rang) et « Sols face
+aux hivers » (Ruissellement 22, Saint-Brieuc), mêmes lectures que `get_secheresse` et
+`get_ruissellement`, avec leur date ; une source en panne est dite, l’autre reste.
+De même pour Crues 22 : `/commun/rivieres.json` (Hub’Eau, relu après 2 min),
+`/commun/debits.json` (dernier débit des 31 rivières d’Eau 22), `/commun/vigilance.json` (tronçons du flux Vigicrues, 2 min), `/commun/bulletins.json` (textes des bulletins local et national de Vigicrues, 10 min),
+`/commun/previsions.json`
+(prévisions Vigicrues, 5 min), `/commun/marees.json` (sept ports, d’hier à dans 8 jours).
+
+**Longues séries d’Eau 22** (`lib/series.js`, `lib/sim2.js`) : lues et gardées ici, reprises par Eau 22, qui ne lit
+la source lui-même qu’en secours. `/commun/series-stations.json` : rivières et nappes suivies ;
+`/commun/serie.json?type=debit&code=J1813010` et `?type=nappe&code=…` : une valeur par jour depuis la première mesure
+(Hub’Eau), et pour une nappe ses dernières mesures en direct. Tout l’historique est relu une fois par semaine, les 120
+derniers jours entre-temps, une fois par heure au plus et seulement à la demande. `/commun/sim2-recent.json` (deux derniers
+mois, jour par jour), `/commun/sim2-mois.json?annee=1995` (totaux mensuels depuis 1991), `/commun/sim2-jours.json?mois=2025-12`
+(pluie de chaque jour d’un mois passé) : SIM2 de Météo-France aux 128 carrés de `data/mailles_sim2.json`, rechargé seulement si
+le fichier a changé. Tout est dans le cache d’exécution de Vercel : ni stockage Blob, ni passage GitHub.
+
+**Autres sources d’Eau 22** (`lib/secheresse_sources.js`) : `/commun/restrictions.json` (VigiEau, fichier du matin ; `jour` est la
+date écrite dans le fichier, et une lecture n’est gardée que deux heures si la source se tait), `/commun/ruisseaux.json` (dernière
+observation du réseau ONDE), `/commun/seuils-rivieres.json` (seuils de sécheresse de la DREAL Bretagne, relus une fois par jour),
+`/commun/pluie-stations.json` (pluie des stations de Météo-France sur 30 jours, départements 22, 29, 35 et 56 : Eau 22 ne la demande
+que si SIM2 est en retard).
+
+**Un seul interlocuteur** : `get_secheresse` reprend le résumé du jour d’Eau 22
+(`eau22.vercel.app/etat.json`, version 1) et `get_ruissellement` l’état des sols de
+Ruissellement 22 (`lib/eau22.js`). Leurs calculs restent chez eux.
+**Un seul état des sols** : l’indice SIM2 de `/commun/sols-communes.json`, pour les trois sites et tous les
+outils (`lib/sols_sim2.js`).
+
 Notice d’utilisation pour tout public : [docs/notice-connecteur.md](docs/notice-connecteur.md).
 
 ## Outils
@@ -29,7 +74,10 @@ Notice d’utilisation pour tout public : [docs/notice-connecteur.md](docs/notic
 | `simulate_flood` | Inondation approchée autour d’une station pour une hauteur à l’échelle : surface, bâtiments sous 0,5 m d’eau ou plus et bâtiments atteints par classe de hauteur PPRi et par commune, routes impraticables (30 cm), comparaison PPRi. Une hauteur ou un niveau, pas les deux. Sans hauteur : scénarios actuelle (mesure de moins de 2 h exigée), s1, s2, s3, record |
 | `get_commune` | Population, superficie et densité d’une commune du 22 |
 | `list_dams` | Barrages de 5 m de chute ou plus : cours d’eau, commune, hauteur, usages |
-| `get_meteo` | Cinq secteurs (Saint-Brieuc, Lannion, Guingamp, Loudéac, Dinan) : pluie des 12 dernières et 24 prochaines heures, pluie par jour sur 5 jours, cumul 3 jours, rafale et pression extrêmes sur 72 h, humidité du sol (indice et état, par tranche de profondeur) ; évolutions à surveiller d’ici 72 h (Open-Meteo, sans clé) ; pluie **mesurée** par secteur à 14 pluviomètres de Météo-France (dernière heure, 6 h, 24 h), avec une clé |
+| `get_meteo` | Cinq secteurs (Saint-Brieuc, Lannion, Guingamp, Loudéac, Dinan) : pluie des 12 dernières et 24 prochaines heures, pluie par jour sur 5 jours, cumul 3 jours, rafale et pression extrêmes sur 72 h, humidité du sol de la ville du secteur (indice SIM2) ; évolutions à surveiller d’ici 72 h (Open-Meteo, sans clé) ; pluie **mesurée** par secteur à 14 pluviomètres de Météo-France (dernière heure, 6 h, 24 h), avec une clé |
+| `get_secheresse` | Nappes (niveau, état probable dans 3 mois), rivières et ruisseaux bas, restrictions d’eau, pluie et sols face à la normale ; département ou commune (Eau 22) |
+| `get_sols` | État des sols, une commune ou tout le département : indice SIM2 de Météo-France, mot, date, évolution, comparaison à la saison |
+| `get_ruissellement` | Saint-Brieuc : état du sol face aux hivers passés, pluie prévue sur 48 h, lien vers la carte rue par rue (Ruissellement 22) |
 | `get_marees` | Pleines et basses mers d’hier à J+3 de sept ports (Paimpol, Lézardrieux déduit, Perros-Guirec, Locquémeau, Le Légué, Erquy, Saint-Cast) : hauteur, cote NGF, coefficient ; à chaque pleine mer, surcote retenue (`surcote_cm`) et son origine (`surcote_source` : `shom_modele`, `shom` ou `pression`), niveau d’eau total du modèle du Shom au port (`modele_shom`), pression et vent de mer ; hauteur de la mer mesurée à Saint-Quay-Portrieux (`mesure_en_direct` : dernière mesure datée, sens de la marée, dernière pleine mer mesurée). Clé `API_MAREE_KEY` (api-maree.fr) ; sans elle, Perros-Guirec seul par Open-Meteo Marine recalé, sans coefficient, dit dans la réponse |
 | `get_submersion_marine` | Six plans de prévention où joue la mer : pleines mers des 72 h au port voisin + surcote, comparées aux plus hautes eaux retenues par le plan ; zone officielle et établissements sensibles. Ordre de grandeur (sans la houle) |
 | `get_plans_prevention` | Les 11 PPR du 22 : communes, phénomène, surface, bâtiments (dont habitations) et routes par classe d’aléa, établissements sensibles en zone ou à moins de 50 m ; plus hautes eaux pour le littoral |
@@ -48,7 +96,7 @@ pas des seuils officiels.
 
 | Évolution | Repère |
 |---|---|
-| Pluie sur sol très humide | 15 mm sur une journée, sol à 75 % ou plus |
+| Pluie sur sol plein | 15 mm sur une journée, indice des sols de Météo-France à 1 ou plus (dernier jour publié) |
 | Forte pluie | 25 mm sur une journée |
 | Cumul | 40 mm sur 3 jours, aujourd’hui compris |
 | Grande marée | coefficient 95 ou plus |
@@ -136,7 +184,7 @@ n’est qu’un ordre de grandeur : ni houle, ni déferlement.
 | `avertissement_communal` | Nombre de communes signalées (liste dans `apic_22` ou `vigicrues_flash_22`) ; `carte` si elle est ancienne | Consulter la carte officielle et la commune |
 | `mesures_hydrometriques` | Nombre de stations à mesure récente au voisinage ou au-dessus d’un repère, ou en hausse : lignes de `en_alerte` et `en_hausse` sans `donnee_ancienne` | Hydrogramme, observations locales |
 | `mesures_anciennes_proches_repere` | Codes des stations sans mesure récente dont la dernière, datée, était au voisinage ou au-dessus d’un repère | Contrôler la station et le terrain en priorité |
-| `evolution_a_surveiller` | Secteurs où la pluie prévue franchit un repère (forte pluie, pluie sur sol très humide, cumul 3 jours), nombre de pleines mers marquées (grande marée, surcote, vent de mer), dépression ; `niveau: fort` si l’une l’est | Suivre la météo et la marée du secteur ; ce n’est pas une alerte officielle |
+| `evolution_a_surveiller` | Secteurs où la pluie prévue franchit un repère (forte pluie, pluie sur sol plein, cumul 3 jours), nombre de pleines mers marquées (grande marée, surcote, vent de mer), dépression ; `niveau: fort` si l’une l’est | Suivre la météo et la marée du secteur ; ce n’est pas une alerte officielle |
 | `prevision_experimentale` | Codes des stations dont la probabilité de dépasser le Q99 demain ou après-demain atteint le seuil d’alerte de l’évaluation (30 %) ou dont la hauteur haute attendue atteint au moins le premier seuil, noms des estuaires où deux facteurs ou plus sont réunis ; `calcul` s’il est ancien. Toujours en dernier | Consulter la prévision officielle (`vigicrues_prevision` de `get_prevision`), puis la prévision expérimentale |
 
 Pour chaque source de `a_confirmer`, consulter la source pour le secteur
@@ -204,8 +252,8 @@ estuaires, et les stations à prévision Vigicrues en cours (`vigicrues`).
   : AROME puis ARPEGE, moyenne du bassin) ; humidité des sols ERA5-Land ;
   marée (calcul astronomique), pression et vent de mer prévus (ECMWF IFS) ;
   saison, surface du bassin, combinaisons.
-- **Modèle** : arbres de décision boostés, appris chaque matin sur les 27
-  stations ensemble, chacune depuis le début de sa série de débits Hub’Eau
+- **Modèle** : arbres de décision boostés, réappris chaque semaine (ou
+  dès que le code ou les séries changent) sur les 27 stations ensemble, chacune depuis le début de sa série de débits Hub’Eau
   (1972 pour les plus anciennes, 2015 pour la plus récente). Faute de
   prévisions de pluie archivées avant mars 2024, la pluie « à venir » de
   l’historique est la pluie **observée** ; depuis, c’est la pluie réellement
@@ -266,7 +314,8 @@ prévue est lue aux seuls points utiles : 34 points pour les 16 stations,
   prévue heure par heure (Open-Meteo `meteofrance_seamless`, 34 points, lue
   au plus une fois par heure). Émission = dernière heure dont la hauteur et
   la pluie du bassin sont connues ; pas de prévision si la hauteur a plus de
-  6 h ou si une pluie manque (le motif est donné).
+  6 h ou si une pluie manque (le motif est donné, sans attendre les hauteurs ;
+  cette réponse n’est gardée qu’une minute, le calcul réussi 15 minutes).
 - **Fourchette** : apprise avec la pluie observée, elle était trop étroite
   face aux erreurs de la pluie prévue ; elle est élargie par échéance et par
   pluie prévue (facteurs appris sur les prévisions réellement émises,
@@ -297,7 +346,7 @@ refuse (quota, 429) ou ne répond pas, le connecteur prend la pluie des
   bassins et aux 5 secteurs météo, 24 h passées comprises
   (`data/pluie_prevue_mf.json`, dixièmes de mm, ~15 Ko).
 - **Usage** (`lib/pluie_prevue_mf.js`) : prévision horaire, archive Vigicrues,
-  `get_meteo` et la synthèse (pluie seule : ni vent, ni pression, ni sols ; les
+  `get_meteo` et la synthèse (pluie seule : ni vent, ni pression ; les
   outils de la mer ne le prennent pas), et la prévision du jour
   (`prevision_du_jour.py`, lecture directe de 5 jours). Jamais en silence :
   `pluie_prevue_secours` donne la source, les calculs AROME et ARPEGE et la
@@ -563,6 +612,7 @@ donc `api/declencher.js`, qui lance le calcul GitHub par l’API
 | Vérification quotidienne du connecteur | 09:43 | 09:43 |
 | Archive des prévisions Vigicrues : relevé (calcul GitHub seulement si production récente) | chaque heure à hh:25 | — |
 | Archive des prévisions Vigicrues : mesures et bilan | 04:35 | lundi 05:50 |
+| Pluie prévue Météo-France (secours d’Open-Meteo) | 03:50, 09:50, 15:50, 21:50 | 05:20 et 17:20, seulement si le dernier relevé a plus de 7 h |
 
 Le calcul lui-même ne change pas. Garde (`scripts/garde-calcul.js`) : un
 lancement automatique de la prévision ne calcule

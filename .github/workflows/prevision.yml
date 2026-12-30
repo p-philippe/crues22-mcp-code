@@ -28,52 +28,71 @@ concurrency:
   group: prevision-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  garde:
+  prevision:
     # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
     if: vars.TACHES_ACTIVES == 'oui'
-    # Planning GitHub (souvent en retard de plusieurs heures) ou tâche Vercel :
-    # pas de calcul avant 07 h UTC, ni deux fois le même jour sauf si le premier
-    # est parti sans les dernières pluies mesurées (scripts/garde-calcul.js).
     runs-on: ubuntu-latest
-    outputs:
-      faire: ${{ steps.garde.outputs.faire }}
+    timeout-minutes: 40
     steps:
       # Dernier état de la branche (pas le commit du déclenchement) : un calcul
       # publié entre-temps par l'autre lancement doit être vu.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+      # Planning GitHub (souvent en retard de plusieurs heures) ou tâche Vercel :
+      # pas de calcul avant 07 h UTC, ni deux fois le même jour sauf si le premier
+      # est parti sans les dernières pluies mesurées (scripts/garde-calcul.js).
+      # Dans la même tâche que le calcul : une tâche à part coûterait une minute de plus.
       - id: garde
+        name: Calcul à faire ?
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatique }}" != "true" ]; then
             echo "Lancement manuel : calcul." && echo "faire=true" >> "$GITHUB_OUTPUT"
           else
             node scripts/garde-calcul.js data/prevision_j0.json
           fi
-  prevision:
-    needs: garde
-    if: needs.garde.outputs.faire == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
+        if: steps.garde.outputs.faire == 'true'
         with:
           python-version: '3.12'
       - run: pip install -r ml/requirements.txt
+        if: steps.garde.outputs.faire == 'true'
+      # Modèle réappris chaque semaine, ou dès que le code ou les séries changent
+      # (prevision_du_jour.py, modele_courant) ; absent, il est simplement réappris.
+      - name: Modèle de la semaine
+        if: steps.garde.outputs.faire == 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ml/modele
+          key: modele-prevision-${{ github.run_id }}
+          restore-keys: modele-prevision-
       - name: Prévision du jour
+        id: prevision
+        if: steps.garde.outputs.faire == 'true'
         working-directory: ml
         run: python prevision_du_jour.py
+      - name: Garder le modèle réappris
+        if: steps.prevision.outputs.appris == 'oui'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ml/modele
+          key: modele-prevision-${{ github.run_id }}
       - name: Suivi (prévision du matin gardée, prévisions passées comparées aux mesures)
+        if: steps.garde.outputs.faire == 'true'
         continue-on-error: true
         working-directory: ml
         run: python suivi_previsions.py
       - uses: actions/setup-node@v4
+        if: steps.garde.outputs.faire == 'true'
         with:
           node-version: 24
       - name: Tests
+        if: steps.garde.outputs.faire == 'true'
         run: npm test
       - name: Publication
+        if: steps.garde.outputs.faire == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

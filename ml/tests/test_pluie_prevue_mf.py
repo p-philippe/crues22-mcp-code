@@ -82,5 +82,18 @@ class DernierCalcul(unittest.TestCase):
         self.assertEqual(MF.dernier_calcul(self.Depot(set()), "arome", maintenant), R + 12 * H)
 
 
+class Points(unittest.TestCase):
+    def test_points_des_communes_compris(self):
+        """La carte Météo de Crues 22 prend la pluie aux points des communes (grille d'Eau 22)."""
+        import json
+        pts = set(MF.points())
+        communes = json.loads((MF.RACINE / "data" / "points_communes.json").read_text())["points"]
+        for lat, lon in communes:
+            self.assertIn((round(lat, 4), round(lon, 4)), pts)
+        for z in MF.SECTEURS:
+            self.assertIn(z, pts)
+        self.assertEqual(len(pts), len(MF.points()), "sans doublon")
+
+
 if __name__ == "__main__":
     unittest.main()

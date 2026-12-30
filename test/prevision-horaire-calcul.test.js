@@ -36,7 +36,7 @@ test('get_prevision_horaire : courbe de la station rejouée, motif pour les autr
   assert.match(r.statut, /pas une prévision Vigicrues/);
   // Open-Meteo a répondu : pas de secours, sa source est dite.
   assert.equal(r.pluie_prevue.secours, false);
-  assert.match(r.pluie_prevue.source, /^Open-Meteo/);
+  assert.match(r.pluie_prevue.source, /^Météo-France .*via Open-Meteo/);
   assert.equal(r.stations.length, 16);
   const s = r.stations.find((x) => x.code === CAS.code);
   assert.equal(s.etat, 'prevision');

@@ -1,3 +1,4 @@
+import { reponseSim2 } from './donnees/sim2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from '../api/mcp.js';
@@ -30,15 +31,13 @@ function horsPrevision({ verifications }, pe) {
 
 // Météo calme (5 secteurs) et marée au modèle, autour de `t0` : rien à surveiller.
 const BULLETIN_HTML = readFileSync(new URL('./donnees/bulletin_local_8.html', import.meta.url), 'utf8');
-function meteoCalme(t0, sols = false) {
+function meteoCalme(t0) {
   const debut = Math.floor(t0 / 3600000) * 3600 - 24 * 3600;
   const time = Array.from({ length: 6 * 24 }, (_, i) => debut + i * 3600);
-  const un = sols
-    ? { hourly: Object.fromEntries([['time', time], ...['0_to_1', '1_to_3', '3_to_9', '9_to_27', '27_to_81'].map((k) => [`soil_moisture_${k}cm`, time.map(() => 0.25)])]) }
-    : {
-      hourly: { time, precipitation: time.map(() => 0), wind_speed_10m: time.map(() => 15), wind_gusts_10m: time.map(() => 30), wind_direction_10m: time.map(() => 180), pressure_msl: time.map(() => 1020) },
-      daily: { time: Array.from({ length: 5 }, (_, i) => debut + 24 * 3600 * (i + 1)), precipitation_sum: [1, 1, 1, 1, 1] },
-    };
+  const un = {
+    hourly: { time, precipitation: time.map(() => 0), wind_speed_10m: time.map(() => 15), wind_gusts_10m: time.map(() => 30), wind_direction_10m: time.map(() => 180), pressure_msl: time.map(() => 1020) },
+    daily: { time: Array.from({ length: 5 }, (_, i) => debut + 24 * 3600 * (i + 1)), precipitation_sum: [1, 1, 1, 1, 1] },
+  };
   return Array.from({ length: 5 }, () => un);
 }
 function mareeModele(t0) {
@@ -47,7 +46,8 @@ function mareeModele(t0) {
   return { minutely_15: { time, sea_level_height_msl: time.map((t) => +(3 * Math.sin((2 * Math.PI * t) / (12.42 * 3600))).toFixed(3)) } };
 }
 function sourcesCalmes(u, t0) {
-  if (u.hostname === 'api.open-meteo.com') return Response.json(meteoCalme(t0, u.searchParams.get('hourly').startsWith('soil')));
+  if (u.hostname === 'api.open-meteo.com') return Response.json(meteoCalme(t0));
+  if (u.hostname === 'meteofrance.s3.sbg.io.cloud.ovh.net') return reponseSim2(new Date(t0 - 86400000).toISOString().slice(0, 10), 0.8);
   if (u.hostname === 'marine-api.open-meteo.com') return Response.json(mareeModele(t0));
   if (u.hostname === 'www.vigicrues.gouv.fr' && u.pathname.startsWith('/bulletin_local')) return new Response(BULLETIN_HTML, { headers: { 'Content-Type': 'text/html' } });
   return null;

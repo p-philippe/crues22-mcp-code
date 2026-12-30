@@ -6,16 +6,12 @@ name: Base d'apprentissage (machine learning)
 # côtiers), et l'archive Open-Meteo des prévisions réellement émises. Les séries de ml/donnees/ sont publiées sur la branche qui a lancé
 # la tâche. Les fichiers bruts ne sont pas gardés.
 # Un échec n'écrit rien : la base précédente reste en place.
+# Après une modification de ml/*.py qui change les séries : lancer la tâche à la
+# main sur la branche, une fois le code prêt (5 à 15 minutes de calcul).
 on:
   workflow_dispatch:
   schedule:
     - cron: '41 5 3 * *' # le 3 de chaque mois, 05:41 UTC
-  push:
-    branches-ignore: [main]
-    paths:
-      - 'ml/*.py'
-      - 'ml/requirements.txt'
-      - '.github/workflows/base-ml.yml'
 permissions:
   contents: write
 concurrency:

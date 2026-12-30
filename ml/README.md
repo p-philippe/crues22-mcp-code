@@ -11,13 +11,13 @@ connecteur lit. La méthode est décrite dans le README du dépôt (section
 | Tâche GitHub | Quand | Ce qu'elle lance |
 |---|---|---|
 | `prevision.yml` | chaque matin (tâche Vercel 07:05 UTC, second passage 08:05 si besoin, planning GitHub 08:17 en secours) | `prevision_du_jour.py` → `data/prevision_j0.json`, puis `suivi_previsions.py` → `ml/suivi/` |
-| `base-ml.yml` | le 3 de chaque mois, à la demande, et à chaque modification de `ml/*.py` sur une branche de travail | `hydro.py`, `hauteurs_horaires.py`, `pluie.py`, `meteo_era5.py`, puis `pluie_prevue_om.py` et `cote_prevue_om.py` (seuls les jours manquants) : mise à jour des séries de `ml/donnees/` |
+| `base-ml.yml` | le 3 de chaque mois, et à la demande : à lancer sur la branche de travail quand une modification de `ml/*.py` change les séries | `hydro.py`, `hauteurs_horaires.py`, `pluie.py`, `meteo_era5.py`, puis `pluie_prevue_om.py` et `cote_prevue_om.py` (seuls les jours manquants) : mise à jour des séries de `ml/donnees/` |
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `prevision_du_jour.py` | Calcul quotidien : entrées du jour, modèle réappris, hauteur attendue (courbe de tarage), estuaires |
+| `prevision_du_jour.py` | Calcul quotidien : entrées du jour, modèle réappris chaque semaine et gardé entre-temps, hauteur attendue (courbe de tarage), estuaires |
 | `prevision_j0.py` | Variables, modèle et évaluation (développement 2001-2020, test final depuis le 01/09/2024, modèle réappris chaque 1er septembre), recalage → `resultats/prevision_j0/rapport.json`, `recalage.json`, lus par le calcul quotidien |
 | `evaluation_hauteurs.py` | Hauteurs prévues comparées aux hauteurs mesurées sur la période de test, avec la courbe de tarage connue à l'époque |
 | `suivi_previsions.py` | Chaque prévision du matin gardée telle quelle, puis comparée aux mesures → `suivi/previsions.csv`, `suivi/bilan.json` |

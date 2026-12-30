@@ -197,16 +197,18 @@ def concomitance(A: pd.DataFrame, T: pd.DataFrame) -> dict:
     gorgés (ERA5-Land), pluie des semaines passées, débit d'hier, mer haute (marée +
     surcote), dépression. Chaque seuil = décile supérieur (inférieur pour la pression)
     des jours d'apprentissage : aucun regard sur la période évaluée. Rend les seuils."""
-    seuils = {}
-    for h in HORIZONS:
-        for X in (A, T):
-            X[f"nb_facteurs{h}"] = 0.0
-        for nom, f, qt, sgn in criteres(h):
-            seuil = float(f(A).quantile(qt))
-            seuils[(h, nom)] = seuil
-            for X in (A, T):
-                X[f"nb_facteurs{h}"] += ((f(X) - seuil) * sgn >= 0).astype(float)
+    seuils = {(h, nom): float(f(A).quantile(qt)) for h in HORIZONS for nom, f, qt, _ in criteres(h)}
+    for X in (A, T):
+        compter_facteurs(X, seuils)
     return seuils
+
+
+def compter_facteurs(X: pd.DataFrame, seuils: dict) -> None:
+    """Nombre de facteurs réunis, avec des seuils déjà connus (écrit dans X)."""
+    for h in HORIZONS:
+        X[f"nb_facteurs{h}"] = 0.0
+        for nom, f, _, sgn in criteres(h):
+            X[f"nb_facteurs{h}"] += ((f(X) - seuils[(h, nom)]) * sgn >= 0).astype(float)
 
 
 # ------------------------------------------------------------------ modèles
@@ -249,37 +251,56 @@ REGLAGES_DEBIT = {
 
 def variables_debit(A: pd.DataFrame, T: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Variables de DEBIT. La réactivité de chaque station vient du seul apprentissage A."""
-    sortie = []
-    for X in (A, T):
-        X = X.reset_index(drop=True)
-        X["log_q1"] = 2 * np.log(np.clip(X["q1"], 0.01, None))  # q1 est une racine : log du débit d'hier / Q99
-        X["dq23"] = X["q2"] - X["q3"]
-        g = X.groupby("date")
-        X["q1_voisins"], X["dq12_voisins"] = g["q1"].transform("mean"), g["dq12"].transform("mean")
-        X["pluie_h1"] = X["rr_dm1"] + X["rr_d0"] + X["rr_d1"]
-        X["pluie_h01"], X["pluie_h12"] = X["rr_d0"] + X["rr_d1"], X["rr_d1"] + X["rr_d2"]
-        X["pluie_max"] = X[PLUIE].max(axis=1)
-        for v in ("pluie_h01", "pluie_h12"):
-            X[f"{v}_x_sol"], X[f"{v}_x_debit"] = X[v] * X["sm_0_to_100"], X[v] * X["q1"]
-        X["pluie_h1_x_sol"] = X["rr_d1"] * X["sm_0_to_100"]
-        sortie.append(X)
-    A, T = sortie
-    variation = np.log(np.clip(A["r1"], 1e-4, None)) - A["log_q1"]
-    reactivite, courant = variation.groupby(A["code"]).std(), A.groupby("code")["q1"].median()
-    for X in (A, T):
-        X["reactivite"], X["debit_courant"] = X["code"].map(reactivite), X["code"].map(courant)
-    return A, T
+    reperes = reperes_debit(A)
+    return variables_debit_jour(A, reperes), variables_debit_jour(T, reperes)
+
+
+def _log_q1(X: pd.DataFrame) -> pd.Series:
+    return 2 * np.log(np.clip(X["q1"], 0.01, None))  # q1 est une racine : log du débit d'hier / Q99
+
+
+def reperes_debit(A: pd.DataFrame) -> dict[str, pd.Series]:
+    """Réactivité et débit courant de chaque station, sur l'apprentissage."""
+    variation = np.log(np.clip(A["r1"], 1e-4, None)) - _log_q1(A)
+    return {"reactivite": variation.groupby(A["code"]).std(), "debit_courant": A.groupby("code")["q1"].median()}
+
+
+def variables_debit_jour(X: pd.DataFrame, reperes: dict[str, pd.Series]) -> pd.DataFrame:
+    X = X.reset_index(drop=True)
+    X["log_q1"] = _log_q1(X)
+    X["dq23"] = X["q2"] - X["q3"]
+    g = X.groupby("date")
+    X["q1_voisins"], X["dq12_voisins"] = g["q1"].transform("mean"), g["dq12"].transform("mean")
+    X["pluie_h1"] = X["rr_dm1"] + X["rr_d0"] + X["rr_d1"]
+    X["pluie_h01"], X["pluie_h12"] = X["rr_d0"] + X["rr_d1"], X["rr_d1"] + X["rr_d2"]
+    X["pluie_max"] = X[PLUIE].max(axis=1)
+    for v in ("pluie_h01", "pluie_h12"):
+        X[f"{v}_x_sol"], X[f"{v}_x_debit"] = X[v] * X["sm_0_to_100"], X[v] * X["q1"]
+    X["pluie_h1_x_sol"] = X["rr_d1"] * X["sm_0_to_100"]
+    for nom, r in reperes.items():
+        X[nom] = X["code"].map(r)
+    return X
 
 
 def predire_debit(A: pd.DataFrame, T: pd.DataFrame, var: list[str], h: int) -> dict:
     """Débit maximal du jour D+h rapporté au Q99 : médiane (r_p50) et valeur haute (r_p90)."""
-    A, T = variables_debit(A, T)
-    v = var + DEBIT
+    return appliquer_debit(apprendre_debit(A, var, h), T, var)
+
+
+def apprendre_debit(A: pd.DataFrame, var: list[str], h: int) -> dict:
+    reperes = reperes_debit(A)
+    A = variables_debit_jour(A, reperes)
+    X = A[var + DEBIT].to_numpy(float)
     y = np.log(np.clip(A[f"r{h}"].to_numpy(float), 1e-4, None)) - A["log_q1"].to_numpy()
-    out = {}
-    for a, k in REGLAGES_DEBIT.items():
-        m = HistGradientBoostingRegressor(loss="quantile", quantile=a, random_state=0, **k).fit(A[v].to_numpy(float), y)
-        out[f"r_p{int(a * 100)}"] = np.exp(m.predict(T[v].to_numpy(float)) + T["log_q1"].to_numpy())
+    return {"reperes": reperes, "modeles": {
+        a: HistGradientBoostingRegressor(loss="quantile", quantile=a, random_state=0, **k).fit(X, y)
+        for a, k in REGLAGES_DEBIT.items()}}
+
+
+def appliquer_debit(debit: dict, T: pd.DataFrame, var: list[str]) -> dict:
+    T = variables_debit_jour(T, debit["reperes"])
+    out = {f"r_p{int(a * 100)}": np.exp(m.predict(T[var + DEBIT].to_numpy(float)) + T["log_q1"].to_numpy())
+           for a, m in debit["modeles"].items()}
     out["r_p90"] = np.maximum(out["r_p90"], out["r_p50"])  # la valeur haute ne passe jamais sous la médiane
     return out
 

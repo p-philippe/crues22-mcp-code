@@ -1,27 +1,35 @@
 name: CI
+# Tests du connecteur et du module prédictif, une fois par demande de fusion, en
+# une seule tâche : GitHub compte chaque tâche à la minute entamée. Pas de second
+# passage après la fusion : la vérification quotidienne reteste le connecteur sur main.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm test
-  ml:
-    # Tests déterministes du module prédictif (données synthétiques, sans réseau).
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      - name: Tests du connecteur
+        run: npm test
+      # Tests déterministes du module prédictif (données synthétiques, sans réseau).
       - uses: actions/setup-python@v5
+        if: ${{ !cancelled() }}
         with:
           python-version: '3.12'
-      - run: pip install -r ml/requirements.txt
-      - working-directory: ml
-        run: python -m unittest discover -s tests -v
+          cache: pip
+          cache-dependency-path: ml/requirements.txt
+      - name: Tests du module prédictif
+        if: ${{ !cancelled() }}
+        run: |
+          pip install -r ml/requirements.txt
+          cd ml && python -m unittest discover -s tests -v

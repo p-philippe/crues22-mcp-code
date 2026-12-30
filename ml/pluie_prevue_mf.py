@@ -66,12 +66,14 @@ SECTEURS = [(48.51, -2.77), (48.73, -3.46), (48.56, -3.15), (48.18, -2.75), (48.
 # ------------------------------------------------------------------ points
 
 def points() -> list[tuple[float, float]]:
-    """Points de pluie prévue des bassins (prévision horaire et prévision du jour), puis secteurs météo."""
+    """Points de pluie prévue des bassins (prévision horaire et prévision du jour), secteurs météo,
+    puis points des communes (grille d'Eau 22, data/points_communes.json : carte Météo de Crues 22)."""
     horaire = json.loads((RACINE / "data" / "prevision_horaire.json").read_text())["points_prevus"]
     bassins = pd.read_csv(DONNEES / "bassins_points.csv")
     bassins = bassins[bassins["usage"] == "prevue"][["lat", "lon"]].drop_duplicates()
+    communes = json.loads((RACINE / "data" / "points_communes.json").read_text())["points"]
     vus, out = set(), []
-    for lat, lon in [*map(tuple, horaire), *bassins.itertuples(index=False), *SECTEURS]:
+    for lat, lon in [*map(tuple, horaire), *bassins.itertuples(index=False), *SECTEURS, *map(tuple, communes)]:
         k = (round(float(lat), 4), round(float(lon), 4))
         if k not in vus:
             vus.add(k)

@@ -1,7 +1,7 @@
 {
   "name": "crues22-mcp",
   "private": true,
-  "version": "1.25.2",
+  "version": "1.35.0",
   "description": "MCP lecture seule — vigilance crues Côtes-d'Armor",
   "license": "EUPL-1.2",
   "type": "module",
@@ -14,5 +14,8 @@
     "referentiels": "node scripts/sync-referentiels.js",
     "enjeux": "node scripts/sync-enjeux.js",
     "plans": "node scripts/sync-plans-prevention.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "3.11.3"
   }
 }

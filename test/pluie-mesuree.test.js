@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { METEO_COMMUNE, SECTEURS, lireMeteo } from '../lib/meteo.js';
+import { SECTEURS, lireMeteo } from '../lib/meteo.js';
 import { OBSERVATIONS_MF, POSTES, lirePluieMesuree, parsePluie, postesDuSecteur } from '../lib/pluie_mesuree.js';
 import { handleRpc } from '../lib/rpc.js';
 
@@ -30,7 +30,7 @@ function simuler(t, cle, mf) {
     if (new URL(url).hostname === 'api.open-meteo.com') {
       return Response.json(SECTEURS.map(() => ({ hourly: { time: [NOW / 1000], precipitation: [1] }, daily: {} })));
     }
-    if (String(url) === METEO_COMMUNE) return new Response('', { status: 404 });
+    if (String(url).includes('QUOT_SIM2')) return new Response('', { status: 503 }); // indice des sols : autre source, hors sujet ici
     appels.push({ url: String(url), init });
     return mf();
   });

@@ -1,16 +1,17 @@
 name: Pluie prévue Météo-France (secours d'Open-Meteo)
 # Quatre fois par jour, après les calculs AROME et ARPEGE de 00, 06, 12 et
 # 18 h UTC : pluie de chaque heure lue en direct chez Météo-France (« Données
-# PNT », data.gouv.fr) aux points des bassins et des secteurs météo
+# PNT », data.gouv.fr) aux points des bassins, des secteurs météo et des communes
 # (ml/pluie_prevue_mf.py → data/pluie_prevue_mf.json). Le connecteur ne s'en
 # sert que si Open-Meteo refuse ou ne répond pas (lib/pluie_prevue_mf.js).
 # Lancé par les tâches Vercel (api/declencher) ; ce planning GitHub, souvent en
-# retard, reste en secours. Publication sur main : Vercel redéploie le
+# retard, reste en secours, deux fois par jour : il ne relit rien si le relevé
+# publié a moins de 7 h (une tâche Vercel est passée). Publication sur main : Vercel redéploie le
 # connecteur avec le nouveau relevé. Un échec n'écrit rien : le relevé
 # précédent reste servi tant qu'il a moins de 18 h.
 on:
   schedule:
-    - cron: '20 4,10,16,22 * * *'
+    - cron: '20 5,17 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,19 +29,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - id: garde
+        name: Relevé récent déjà publié ? (planning de secours)
+        if: github.event_name == 'schedule'
+        run: |
+          genere=$(jq -r '.genere_utc // empty' data/pluie_prevue_mf.json) || genere=
+          t=$(date -d "${genere:-1970-01-01}" +%s) || t=0
+          if [ $(( $(date +%s) - t )) -lt $((7 * 3600)) ]; then echo "Relevé de $genere : rien à refaire."; echo "recent=oui" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.garde.outputs.recent != 'oui'
         with:
           python-version: '3.12'
       - run: pip install pandas numpy eccodes requests
+        if: steps.garde.outputs.recent != 'oui'
       - name: Pluie prévue AROME puis ARPEGE aux points utiles
+        if: steps.garde.outputs.recent != 'oui'
         working-directory: ml
         run: python pluie_prevue_mf.py
       - uses: actions/setup-node@v4
+        if: steps.garde.outputs.recent != 'oui'
         with:
           node-version: 24
-      - name: Tests
-        run: npm test
+      # Seul ce relevé change : ses tests suffisent (la CI et la vérification
+      # quotidienne passent tous les autres).
+      - name: Tests du relevé
+        if: steps.garde.outputs.recent != 'oui'
+        run: node --test test/pluie-prevue-mf.test.js
       - name: Publication
+        if: steps.garde.outputs.recent != 'oui'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

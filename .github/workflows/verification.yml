@@ -5,7 +5,7 @@ name: Vérification quotidienne du connecteur
 #  - connecteur en ligne comparé au code et interrogé comme un client
 #    (scripts/verif-production.js).
 # Un échec ouvre (ou complète) le ticket « Vérification quotidienne en échec » ;
-# un passage réussi le ferme. 
+# un passage réussi le ferme.
 on:
   schedule:
     - cron: '43 9 * * *'
@@ -21,8 +21,9 @@ jobs:
   garde:
     # Le planning GitHub part avec des heures de retard : il ne sert que de secours,
     # si la vérification lancée par Vercel n'a pas déjà réussi aujourd'hui.
-    # Liste des passages illisible : on vérifie.
-    if: vars.TACHES_ACTIVES == 'oui'
+    # Liste des passages illisible : on vérifie. Inutile (et non comptée) pour un
+    # lancement par Vercel ou à la main, qui vérifie toujours.
+    if: vars.TACHES_ACTIVES == 'oui' && github.event_name == 'schedule'
     runs-on: ubuntu-latest
     outputs:
       faire: ${{ steps.garde.outputs.faire }}
@@ -32,14 +33,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           faire=true
-          if [ "${{ github.event_name }}" = schedule ]; then
-            n=$(gh api "repos/${{ github.repository }}/actions/workflows/verification.yml/runs?branch=main&event=workflow_dispatch&status=success&created=$(date -u +%F)" --jq .total_count) || n=0
-            if [ "$n" -gt 0 ]; then faire=false; echo "Déjà vérifié aujourd'hui, avec succès."; fi
-          fi
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/verification.yml/runs?branch=main&event=workflow_dispatch&status=success&created=$(date -u +%F)" --jq .total_count) || n=0
+          if [ "$n" -gt 0 ]; then faire=false; echo "Déjà vérifié aujourd'hui, avec succès."; fi
           echo "faire=$faire" >> "$GITHUB_OUTPUT"
   verifier:
     needs: garde
-    if: needs.garde.outputs.faire == 'true'
+    # Éteint par défaut. Pour l'activer dans votre copie : variable de dépôt TACHES_ACTIVES = oui.
+    if: ${{ !cancelled() && vars.TACHES_ACTIVES == 'oui' && (github.event_name != 'schedule' || needs.garde.outputs.faire == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
