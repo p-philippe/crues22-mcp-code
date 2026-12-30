@@ -24,7 +24,8 @@ export const LECTURES = {
   rivieres: { lire: rivieresCommunes, cache: () => 30 },
   debits: { lire: debitsCommuns, cache: () => 60 },
   vigilance: { lire: vigilanceCommune, cache: () => 30 },
-  bulletins: { lire: bulletinsCommuns, cache: () => 120 },
+  // Sans argument : le premier est l'heure de lecture, pas les paramètres de l'adresse.
+  bulletins: { lire: () => bulletinsCommuns(), cache: () => 120 },
   previsions: { lire: previsionsCommunes, cache: () => 60 },
   marees: { lire: mareesCommunes, cache: () => 600 },
   // Météo-France ne publie qu'une fois par jour : 10 min de cache suffisent.
