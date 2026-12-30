@@ -1,6 +1,7 @@
 // GET /api/pluie-mf (ou /pluie-mf.json) : dernière pluie prévue Météo-France
 // lue en direct (AROME 0,025° puis ARPEGE 0,1°, « Données PNT » data.gouv.fr,
-// licence ouverte), aux 49 points des bassins et aux 5 secteurs du site, en
+// licence ouverte), aux 49 points des bassins, aux 5 secteurs du site et aux
+// 103 points des communes (carte Météo du site), en
 // dixièmes de mm par heure (fin de l'heure, UTC). C'est le secours
 // d'Open-Meteo du connecteur ; le site Crues 22 le prend aussi pour ses
 // onglets Météo et Carte quand Open-Meteo ne répond pas. Lecture seule, sans

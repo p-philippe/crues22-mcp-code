@@ -1,6 +1,6 @@
 # Notice du connecteur MCP Crues 22
 
-Notice à jour au 25/12/2026, version 1.23.0 du connecteur.
+Notice à jour au 30/12/2026, version 1.35.0 du connecteur.
 
 Crues 22 permet de demander à un assistant d’intelligence artificielle, comme Claude ou Mistral, où en sont les crues dans les Côtes-d’Armor, et d’obtenir une réponse tirée des données officielles.
 
@@ -28,6 +28,7 @@ Vous posez vos questions avec vos mots, sans connaître de vocabulaire technique
 | Le niveau d’une rivière et s’il monte | « Le Trieux monte-t-il à Guingamp ? » |
 | Si de fortes pluies sont signalées près de chez vous | « Y a-t-il une alerte pluies intenses à Lannion ? » |
 | Le risque de crue pour demain ou après-demain | « Risque-t-on une crue du Léguer demain ? » |
+| Comment l’eau pourrait évoluer heure par heure, là où Vigicrues ne publie pas de prévision (16 points de mesure) | « Comment va évoluer la rivière à Plédran dans les prochaines heures ? » |
 | Quels secteurs pourraient être inondés si l’eau monte | « Que se passe-t-il si la rivière atteint 4 m à Pontrieux ? » |
 | Quels établissements sensibles sont en zone inondable | « Quelles écoles ou EHPAD sont en zone inondable à Guingamp ? » |
 | S’il va beaucoup pleuvoir et si les sols sont déjà gorgés d’eau | « Va-t-il beaucoup pleuvoir sur le Trégor ces trois prochains jours ? » |
@@ -35,6 +36,9 @@ Vous posez vos questions avec vos mots, sans connaître de vocabulaire technique
 | Où en est la mer en ce moment | « La mer monte-t-elle encore à Saint-Quay-Portrieux ? » |
 | Si la mer peut monter haut sur le littoral | « La mer risque-t-elle de déborder à Perros-Guirec ce week-end ? » |
 | Ce que couvre un plan de prévention des inondations | « Combien de bâtiments sont en zone inondable à Guingamp ? » |
+| Si l’eau est restreinte dans votre commune | « Y a-t-il des restrictions d’eau à Lamballe ? » |
+| Où en sont les nappes et les rivières basses | « Les nappes vont-elles remonter d’ici trois mois ? » |
+| Si la pluie peut ruisseler en ville, à Saint-Brieuc | « Les sols de Saint-Brieuc sont-ils détrempés ? » |
 | Voir l’état de la mer ou d’un estuaire | « Y a-t-il une webcam sur le port du Légué ? » |
 | Un point complet de la situation | « Fais-moi le point sur les crues dans le 22. » |
 
@@ -76,7 +80,10 @@ Toutes les informations viennent de sources publiques et officielles. Crues 22 n
 | Écoles, établissements de santé, EHPAD, sites industriels | Annuaires publics de l’État (éducation, santé, Géorisques) | Vérifiés chaque mois |
 | Population des communes | [geo.api.gouv.fr](https://geo.api.gouv.fr) | À chaque question |
 | Relief, bâtiments et routes, pour estimer les zones inondées | [IGN](https://geoservices.ign.fr), Institut national de l’information géographique | Calculés à l’avance |
-| Météo (pluie, vent, pression) et humidité des sols | [Open-Meteo](https://open-meteo.com), à partir des modèles de Météo-France | Une fois par heure, en une seule lecture commune avec le site Crues 22 et Ruissellement 22 (en direct si elle manque) ; chaque matin pour la prévision expérimentale |
+| Nappes, rivières basses, restrictions d’eau | [Eau 22](https://eau22.vercel.app), d’après Météo-France, Hub’Eau et VigiEau | Chaque matin |
+| Ruissellement à Saint-Brieuc | [Ruissellement 22](https://ruissellement22.vercel.app), d’après Météo-France | Chaque heure |
+| Humidité des sols, par commune | [Météo-France](https://www.data.gouv.fr/datasets/donnees-changement-climatique-sim-quotidienne), modèle SIM2 | Chaque matin, pour la veille |
+| Météo (pluie, vent, pression) | Météo-France (AROME, ARPEGE), via [Open-Meteo](https://open-meteo.com) ; au-delà de 4 jours environ, modèles plus larges | Une fois par heure, en une seule lecture commune avec les sites Crues 22, Eau 22 et Ruissellement 22 ; chaque matin pour la prévision expérimentale |
 | Pluie réellement tombée, heure par heure, à 14 pluviomètres du département | [Météo-France](https://www.data.gouv.fr/dataservices/6661e8c72c7b039de7e8a28a), mesures brutes | À chaque question (une mesure par heure) |
 | Texte du bulletin de vigilance crues | [Vigicrues](https://www.vigicrues.gouv.fr/bulletin_local/8), service de prévision des crues Vilaine et côtiers bretons | Bulletin publié au moins deux fois par jour |
 | Marées (heures, hauteurs, coefficients) | [api-maree.fr](https://api-maree.fr) (Ifremer), cotes du [Shom](https://www.shom.fr) | À chaque question |

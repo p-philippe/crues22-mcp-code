@@ -16,7 +16,8 @@ matin, pour le jour d'émission D = aujourd'hui (UTC) :
        après-demain (ECMWF IFS), indice de marée (calcul astronomique),
        niveau de pleine mer approché ;
      - combinaisons et nombre de facteurs défavorables réunis.
-  2. Modèle : arbres de décision boostés appris chaque matin sur tout
+  2. Modèle : arbres de décision boostés, réappris chaque semaine (ou dès que le
+     code ou les séries changent, voir modele_courant) sur tout
      l'historique (chaque station depuis le début de sa série, 1972 à 2015 → hier), une probabilité par échéance de dépasser le
      Q99 de la station, et le débit maximal attendu (médiane, 90 %).
   3. Indicateur estuaire (expérimental, non évalué) : rivière amont prévue
@@ -28,7 +29,10 @@ Usage : python prevision_du_jour.py [--sans-recent]
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import pickle
 import sys
 import time
 import urllib.parse
@@ -38,6 +42,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import prevision_j0 as P
+import sklearn
 from pluie import points_bassin
 from series import COLONNE_PLUIE, QUALIF_DOUTEUSE, RECENT_JOURS, combler, completer, hydro_recent, pluie_recente, ref_altimetrique
 from communs import DONNEES, RACINE, distance_km, get, stations
@@ -49,6 +54,8 @@ RAPPORT = RACINE / "ml" / "resultats" / "prevision_j0" / "rapport.json"
 APPORT = RACINE / "ml" / "resultats" / "prevision_j0" / "apport_parametres_final.csv"
 PREVISION = ["https://api.open-meteo.com/v1/forecast", "https://previous-runs-api.open-meteo.com/v1/forecast"]
 SUIVI = RACINE / "ml" / "suivi" / "bilan.json"
+MODELE = RACINE / "ml" / "modele" / "prevision_j0.pkl"  # gardé d'un matin à l'autre par la tâche GitHub, jamais publié
+MODELE_JOURS = 7
 SEUIL_ALERTE = 0.3
 # Méthode : 1 jusqu'au 22/12/2026 ; 2 : pluie de bassin, vraies prévisions apprises, recalage ;
 # 3 : débit attendu appris comme variation depuis hier (hauteurs plus justes quand l'eau monte) ;
@@ -326,6 +333,59 @@ def tables_du_jour(hydro: pd.DataFrame, pluie: pd.DataFrame, fiches: pd.DataFram
     return tables
 
 
+# ------------------------------------------------------------------ modèle
+
+def empreinte() -> str:
+    """Tout ce qui oblige à réapprendre : code du modèle, séries d'apprentissage, versions des bibliothèques."""
+    e = hashlib.sha256(f"{sys.version_info[:2]} {sklearn.__version__} {np.__version__} {pd.__version__}".encode())
+    for f in [RACINE / "ml" / x for x in ("prevision_du_jour.py", "prevision_j0.py", "series.py", "pluie.py", "communs.py")] + sorted(
+            DONNEES / x for x in ("stations_ml.csv", "hydro_journalier.csv.gz", "pluie_stations.csv.gz", "era5_sols.csv.gz",
+                                  "era5_cote.csv.gz", "pluie_prevue_points.csv.gz", "cote_prevue_om.csv.gz", "bassins_points.csv")):
+        e.update(f.read_bytes())
+    return e.hexdigest()
+
+
+def apprendre(B: pd.DataFrame, tables: dict, D: pd.Timestamp) -> dict:
+    """Modèle complet appris sur les jours antérieurs à D, avec les repères (Q99, seuils) du même apprentissage."""
+    q99 = P.q99_a(tables, D)
+    Bq = P.relatif(B[B["code"].isin(q99)], q99)
+    # Jours archivés depuis 2024 : appris avec la pluie qui était prévue, comme ce matin, et non la pluie tombée.
+    A = P.avec_archive(Bq[Bq["date"] + pd.Timedelta(days=3) < D], *P.archives())
+    var = P.JEUX["pluie_parfaite"]
+    echeances = {}
+    for h in P.HORIZONS:
+        a = A[P.complet(A, var, h)].copy()
+        seuils = P.concomitance(a, a.head(0).copy())
+        echeances[h] = {"seuils": seuils, "depassement": P.gbm().fit(a[var].to_numpy(float), a[f"y{h}"].to_numpy()),
+                        "debit": P.apprendre_debit(a, var, h)}
+        print(f"échéance {h} : modèle appris sur {len(a)} jours-station, {int(a[f'y{h}'].sum())} dépassements", flush=True)
+    return {"appris_le": D.strftime("%Y-%m-%d"), "q99": q99, "echeances": echeances}
+
+
+def modele_courant(B: pd.DataFrame, tables: dict, D: pd.Timestamp, chemin=None) -> dict:
+    """Modèle gardé s'il a moins de MODELE_JOURS jours et que rien n'a changé ; sinon réappris, puis gardé.
+
+    L'évaluation publiée ne réapprend le modèle qu'une fois par an : quelques jours sur plus de
+    350 000 jours-station ne changent pas la prévision. Fichier absent ou illisible : on réapprend."""
+    chemin, cle = chemin or MODELE, empreinte()
+    try:
+        m = pickle.loads(chemin.read_bytes())
+        if m["empreinte"] == cle and 0 <= (D - pd.Timestamp(m["appris_le"])).days < MODELE_JOURS:
+            print(f"Modèle du {m['appris_le']} repris.", flush=True)
+            return m
+        motif = "code ou séries modifiés" if m["empreinte"] != cle else f"modèle du {m['appris_le']}"
+    except Exception as e:
+        motif = f"pas de modèle gardé ({type(e).__name__})"
+    print(f"Apprentissage : {motif}.", flush=True)
+    m = {"empreinte": cle, **apprendre(B, tables, D)}
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_bytes(pickle.dumps(m))
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("appris=oui\n")
+    return m
+
+
 # ------------------------------------------------------------------ calcul
 
 def classe(p: float) -> str:
@@ -458,28 +518,24 @@ def main() -> None:
         b["pluie_completee"] = ", ".join(completees)
         lignes.append(b)
     B = pd.concat(lignes, ignore_index=True)
-    q99 = P.q99_a(tables, D)
-    Bq = P.relatif(B[B["code"].isin(q99)], q99)
-    # Jours archivés depuis 2024 : appris avec la pluie qui était prévue, comme ce matin, et non la pluie tombée.
-    A = P.avec_archive(Bq[Bq["date"] + pd.Timedelta(days=3) < D], *P.archives())
-    T = Bq[Bq["date"] == D].copy()
+    modele = modele_courant(B, tables, D)
+    q99 = modele["q99"]
+    T = P.relatif(B[B["code"].isin(q99) & (B["date"] == D)], q99)
     var = P.JEUX["pluie_parfaite"]
 
     recalage = P.lire_recalage()
     res = {h: {} for h in P.HORIZONS}
     for h in P.HORIZONS:
-        a = A[P.complet(A, var, h)].copy()
-        t = T.copy()
-        seuils = P.concomitance(a, t)
-        XA, XT = a[var].to_numpy(float), t[var].to_numpy(float)
-        res[h]["p_brute"] = P.gbm().fit(XA, a[f"y{h}"].to_numpy()).predict_proba(XT)[:, 1]
+        m, t = modele["echeances"][h], T.copy()
+        seuils = m["seuils"]
+        P.compter_facteurs(t, seuils)
+        res[h]["p_brute"] = m["depassement"].predict_proba(t[var].to_numpy(float))[:, 1]
         res[h]["p"] = P.recaler(res[h]["p_brute"], recalage[h])
-        debit = P.predire_debit(a, t, var, h)
+        debit = P.appliquer_debit(m["debit"], t, var)
         res[h]["r50"], res[h]["r90"] = debit["r_p50"], P.recaler_haut(debit["r_p90"], recalage[h])
         res[h]["facteurs"] = [[nom for nom, f, _, sgn in P.criteres(h) if pd.notna(f(t.iloc[[i]]).iloc[0])
                                and (f(t.iloc[[i]]).iloc[0] - seuils[(h, nom)]) * sgn >= 0] for i in range(len(t))]
         res[h]["T"] = t
-        print(f"échéance {h} : modèle appris sur {len(a)} jours-station, {int(a[f'y{h}'].sum())} dépassements")
 
     noms_j = {1: "demain", 2: "apres_demain"}
     jours_iso = {k: (D + pd.Timedelta(days=k)).strftime("%Y-%m-%d") for k in (-1, 0, 1, 2)}
@@ -578,7 +634,7 @@ def main() -> None:
                         "mer prévus (ECMWF IFS), indice de marée, niveau de pleine mer approché, saison, surface du "
                         "bassin, distance à la mer, combinaisons (pluie × sols, mer × débit, mer × pluie) et nombre de "
                         "facteurs défavorables réunis."),
-            "modele": ("Arbres de décision boostés, appris chaque matin sur tout l'historique des 27 stations, chacune "
+            "modele": ("Arbres de décision boostés, réappris chaque semaine sur tout l'historique des 27 stations, chacune "
                        "depuis le début de sa série de débits Hub'Eau (1972 pour les plus anciennes, 2015 pour la plus "
                        "récente). Pluie moyenne du bassin versant. Faute de prévisions de pluie archivées avant "
                        "mars 2024, la pluie « à venir » de l'historique est la pluie observée ; depuis, c'est la pluie "
@@ -586,6 +642,7 @@ def main() -> None:
                        "haut relevé d'une marge apprise sur les vraies prévisions. Sorties : probabilité que le débit maximal du jour dépasse le Q99 de la station (débit dépassé "
                        "1 jour sur 100), et débit maximal attendu (médiane et 90 %). Une prévision par jour : demain "
                        "et après-demain."),
+            "modele_appris_le": modele["appris_le"],
             "estuaires": ("Indicateur expérimental, non évalué faute de hauteurs observées dans les estuaires : rivière "
                           f"amont prévue haute (probabilité ≥ {int(100 * RIVIERE_HAUTE[0])} % ou débit médian ≥ "
                           f"{int(100 * RIVIERE_HAUTE[1])} % du Q99), pleine mer de vives-eaux (indice ≥ {VIVES_EAUX}), "

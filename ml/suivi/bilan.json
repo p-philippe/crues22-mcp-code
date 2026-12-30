@@ -1,39 +1,39 @@
 {
  "premiere_emission": "2026-12-12",
- "derniere_emission": "2026-12-28",
- "emissions": 17,
+ "derniere_emission": "2026-12-30",
+ "emissions": 19,
  "echeances": {
   "demain": {
-   "previsions_verifiees": 381,
+   "previsions_verifiees": 433,
    "jours_de_debit_tres_eleve": 0,
    "dont_annonces": 0,
    "montees_au_dessus_du_seuil": 0,
    "dont_montees_annoncees": 0,
    "fausses_alertes": 1,
    "jours_de_debit_tres_eleve_attendus": 2.0,
-   "mesures_sous_le_debit_haut": 0.945,
-   "ecart_moyen_hauteur_cm": 6.8
+   "mesures_sous_le_debit_haut": 0.952,
+   "ecart_moyen_hauteur_cm": 5.8
   },
   "apres_demain": {
-   "previsions_verifiees": 357,
+   "previsions_verifiees": 408,
    "jours_de_debit_tres_eleve": 0,
    "dont_annonces": 0,
    "montees_au_dessus_du_seuil": 0,
    "dont_montees_annoncees": 0,
    "fausses_alertes": 4,
    "jours_de_debit_tres_eleve_attendus": 4.6,
-   "mesures_sous_le_debit_haut": 0.936,
-   "ecart_moyen_hauteur_cm": 7.0
+   "mesures_sous_le_debit_haut": 0.944,
+   "ecart_moyen_hauteur_cm": 6.0
   }
  },
  "lecture": "Prévisions figées le matin, comparées ensuite aux mesures. Trop peu de montées de crue (0) pour conclure.",
  "methode_actuelle": {
   "premiere_emission": "2026-12-25",
-  "derniere_emission": "2026-12-28",
-  "emissions": 4,
+  "derniere_emission": "2026-12-30",
+  "emissions": 6,
   "echeances": {
    "demain": {
-    "previsions_verifiees": 50,
+    "previsions_verifiees": 102,
     "jours_de_debit_tres_eleve": 0,
     "dont_annonces": 0,
     "montees_au_dessus_du_seuil": 0,
@@ -41,10 +41,10 @@
     "fausses_alertes": 0,
     "jours_de_debit_tres_eleve_attendus": 0.0,
     "mesures_sous_le_debit_haut": 1.0,
-    "ecart_moyen_hauteur_cm": 1.1
+    "ecart_moyen_hauteur_cm": 1.0
    },
    "apres_demain": {
-    "previsions_verifiees": 25,
+    "previsions_verifiees": 76,
     "jours_de_debit_tres_eleve": 0,
     "dont_annonces": 0,
     "montees_au_dessus_du_seuil": 0,

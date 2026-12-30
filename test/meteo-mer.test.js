@@ -4,7 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { METEO_COMMUNE, SECTEURS, conditionsLittoral, etatSol, lireMeteo, manquesMeteo, resoudreSecteur, resumeSecteur, solA, ventDeMer } from '../lib/meteo.js';
+import { solsCommunes } from '../lib/sols_sim2.js';
+import { reponseSim2 } from './donnees/sim2.js';
+import { SECTEURS, conditionsLittoral, lireMeteo, manquesMeteo, meteoCommune, pluieCommunes, resoudreSecteur, ventCommunes, resumeSecteur, ventDeMer } from '../lib/meteo.js';
 import { CALAGE_PERROS, PORTS, concordance, extremaModele, lireMarees, parseExtrema, portDeduit } from '../lib/marees.js';
 import { MAREGRAPHE, lireMesuresShom, lireSurcoteShom, parseMesures, parseSurcote, resumeMesures, surcoteA } from '../lib/shom.js';
 import { POINTS_SHOM, lireModeleShom, lireValeurShom, modeleAPleineMer, picParabole, shomAPleineMer, urlShom } from '../lib/shom_modele.js';
@@ -12,6 +14,7 @@ import { dateBulletin, lireBulletin } from '../lib/bulletin_spc.js';
 import { REPERES, aSurveiller, heurePremierSeuil } from '../lib/surveillance.js';
 import { PLANS, etablissementsDuPlan, fichePlan, merFacePlan, resoudrePlans, webcams } from '../lib/littoral.js';
 import { handleRpc } from '../lib/rpc.js';
+import communApi from '../api/commun.js';
 
 const NOW = Date.parse('2026-12-21T12:00:00Z');
 const H = 3600;
@@ -28,18 +31,6 @@ function serie(n, f) {
   return { time, valeurs: time.map(f) };
 }
 
-test('sol : indice pondéré des cinq tranches, jamais comblé', () => {
-  const plein = Object.fromEntries(['0_to_1', '1_to_3', '3_to_9', '9_to_27', '27_to_81'].map((k) => [`soil_moisture_${k}cm`, [0.44]]));
-  assert.equal(solA(plein, 0).indice_pct, 100);
-  assert.equal(solA(plein, 0).etat, 'saturé');
-  const sec = Object.fromEntries(Object.entries(plein).map(([k]) => [k, [0.1]]));
-  assert.equal(solA(sec, 0).indice_pct, 0);
-  const trou = { ...plein, soil_moisture_27_to_81cm: [null] };
-  assert.equal(solA(trou, 0).indice_pct, null, 'une tranche manquante : pas d’indice');
-  assert.equal(etatSol(76), 'très humide');
-  assert.equal(etatSol(null), null);
-});
-
 test('météo : pluie passée et à venir, jours de Paris, rafale et pression sur 72 h', () => {
   const { time } = serie(6 * 24, () => 0);
   const meteo = {
@@ -53,7 +44,7 @@ test('météo : pluie passée et à venir, jours de Paris, rafale et pression su
     // Minuit à Paris (23 h UTC la veille) : 21, 22, 23, 24, 25 décembre.
     daily: { time: [0, 1, 2, 3, 4].map((i) => Date.parse('2026-12-20T23:00:00Z') / 1000 + i * 24 * H), precipitation_sum: [12, 30, 5, 0, 0] },
   };
-  const z = resumeSecteur(SECTEURS[0], meteo, { hourly: { time } }, NOW);
+  const z = resumeSecteur(SECTEURS[0], meteo, null, NOW);
   assert.equal(z.pluie.dernieres_12h_mm, 12);
   assert.equal(z.pluie.prochaines_24h_mm, 12);
   assert.deepEqual(z.pluie.par_jour.map((j) => j.date), ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25']);
@@ -61,7 +52,7 @@ test('météo : pluie passée et à venir, jours de Paris, rafale et pression su
   assert.equal(z.vent.rafale_max_72h_kmh, 95);
   assert.equal(z.vent.vent_de_mer, true);
   assert.equal(z.pression.min_72h_hpa, 988);
-  assert.equal(z.sol.indice_pct, null);
+  assert.equal(z.sol.indice, null);
   assert.ok(ventDeMer(20) && ventDeMer(260) && !ventDeMer(180) && !ventDeMer(null));
   assert.equal(resoudreSecteur('blavet').id, 'loudeac');
   assert.equal(resoudreSecteur(''), null);
@@ -91,43 +82,133 @@ test('météo : une pluie manquante n’est jamais lue comme 0 mm', () => {
   assert.equal(resume(vieille.map(() => 1), [0, 0, 0], vieille).pluie.prochaines_24h_mm, null);
 });
 
-test('lecture commune du site : reprise si elle a moins de 2 h, sinon Open-Meteo en direct', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+test('lecture commune : une fois par heure à partir de HH:05, gardée 3 h si la source tombe', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: NOW + 10 * 60000 });
   t.after(() => lireMeteo.vider());
+  lireMeteo.vider();
   const { time } = serie(6 * 24, () => 0);
-  const zones = (mm) => SECTEURS.map(() => ({ hourly: { time, precipitation: time.map(() => mm) }, daily: {} }));
-  const il_y_a = (h) => new Date(NOW - h * H * 1000).toISOString();
-  const lire = async (commune) => {
-    lireMeteo.vider();
-    const directs = [];
-    t.mock.method(globalThis, 'fetch', async (url) => {
-      if (String(url) === METEO_COMMUNE) return commune ? Response.json(commune) : new Response('', { status: 502 });
-      directs.push(new URL(url).searchParams.get('hourly').startsWith('soil') ? 'sols' : 'pluie');
-      return Response.json(zones(2));
-    });
-    const m = await lireMeteo();
-    return { m, directs: directs.sort() };
+  let mm = 1; let panne = false; let appels = 0;
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const u = new URL(url);
+    if (panne) return new Response('', { status: 404 });
+    if (!u.searchParams.get('latitude')) return Response.json({ last_run_initialisation_time: 42 });
+    appels++;
+    const n = u.searchParams.get('latitude').split(',').length;
+    assert.equal(u.searchParams.get('models'), null, 'choix automatique : AROME, ARPEGE, puis modèles plus larges');
+    return Response.json(Array.from({ length: n }, () => ({ hourly: { time, precipitation: time.map(() => mm) }, daily: {} })));
+  });
+  const a = await meteoCommune();
+  assert.equal(appels, 2);
+  assert.equal(a.meteo.length, SECTEURS.length);
+  assert.deepEqual(a.sols, [], 'sols : /commun/sols-communes.json');
+  assert.equal(a.ville.calcul, 42);
+  assert.equal(a.lu_le, new Date(NOW + 10 * 60000).toISOString());
+  // Même heure : rien de relu, et les outils prennent la même lecture que les sites.
+  t.mock.timers.setTime(NOW + 64 * 60000);
+  mm = 2;
+  assert.equal((await lireMeteo()).meteo[0].hourly.precipitation[0], 1);
+  assert.equal(appels, 2);
+  // 13 h 05 passées : la nouvelle lecture est attendue, l'ancienne n'est pas resservie.
+  t.mock.timers.setTime(NOW + 66 * 60000);
+  assert.equal((await lireMeteo()).meteo[0].hourly.precipitation[0], 2);
+  // Panne : la dernière lecture reste donnée, avec son heure, puis plus au-delà de 3 h.
+  panne = true;
+  t.mock.timers.setTime(NOW + 3 * 60 * 60000);
+  assert.equal((await meteoCommune()).lu_le, new Date(NOW + 66 * 60000).toISOString());
+  t.mock.timers.setTime(NOW + 5 * 60 * 60000);
+  await assert.rejects(meteoCommune(), /404/);
+});
+
+test('pluie des communes : grille d’Eau 22, et point du secteur pour les cinq villes', async (t) => {
+  t.after(() => lireMeteo.vider());
+  lireMeteo.vider();
+  const { time } = serie(6 * 24, () => 0);
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const n = new URL(url).searchParams.get('latitude').split(',').length;
+    const v = n === SECTEURS.length ? 1.24 : 0.5;
+    return Response.json(Array.from({ length: n }, () => ({ hourly: { time, precipitation: time.map((_, i) => (i === 3 ? null : v)) }, daily: {} })));
+  });
+  const r = await pluieCommunes();
+  assert.equal(r.points.length, 108);
+  assert.equal(r.pluie.length, 108);
+  assert.equal(r.pluie[0][0], 5);
+  assert.equal(r.pluie[0][3], null, 'une heure inconnue n’est pas une heure sèche');
+  assert.deepEqual(r.points[r.communes['22278']], [48.51, -2.77]);
+  assert.equal(r.pluie[r.communes['22278']][0], 12);
+});
+
+test('vent des communes : mêmes points et heures que la pluie, lu dans la même demande', async (t) => {
+  t.after(() => lireMeteo.vider());
+  lireMeteo.vider();
+  const { time } = serie(6 * 24, () => 0);
+  const demandes = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const u = new URL(url);
+    demandes.push(u.searchParams.get('hourly'));
+    const n = u.searchParams.get('latitude').split(',').length;
+    const v = n === SECTEURS.length ? 30.4 : 12.6;
+    return Response.json(Array.from({ length: n }, () => ({
+      hourly: { time, precipitation: time.map(() => 0), wind_speed_10m: time.map((_, i) => (i === 2 ? null : v)), wind_gusts_10m: time.map(() => v * 2), wind_direction_10m: time.map(() => 356) },
+      daily: {},
+    })));
+  });
+  const v = await ventCommunes();
+  const p = await pluieCommunes();
+  assert.equal(demandes.length, 2, 'pluie et vent : une seule lecture de la grille');
+  assert.ok(demandes.some((h) => h === 'precipitation,wind_speed_10m,wind_gusts_10m,wind_direction_10m'));
+  assert.deepEqual(v.points, p.points);
+  assert.deepEqual(v.time, p.time);
+  assert.deepEqual(v.communes, p.communes);
+  assert.equal(v.vent[0][0], 13);
+  assert.equal(v.vent[0][2], null, 'une heure inconnue n’est pas une heure calme');
+  assert.equal(v.rafales[0][0], 25);
+  assert.equal(v.direction[0][0], 0);
+  assert.equal(v.vent[v.communes['22278']][0], 30);
+});
+
+test('vent des communes : lecture gardée d’avant le vent, séries nulles et jamais comblées', async (t) => {
+  t.after(() => lireMeteo.vider());
+  lireMeteo.vider();
+  const { time } = serie(6 * 24, () => 0);
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    const n = new URL(url).searchParams.get('latitude').split(',').length;
+    return Response.json(Array.from({ length: n }, () => ({ hourly: { time, precipitation: time.map(() => 0) }, daily: {} })));
+  });
+  const v = await ventCommunes();
+  assert.ok(v.vent.every((s) => s.every((x) => x == null)));
+});
+
+test('lecture commune publiée : GET seulement, CORS ouvert, cache jusqu’à la relecture', async (t) => {
+  const appel = async (method, quoi) => {
+    const res = { headers: {}, setHeader(k, v) { this.headers[k] = v; }, end(b) { this.body = b; return this; } };
+    await communApi({ method, url: `/api/commun?quoi=${quoi}`, query: { quoi } }, res);
+    return res;
   };
-  const bonne = { lu_le: il_y_a(1), meteo: zones(1), sols_lus_le: il_y_a(1), sols: zones(1) };
-  const a = await lire(bonne);
-  assert.deepEqual(a.directs, []);
-  assert.equal(a.m.lu_le, bonne.lu_le, 'date de la lecture commune, pas celle de la question');
-  assert.equal(a.m.meteo[0].hourly.precipitation[0], 1);
-  assert.deepEqual((await lire({ ...bonne, sols: [], sols_lus_le: null })).directs, ['sols']);
-  assert.deepEqual((await lire({ ...bonne, lu_le: il_y_a(3), sols_lus_le: il_y_a(3) })).directs, ['pluie', 'sols']);
-  assert.deepEqual((await lire({ ...bonne, meteo: zones(1).slice(1) })).directs, ['pluie']);
-  const panne = await lire(null);
-  assert.deepEqual(panne.directs, ['pluie', 'sols']);
-  assert.equal(panne.m.lu_le, il_y_a(0));
+  t.after(() => lireMeteo.vider());
+  lireMeteo.vider();
+  t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }));
+  const panne = await appel('GET', 'meteo');
+  assert.equal(panne.statusCode, 502);
+  assert.equal(panne.headers['Cache-Control'], 'no-store');
+  assert.equal((await appel('GET', 'inconnu')).statusCode, 404);
+  assert.equal((await appel('POST', 'meteo')).statusCode, 405);
+  assert.equal((await appel('OPTIONS', 'meteo')).headers['Access-Control-Allow-Origin'], '*');
+  lireMeteo.vider();
+  const { time } = serie(6 * 24, () => 0);
+  t.mock.method(globalThis, 'fetch', async (url) => Response.json(Array.from({ length: (new URL(url).searchParams.get('latitude') ?? '').split(',').length }, () => ({ hourly: { time, precipitation: time.map(() => 1) }, daily: {} }))));
+  const ok = await appel('GET', 'meteo');
+  assert.equal(ok.statusCode, 200);
+  assert.match(ok.headers['Cache-Control'], /s-maxage=\d+/);
+  assert.equal(JSON.parse(ok.body).meteo.length, SECTEURS.length);
 });
 
 test('sols en panne : la pluie reste donnée, le manque est dit partout', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: NOW });
-  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider();
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom, solsCommunes]) m.vider();
   t.after(() => { for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider(); });
   t.mock.method(globalThis, 'fetch', async (url) => {
     const u = new URL(url);
-    if (u.hostname !== 'api.open-meteo.com' || u.searchParams.get('hourly').startsWith('soil')) return new Response('', { status: 404 });
+    if (u.hostname !== 'api.open-meteo.com') return new Response('', { status: 404 });
     const { time } = serie(6 * 24, () => 0);
     const un = {
       hourly: { time, precipitation: time.map(() => 0.5), wind_gusts_10m: time.map(() => 30), wind_direction_10m: time.map(() => 200), pressure_msl: time.map(() => 1015) },
@@ -147,11 +228,11 @@ test('sols en panne : la pluie reste donnée, le manque est dit partout', async 
   assert.ok(s.aide_decision.a_confirmer.includes('a_surveiller_72h'));
 });
 
-test('à surveiller : pluie sur sol très humide, forte pluie, cumul, mer, dépression', () => {
-  const sec = (nom, mm, sol) => ({ nom, cours_eau: ['X'], pluie: { par_jour: mm.map((v, i) => ({ date: `2026-12-2${1 + i}`, mm: v })) }, sol: { indice_pct: sol }, pression: { min_72h_hpa: 1010, a: '2026-12-22T00:00:00Z' } });
-  const e = aSurveiller({ secteurs: [sec('A', [16, 0, 0], 80), sec('B', [26, 0, 0], 50), sec('C', [14, 14, 14], 50), sec('D', [10, 0, 0], 80)], pleines_mers: [] }, NOW);
+test('à surveiller : pluie sur sol plein, forte pluie, cumul, mer, dépression', () => {
+  const sec = (nom, mm, sol) => ({ nom, cours_eau: ['X'], pluie: { par_jour: mm.map((v, i) => ({ date: `2026-12-2${1 + i}`, mm: v })) }, sol: { indice: sol, jour: '2026-12-20' }, pression: { min_72h_hpa: 1010, a: '2026-12-22T00:00:00Z' } });
+  const e = aSurveiller({ secteurs: [sec('A', [16, 0, 0], 1), sec('B', [26, 0, 0], 0.99), sec('C', [14, 14, 14], 0.6), sec('D', [10, 0, 0], 1.2), sec('E', [20, 0, 0], 0.99)], pleines_mers: [] }, NOW);
   assert.deepEqual(e.map((x) => [x.secteur, x.motifs, x.niveau]), [
-    ['A', ['pluie_sur_sol_tres_humide'], 'fort'],
+    ['A', ['pluie_sur_sol_plein'], 'fort'],
     ['B', ['forte_pluie'], 'fort'],
     ['C', ['cumul_3_jours'], 'moyen'],
   ]);
@@ -204,7 +285,7 @@ test('marées : api-maree.fr en UTC, cote NGF, port déduit par concordance', ()
   assert.equal(portDeduit([{ type: 'pleine_mer', a: 'x', hauteur_m: de.pmve, cote_m_ngf: 0 }], de, vers)[0].hauteur_m, vers.pmve);
 });
 
-test('marées sans clé : modèle recalé sur le Shom (avance de 39 min, + 6,00 m)', () => {
+test('marées sans clé : modèle recalé sur le Shom (avance de 3 min, + 6,00 m)', () => {
   const t0 = NOW / 1000;
   const time = Array.from({ length: 200 }, (_, i) => t0 + i * 900);
   const niveau = time.map((t) => +(2 * Math.cos((2 * Math.PI * (t - t0)) / (12 * H))).toFixed(4));
@@ -277,6 +358,7 @@ test('bulletin local : texte repris tel quel, heure de Paris en UTC', () => {
   const b = lireBulletin(readFileSync(new URL('./donnees/bulletin_local_8.html', import.meta.url), 'utf8'));
   assert.equal(b.publie_le, '2026-12-21T14:55:00Z');
   assert.equal(b.prochain_au_plus_tard, '2026-12-22T09:00:00Z');
+  assert.ok(b.prochain_texte);
   assert.equal(b.niveau_max, 'vert');
   assert.equal(b.commentaire, 'Pas de vigilance particulière requise.');
   assert.deepEqual(b.troncons, [], 'tronçons verts sans rien de plus : omis');
@@ -309,7 +391,7 @@ test('plans de prévention : 11 plans, six où joue la mer, établissements ratt
 
 test('outils météo et mer via MCP : sources simulées, panne dite', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: NOW });
-  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom]) m.vider();
+  for (const m of [lireMeteo, lireMarees, lireSurcoteShom, lireModeleShom, lireMesuresShom, solsCommunes]) m.vider();
   process.env.API_MAREE_KEY = 'cle-de-test';
   t.after(() => { delete process.env.API_MAREE_KEY; });
   const vus = [];
@@ -321,10 +403,6 @@ test('outils météo et mer via MCP : sources simulées, panne dite', async (t) 
     vus.push(u.hostname);
     if (u.hostname === 'api.open-meteo.com') {
       const { time } = serie(6 * 24, () => 0);
-      if (u.searchParams.get('hourly').startsWith('soil')) {
-        const un = { hourly: Object.fromEntries([['time', time], ...['0_to_1', '1_to_3', '3_to_9', '9_to_27', '27_to_81'].map((k) => [`soil_moisture_${k}cm`, time.map(() => 0.4)])]) };
-        return Response.json(SECTEURS.map(() => un));
-      }
       const un = {
         hourly: { time, precipitation: time.map(() => 0.2), wind_gusts_10m: time.map(() => 50), wind_direction_10m: time.map(() => 300), pressure_msl: time.map(() => 1000) },
         daily: { time: [0, 1, 2, 3, 4].map((i) => Date.parse('2026-12-20T23:00:00Z') / 1000 + i * 24 * H), precipitation_sum: [20, 3, 1, 0, 0] },
@@ -347,13 +425,17 @@ test('outils météo et mer via MCP : sources simulées, panne dite', async (t) 
       assert.deepEqual(Object.fromEntries(u.searchParams), { sources: '9', dtStart: '2026-12-21T11:00:00Z', dtEnd: '2026-12-24T13:00:00Z' });
       return shom();
     }
+    if (u.hostname === 'meteofrance.s3.sbg.io.cloud.ovh.net') return reponseSim2('2026-12-20', 1.02);
     throw new Error(`source inattendue ${u.hostname}`);
   });
 
   const meteo = (await appeler('get_meteo', { secteur: 'Guingamp' })).structuredContent;
   assert.equal(meteo.secteurs.length, 1);
-  assert.equal(meteo.secteurs[0].sol.etat, 'très humide');
-  assert.deepEqual(meteo.a_surveiller_72h.map((e) => e.motifs), [['pluie_sur_sol_tres_humide']]);
+  assert.equal(meteo.secteurs[0].sol.indice, 1.02);
+  assert.equal(meteo.secteurs[0].sol.etat, 'plein');
+  assert.equal(meteo.secteurs[0].sol.jour, '2026-12-20');
+  assert.equal(meteo.a_surveiller_72h[0].sol_jour, '2026-12-20');
+  assert.deepEqual(meteo.a_surveiller_72h.map((e) => e.motifs), [['pluie_sur_sol_plein']]);
 
   const marees = (await appeler('get_marees', {})).structuredContent;
   assert.ok(marees.erreurs.some((e) => /Erquy/.test(e)), 'port muet : dit');
@@ -485,4 +567,19 @@ test('outils sans réseau : plans de prévention et webcams', async () => {
   assert.ok('par_classe_d_alea' in un.plans[0].zone_officielle);
   const w = (await appeler('get_webcams', { secteur: 'Baie' })).structuredContent;
   assert.ok(w.count > 0 && w.webcams.every((x) => x.secteur === 'Baie de Saint-Brieuc'));
+});
+
+test('sols publiés il y a plus de 7 jours : plus d’état du sol, le manque est dit', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: NOW });
+  for (const m of [lireMeteo, solsCommunes]) m.vider();
+  t.after(() => { for (const m of [lireMeteo, solsCommunes]) m.vider(); });
+  const { time } = serie(6 * 24, () => 0);
+  t.mock.method(globalThis, 'fetch', async (url) => (String(url).includes('SIM2')
+    ? reponseSim2('2026-12-12', 1.2)
+    : Response.json(SECTEURS.map(() => ({ hourly: { time, precipitation: time.map(() => 1), pressure_msl: time.map(() => 1010) }, daily: { time: [0, 1, 2].map((i) => Date.parse('2026-12-20T23:00:00Z') / 1000 + i * 24 * H), precipitation_sum: [20, 1, 1] } })))));
+  const m = (await appeler('get_meteo', { secteur: 'Dinan' })).structuredContent;
+  assert.equal(m.secteurs[0].sol.indice, null);
+  assert.equal(m.secteurs[0].sol.jour, '2026-12-12');
+  assert.deepEqual(m.a_surveiller_72h, []);
+  assert.match(m.avertissement, /humidité des sols non lue/);
 });
