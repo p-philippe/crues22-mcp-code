@@ -10,7 +10,7 @@ import { SECTEURS, conditionsLittoral, lireMeteo, manquesMeteo, meteoCommune, pl
 import { CALAGE_PERROS, PORTS, concordance, extremaModele, lireMarees, parseExtrema, portDeduit } from '../lib/marees.js';
 import { MAREGRAPHE, lireMesuresShom, lireSurcoteShom, parseMesures, parseSurcote, resumeMesures, surcoteA } from '../lib/shom.js';
 import { POINTS_SHOM, lireModeleShom, lireValeurShom, modeleAPleineMer, picParabole, shomAPleineMer, urlShom } from '../lib/shom_modele.js';
-import { dateBulletin, lireBulletin } from '../lib/bulletin_spc.js';
+import { BULLETIN_NATIONAL, bulletinsCommuns, dateBulletin, lireBulletin } from '../lib/bulletin_spc.js';
 import { REPERES, aSurveiller, heurePremierSeuil } from '../lib/surveillance.js';
 import { PLANS, etablissementsDuPlan, fichePlan, merFacePlan, resoudrePlans, webcams } from '../lib/littoral.js';
 import { handleRpc } from '../lib/rpc.js';
@@ -368,6 +368,20 @@ test('bulletin local : texte repris tel quel, heure de Paris en UTC', () => {
     + '<h2>Situation hydrologique</h2><table><tr><th>Tronçon</th><th>Niveau</th></tr><tr><td>Trieux - Leff - Gouët</td><td>Jaune</td><td>Montée lente à Guingamp.</td></tr>'
     + '<tr><td>Blavet</td><td>Vert</td><td>Pas de vigilance particulière requise.</td></tr></table></main>';
   assert.deepEqual(lireBulletin(html).troncons, [{ troncon: 'BT14', libelle: 'Trieux - Leff - Gouët', niveau: 'jaune', commentaire: 'Montée lente à Guingamp.' }]);
+});
+
+test('bulletins : lecture commune servie par son adresse, local et national', async (t) => {
+  bulletinsCommuns.vider();
+  t.after(() => bulletinsCommuns.vider());
+  const page = readFileSync(new URL('./donnees/bulletin_local_8.html', import.meta.url), 'utf8');
+  t.mock.method(globalThis, 'fetch', async (url) => new Response(String(url) === BULLETIN_NATIONAL ? `${page}<!-- Service central Vigicrues -->` : page));
+  const res = { setHeader() {}, end(b) { this.body = b; return this; } };
+  await communApi({ method: 'GET', url: '/api/commun?quoi=bulletins', query: { quoi: 'bulletins' } }, res);
+  const b = JSON.parse(res.body);
+  assert.equal(res.statusCode, 200, b.erreur);
+  assert.ok(Date.parse(b.lu_le));
+  assert.equal(b.local.publie_le, '2026-12-21T14:55:00Z');
+  assert.equal(b.national.service, 'Service central Vigicrues');
 });
 
 test('plans de prévention : 11 plans, six où joue la mer, établissements rattachés', () => {

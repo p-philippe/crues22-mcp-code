@@ -193,6 +193,13 @@ await verifier('restrictions, ruisseaux et seuils d’Eau 22 par le connecteur',
   return `restrictions du ${v.jour}, ${o.observations.length} ruisseaux, seuils de ${Object.keys(q.seuils).length} rivières, ${Object.keys(p.postes).length} stations de pluie`;
 });
 
+// Les sites relisent Vigicrues eux-mêmes si cette lecture manque : sans ce contrôle, la panne ne se voit pas.
+await verifier('textes des bulletins Vigicrues par le connecteur', async () => {
+  const b = await lire(`${COMMUN}bulletins.json`);
+  for (const [nom, x] of [['local', b.local], ['national', b.national]]) if (!x?.commentaire) throw new Error(`bulletin ${nom} : ${x?.erreur ?? 'texte absent'}`);
+  return `local du ${b.local.publie_le_texte}, national du ${b.national.publie_le_texte}`;
+});
+
 if (ecarts.length) {
   console.log(`\n${ecarts.length} écart(s) :\n- ${ecarts.join('\n- ')}`);
   process.exitCode = 1;
