@@ -4,6 +4,9 @@ MCP lecture seule — vigilance crues Côtes-d'Armor (Crues 22).
 
 Endpoint public : https://crues22-mcp-git.vercel.app/mcp
 
+Le connecteur est mis en ligne depuis ce dépôt : chaque envoi sur `main` part en production sur Vercel,
+et les calculs quotidiens (prévision, vérification, archive Vigicrues, pluie de secours) tournent ici.
+
 Dans Claude ou Mistral : déclarer l’URL comme connecteur MCP personnalisé (serveur MCP distant). Pas d’authentification
 (sauf si la variable `MCP_TOKEN` est définie : `Authorization: Bearer <jeton>`).
 
