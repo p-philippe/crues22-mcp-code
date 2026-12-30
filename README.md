@@ -641,7 +641,7 @@ les vraies sources et compare le connecteur en ligne au code ; un échec ouvre u
 
 ## Licence
 
-Les tâches planifiées sont éteintes par défaut ; pour les activer dans votre copie, créez la
+Les tâches planifiées ne partent que dans ce dépôt ; pour les activer dans votre copie, créez la
 variable de dépôt GitHub `TACHES_ACTIVES` avec la valeur `oui`. Le site qui utilise ce connecteur :
 <https://github.com/p-philippe/crues22-code>.
 
