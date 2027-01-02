@@ -13,7 +13,7 @@ partie=$1
 DERNIER_JOUR=7
 jour=$(date -u +%-d)
 
-releve=$(sed -n 's/^ *"releve_le": *"\([0-9-]*\)".*/\1/p' "data/$partie.json" | head -1)
+releve=$(grep -oE '"releve_le": ?"[0-9-]+"' "data/$partie.json" | head -1 | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}')
 if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "${releve%-*}" = "$(date -u +%Y-%m)" ]; then
   echo "$partie : déjà relevé le $releve."
   exit 0
