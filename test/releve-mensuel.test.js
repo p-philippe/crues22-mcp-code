@@ -9,11 +9,11 @@ import { fileURLToPath } from 'node:url';
 const SCRIPT = fileURLToPath(new URL('../scripts/releve-mensuel.sh', import.meta.url));
 
 // Le script réel, avec une fausse date et un faux relevé (`npm`).
-function passage({ date, releve = '2026-12-21', message = '', code = 0, evenement = 'schedule' }) {
+function passage({ date, releve = '2026-12-21', message = '', code = 0, evenement = 'schedule', compact = true }) {
   const d = mkdtempSync(join(tmpdir(), 'releve-'));
   try {
     for (const x of ['bin', 'data']) mkdirSync(join(d, x));
-    writeFileSync(join(d, 'data/enjeux.json'), `{\n "releve_le": "${releve}"\n}\n`);
+    writeFileSync(join(d, 'data/enjeux.json'), JSON.stringify({ releve_le: releve, sources: {} }, null, compact ? 0 : 1));
     writeFileSync(join(d, 'bin/npm'), `#!/bin/bash\necho RELEVE\necho "$MESSAGE" >&2\nexit ${code}\n`, { mode: 0o755 });
     writeFileSync(join(d, 'bin/date'), `#!/bin/bash\nexec /usr/bin/env -i /bin/date -d ${date} "$@"\n`, { mode: 0o755 });
     const r = spawnSync('bash', [SCRIPT, 'enjeux'], { cwd: d, encoding: 'utf8', env: { ...process.env, PATH: `${join(d, 'bin')}:${process.env.PATH}`, MESSAGE: message, GITHUB_EVENT_NAME: evenement } });
@@ -34,6 +34,7 @@ test('relevé mensuel : une valeur douteuse est un échec dès le premier jour',
 
 test('relevé mensuel : fait une fois par mois, sauf lancement à la main', () => {
   assert.deepEqual(passage({ date: '2027-01-01' }), { code: 0, lance: true, avertit: false });
-  assert.deepEqual(passage({ date: '2027-01-03', releve: '2027-01-02' }), { code: 0, lance: false, avertit: false });
+  // enjeux.json tient sur une ligne, referentiels.json est indenté.
+  for (const compact of [true, false]) assert.deepEqual(passage({ date: '2027-01-03', releve: '2027-01-02', compact }), { code: 0, lance: false, avertit: false });
   assert.deepEqual(passage({ date: '2027-01-03', releve: '2027-01-02', evenement: 'workflow_dispatch' }), { code: 0, lance: true, avertit: false });
 });
