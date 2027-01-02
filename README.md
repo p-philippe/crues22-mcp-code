@@ -525,7 +525,8 @@ incohérents.
 La tâche GitHub `.github/workflows/referentiels.yml` relève le 1er de chaque
 mois les stations et les établissements sensibles, lance les tests et publie le
 relevé sur `main` (redéploiement automatique). Les référentiels changent au plus
-quelques fois par an : un rythme mensuel suffit. En cas d’échec, elle ouvre un
+quelques fois par an : un rythme mensuel suffit. Une source muette ou en
+maintenance est réessayée chaque jour jusqu’au 7. En cas d’échec, elle ouvre un
 ticket ; un relevé manqué ne déclenche pas d’alerte. Au-delà de 70 jours sans
 relevé (deux relevés mensuels manqués de suite), `get_summary` le signale dans
 son verdict.

@@ -6,8 +6,10 @@ name: Référentiels officiels
 # automatique) ; un échec ouvre un ticket au lieu d'écrire une valeur douteuse.
 on:
   schedule:
-    # Mensuel : les référentiels changent au plus quelques fois par an.
-    - cron: '17 4 1 * *' # le 1er du mois, 04:17 UTC
+    # Mensuel : les référentiels changent au plus quelques fois par an. Du 1er au 7,
+    # 04:17 UTC : une source muette est réessayée le lendemain ; une fois le relevé
+    # du mois fait, les passages suivants s'arrêtent aussitôt (scripts/releve-mensuel.sh).
+    - cron: '17 4 1-7 * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,10 +28,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Ticket déjà ouvert ?
+        id: ticket
+        # Un échec déjà signalé ce mois-ci attend une correction : inutile de le répéter chaque jour.
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list --state open --search "Relevé des référentiels officiels en échec in:title" --json number --jq 'length') || n=0
+          if [ "$(date -u +%-d)" -gt 1 ] && [ "$n" -gt 0 ]; then echo "ouvert=oui" >> "$GITHUB_OUTPUT"; fi
       - name: Relevé des stations et des seuils
-        run: npm run referentiels
+        if: steps.ticket.outputs.ouvert != 'oui'
+        run: scripts/releve-mensuel.sh referentiels
       - name: Relevé des établissements sensibles
-        run: npm run enjeux
+        if: steps.ticket.outputs.ouvert != 'oui'
+        run: scripts/releve-mensuel.sh enjeux
       - name: Tests
         run: npm test
       - name: Publication si les référentiels ont changé
