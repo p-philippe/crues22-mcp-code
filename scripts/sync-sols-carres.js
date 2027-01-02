@@ -5,13 +5,14 @@
 // carte Météo du site (IGN ADMIN EXPRESS, mêmes 344 communes et mêmes codes).
 // À relancer seulement si les communes changent : node scripts/sync-sols-carres.js
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const GRILLE = 'https://meteofrance.s3.sbg.io.cloud.ovh.net/data/REF_CC/SIM/coordonnees_grille_safran_lambert-2-etendu.csv';
-const COMMUNES = 'https://crues22.vercel.app/meteo/communes.json';
+const COMMUNES = new URL('../public/carte/communes.json', import.meta.url);
 
 const lire = async (url, f) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`); return f(r); };
-const [csv, geo] = await Promise.all([lire(GRILLE, (r) => r.text()), lire(COMMUNES, (r) => r.json())]);
+const csv = await lire(GRILLE, (r) => r.text());
+const geo = JSON.parse(readFileSync(COMMUNES, 'utf8'));
 const grille = csv.trim().split('\n').slice(1).map((l) => {
   const [x, y, la, lo] = l.split(';');
   return { x: Number(x), y: Number(y), la: Number(la.replace(',', '.')), lo: Number(lo.replace(',', '.')) };
