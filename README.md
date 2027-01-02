@@ -94,7 +94,7 @@ Notice d’utilisation pour tout public : [docs/notice-connecteur.md](docs/notic
 | `get_webcams` | 24 webcams publiques du littoral et des rivières, par secteur, avec le lien de leur page |
 | `get_enjeux_sensibles` | Établissements sensibles d’une commune, d’un tronçon ou d’une station, et leur exposition officielle : zone PPRi, Atlas des zones inondables, à moins de 50 m, non déterminable |
 | `get_prevision` | Prévision expérimentale par apprentissage automatique, émise aujourd’hui pour demain et après-demain : probabilité de dépasser le Q99 de chaque station, débit attendu (médiane, haut) et hauteur attendue à l’échelle (courbe de tarage empirique, jamais extrapolée) située par rapport aux seuils s1/s2/s3, facteurs défavorables réunis, évaluation sur 2024-2026 ; indicateur estuaire expérimental (non évalué). Calcul quotidien daté. À côté, lues à l’appel : prévision officielle Vigicrues (qui prime) et vigilance du tronçon |
-| `get_prevision_horaire` | Prévision **expérimentale** du site, heure par heure sur 48 h, de la hauteur d’eau aux 16 stations que Vigicrues ne prévoit pas (jamais une prévision Vigicrues) : hauteur centrale et fourchette à 80 %, plus haute hauteur attendue située par rapport aux seuils s1/s2/s3, émission = dernière hauteur mesurée. Calcul à l’appel (Hub’Eau, pluie mesurée Météo-France, pluie prévue Open-Meteo), gardé 15 min. Évaluation chiffrée jointe |
+| `get_prevision_horaire` | Prévision **expérimentale** du site, heure par heure sur 48 h, de la hauteur d’eau là où Vigicrues ne publie rien (jamais une prévision Vigicrues) : hauteur centrale et fourchette à 80 %, plus haute hauteur attendue située par rapport aux seuils s1/s2/s3, émission = dernière hauteur mesurée. Calcul à l’appel (Hub’Eau, pluie mesurée Météo-France, pluie prévue Open-Meteo), gardé 15 min. Évaluation chiffrée jointe |
 
 `code` accepte un code Hub’Eau ou un fragment de nom (« Bon-Repos », « Gouët »).
 
@@ -295,17 +295,18 @@ estuaires, et les stations à prévision Vigicrues en cours (`vigicrues`).
   `ml/suivi/previsions.csv`, puis comparée aux mesures ; le bilan est repris
   dans `evaluation.suivi_des_previsions_du_matin`.
 
-### Heure par heure, aux stations sans prévision Vigicrues
+### Heure par heure, là où Vigicrues ne publie rien
 
 `get_prevision_horaire` (`lib/prevision_horaire.js`, modèle
 `data/prevision_horaire.json` appris par `ml/prevision_horaire.py`) donne une
 courbe de hauteur heure par heure sur 48 h, avec une fourchette, comme
-Vigicrues, mais **seulement pour les 16 stations que Vigicrues ne prévoit
-pas**. Une station suivie par Vigicrues renvoie vers sa prévision officielle.
-Ce n’est pas une prévision Vigicrues, et la réponse le dit. Avec
-`avec_stations_vigicrues: true`, les 11 stations que Vigicrues prévoit sont
-calculées aussi (`station_prevue_par_vigicrues: true`), pour comparer aux
-prévisions officielles : jamais pour les afficher à leur place. La pluie
+Vigicrues : toujours aux **16 stations que Vigicrues ne suit pas**, et aux 11
+qu'il suit **seulement quand il n'y publie rien**. Quand sa prévision est en
+cours (ou n'a pas pu être lue), la station renvoie vers elle. Ce n'est pas une
+prévision Vigicrues, et la réponse le dit. Avec
+`avec_stations_vigicrues: true`, les 27 stations sont calculées sans lire
+Vigicrues (`station_prevue_par_vigicrues: true` sur les 11), pour le site ou
+une comparaison, qui appliquent eux-mêmes la règle. La pluie
 prévue est lue aux seuls points utiles : 34 points pour les 16 stations,
 49 avec les 11 autres (Open-Meteo compte un appel par point).
 
