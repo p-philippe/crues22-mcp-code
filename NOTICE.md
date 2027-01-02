@@ -22,7 +22,6 @@ gardent la licence de leur producteur.
 | Marées, coefficients | api-maree.fr, d’après l’atlas Ifremer / PREVIMER | CC BY, citation obligatoire |
 | Surcotes, niveaux de la mer mesurés et prévus | Shom, réseau REFMAR (data.shom.fr) | Licence Ouverte Etalab 2.0 |
 | Relief (RGE ALTI), BD TOPO, Admin Express | IGN | Licence Ouverte Etalab 2.0 |
-| Fond de carte (Plan IGN v2), repris image par image | IGN, Géoplateforme | Licence Ouverte Etalab 2.0 |
 | Radar de pluie | RainViewer (https://www.rainviewer.com/) | Usage personnel et éducatif, citation avec lien obligatoire |
 | Zones des PPRi | Source : DDTM 22, publiées sur GéoBretagne | Licence indiquée par chaque fiche GéoBretagne |
 | Zones des PPR submersion marine de Perros-Guirec et d’Erquy–Pléneuf-Val-André | Source : DDTM 22, publiées sur Géo-IDE | Licence Ouverte Etalab 2.0 |

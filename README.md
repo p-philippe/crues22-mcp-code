@@ -48,9 +48,9 @@ mois, jour par jour), `/commun/sim2-mois.json?annee=1995` (totaux mensuels depui
 (pluie de chaque jour d’un mois passé) : SIM2 de Météo-France aux 128 carrés de `data/mailles_sim2.json`, rechargé seulement si
 le fichier a changé. Tout est dans le cache d’exécution de Vercel : ni stockage Blob, ni passage GitHub.
 
-**Images et fichiers de carte du site Crues 22** (`lib/tuiles.js`) : `/tuiles/fond/{z}/{x}/{y}.png` (Plan IGN v2 de la
-Géoplateforme), `/commun/radar.json` puis `/tuiles/radar/{id}/{z}/{x}/{y}.png` (radar de pluie RainViewer, usage personnel et
-éducatif, source à citer). Fichiers fixes sous `public/carte/` : `zones-ppr.json` (zones d’aléa, `scripts/ppr-zones.py`),
+**Images et fichiers de carte du site Crues 22** (`lib/tuiles.js`) : `/commun/radar.json` puis `/tuiles/radar/{id}/{z}/{x}/{y}.png` (radar de pluie RainViewer, usage personnel et
+éducatif, source à citer). Le fond de carte (Plan IGN) n’est pas une donnée du connecteur : le site le lit en direct à la
+Géoplateforme, et `/tuiles/fond/` y renvoie les pages restées ouvertes. Fichiers fixes sous `public/carte/` : `zones-ppr.json` (zones d’aléa, `scripts/ppr-zones.py`),
 `communes.json` (contours et point de pluie de chaque commune, `scripts/communes-meteo.py`) et `simulation/<code>.json`
 (secteurs de la simulation, `scripts/relief-ppr.py`).
 La liste des webcams (`data/webcams.json`) est publiée sous `/commun/webcams.json`.
