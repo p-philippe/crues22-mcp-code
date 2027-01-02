@@ -48,6 +48,13 @@ mois, jour par jour), `/commun/sim2-mois.json?annee=1995` (totaux mensuels depui
 (pluie de chaque jour d’un mois passé) : SIM2 de Météo-France aux 128 carrés de `data/mailles_sim2.json`, rechargé seulement si
 le fichier a changé. Tout est dans le cache d’exécution de Vercel : ni stockage Blob, ni passage GitHub.
 
+**Images et fichiers de carte du site Crues 22** (`lib/tuiles.js`) : `/tuiles/fond/{z}/{x}/{y}.png` (Plan IGN v2 de la
+Géoplateforme), `/commun/radar.json` puis `/tuiles/radar/{id}/{z}/{x}/{y}.png` (radar de pluie RainViewer, usage personnel et
+éducatif, source à citer). Fichiers fixes sous `public/carte/` : `zones-ppr.json` (zones d’aléa, `scripts/ppr-zones.py`),
+`communes.json` (contours et point de pluie de chaque commune, `scripts/communes-meteo.py`) et `simulation/<code>.json`
+(secteurs de la simulation, `scripts/relief-ppr.py`).
+La liste des webcams (`data/webcams.json`) est publiée sous `/commun/webcams.json`.
+
 **Autres sources d’Eau 22** (`lib/secheresse_sources.js`) : `/commun/restrictions.json` (VigiEau, fichier du matin ; `jour` est la
 date écrite dans le fichier, et une lecture n’est gardée que deux heures si la source se tait), `/commun/ruisseaux.json` (dernière
 observation du réseau ONDE), `/commun/seuils-rivieres.json` (seuils de sécheresse de la DREAL Bretagne, relus une fois par jour),

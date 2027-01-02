@@ -10,8 +10,7 @@
 // À relancer à la main quand le site refait ses secteurs : `npm run plans`.
 // Échoue (fichier précédent inchangé) si un secteur manque ou a changé de forme.
 
-import { writeFileSync } from 'node:fs';
-import { fetchJson } from './reseau.js';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const SITE = process.env.CRUES22_SITE || 'https://crues22.vercel.app';
 const CLASSES = ['faible', 'moyen', 'fort', 'tres_fort', 'zone_expansion'];
@@ -35,7 +34,7 @@ const PPR = {
 const parClasse = (valeurs, arrondi) => Object.fromEntries(CLASSES.map((c, i) => [c, arrondi(valeurs[i] ?? 0)]));
 
 async function secteur(code) {
-  const d = await fetchJson(`${SITE}/relief/sim/${code}.json`, 60000);
+  const d = JSON.parse(readFileSync(new URL(`../public/carte/simulation/${code}.json`, import.meta.url), 'utf8'));
   const s = d?.stats;
   if (d?.code !== code || !s || !Array.isArray(s.bat) || s.bat.length !== CLASSES.length) {
     throw new Error(`${code} : secteur au format inattendu`);

@@ -3,6 +3,15 @@
   "regions": [
     "cdg1"
   ],
+  "headers": [
+    {
+      "source": "/carte/(.*)",
+      "headers": [
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    }
+  ],
   "rewrites": [
     {
       "source": "/stations.json",
@@ -11,6 +20,22 @@
     {
       "source": "/pluie-mf.json",
       "destination": "/api/pluie-mf"
+    },
+    {
+      "source": "/commun/webcams.json",
+      "destination": "/api/commun?quoi=webcams"
+    },
+    {
+      "source": "/commun/radar.json",
+      "destination": "/api/commun?quoi=radar"
+    },
+    {
+      "source": "/tuiles/fond/:z/:x/:y.png",
+      "destination": "/api/tuiles?couche=fond&z=:z&x=:x&y=:y"
+    },
+    {
+      "source": "/tuiles/radar/:id/:z/:x/:y.png",
+      "destination": "/api/tuiles?couche=radar&id=:id&z=:z&x=:x&y=:y"
     },
     {
       "source": "/commun/meteo.json",

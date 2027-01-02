@@ -1,6 +1,6 @@
 {
  "releve_le": "2026-12-21",
- "source": "Liste du site Crues 22 (onglet « Webcams », src/lib/crues/webcams.json) : caméras publiques des communes, ports et offices de tourisme. Images non vérifiées par Crues 22 ; une caméra peut être arrêtée.",
+ "source": "Liste tenue par le connecteur, reprise par le site Crues 22 (onglet « Webcams ») : caméras publiques des communes, ports et offices de tourisme. Images non vérifiées par Crues 22 ; une caméra peut être arrêtée.",
  "webcams": [
   {
    "id": "perros-douaniers",
@@ -199,15 +199,6 @@
    "page": "https://villedesaintcastleguildo.fr/webcams/",
    "lat": 48.64,
    "lon": -2.247
-  },
-  {
-   "id": "lancieux",
-   "nom": "Lancieux",
-   "lieu": "Plage · estuaire de l’Arguenon",
-   "secteur": "Rance et Côte d’Émeraude",
-   "page": "https://www.mairie-lancieux.fr/webcam-lancieux.html",
-   "lat": 48.6075,
-   "lon": -2.1508
   },
   {
    "id": "dinan",

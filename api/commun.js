@@ -12,6 +12,8 @@ import { serieJournaliere, stationsSeries } from '../lib/series.js';
 import { sim2JoursDuMois, sim2Mois, sim2Recent } from '../lib/sim2.js';
 import { solsCommunes } from '../lib/sols_sim2.js';
 import { solsComparaisons } from '../lib/eau22.js';
+import { lireRadar } from '../lib/tuiles.js';
+import webcams from '../data/webcams.json' with { type: 'json' };
 
 // Reprise par les caches de Vercel 5 min au plus, et jamais au-delà de la
 // prochaine relecture (HH:05).
@@ -28,6 +30,9 @@ export const LECTURES = {
   bulletins: { lire: () => bulletinsCommuns(), cache: () => 120 },
   previsions: { lire: previsionsCommunes, cache: () => 60 },
   marees: { lire: mareesCommunes, cache: () => 600 },
+  // Images du radar de pluie disponibles ; les images sont sous /tuiles/radar/.
+  radar: { lire: () => lireRadar(), cache: () => 120 },
+  webcams: { lire: async () => webcams, cache: () => 300 },
   // Météo-France ne publie qu'une fois par jour : 10 min de cache suffisent.
   'sols-communes': { lire: solsCommunes, cache: () => 600 },
   // Eau 22 relu après 30 min, Ruissellement 22 après 10 min.
