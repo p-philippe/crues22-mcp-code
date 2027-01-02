@@ -20,14 +20,23 @@ jobs:
     # Actif dans le dépôt du connecteur. Ailleurs, pour l'activer : variable de dépôt TACHES_ACTIVES = oui.
     if: github.repository == 'p-philippe/crues22-mcp-code' || vars.TACHES_ACTIVES == 'oui'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - name: Relevé des stations et des seuils
-        run: npm run referentiels
+        shell: bash  # avec pipefail : l'échec du relevé n'est pas masqué par tee
+        # Source muette : deux nouveaux essais, 10 puis 20 minutes plus tard, avant de
+        # conclure à un échec. Une valeur douteuse, elle, arrête le relevé tout de suite.
+        run: |
+          for attente in 0 600 1200; do
+            sleep "$attente"
+            if npm run referentiels 2>&1 | tee releve.log; then exit 0; fi
+            grep -q injoignable releve.log || exit 1
+          done
+          exit 1
       - name: Relevé des établissements sensibles
         run: npm run enjeux
       - name: Tests
