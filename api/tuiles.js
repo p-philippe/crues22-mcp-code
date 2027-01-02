@@ -1,14 +1,10 @@
-// GET /tuiles/fond/<z>/<x>/<y>.png et /tuiles/radar/<id>/<z>/<x>/<y>.png :
-// images de carte du site Crues 22 (lib/tuiles.js). Lecture seule, sans jeton.
+// GET /tuiles/radar/<id>/<z>/<x>/<y>.png : images du radar de pluie du site
+// Crues 22 (lib/tuiles.js). Lecture seule, sans jeton.
 
 import { adresseTuile, lireTuile } from '../lib/tuiles.js';
 
-// Fond : le plan change rarement, une semaine dans le navigateur et un mois dans
-// les caches de Vercel. Radar : une image datée ne change plus.
-const CACHE = {
-  fond: 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400',
-  radar: 'public, max-age=3600, s-maxage=7200',
-};
+// Une image datée ne change plus.
+const CACHE = 'public, max-age=3600, s-maxage=7200';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -20,13 +16,13 @@ export default async function handler(req, res) {
   };
   if (req.method !== 'GET' && req.method !== 'HEAD') return repondre(405, 'Méthode non permise : GET seulement.');
   const p = Object.fromEntries(new URLSearchParams(req.query ?? new URL(req.url, 'https://x').search));
-  const url = Object.hasOwn(CACHE, p.couche ?? '') ? adresseTuile(p.couche, p) : null;
+  const url = adresseTuile(p);
   if (!url) return repondre(404, 'Image inconnue ou hors des limites servies.');
   try {
     const { type, corps } = await lireTuile(url);
     res.statusCode = 200;
     res.setHeader('Content-Type', type);
-    res.setHeader('Cache-Control', CACHE[p.couche]);
+    res.setHeader('Cache-Control', CACHE);
     return res.end(req.method === 'HEAD' ? undefined : corps);
   } catch (e) {
     return repondre(e.statut ?? 502, e.message);

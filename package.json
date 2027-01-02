@@ -1,7 +1,7 @@
 {
   "name": "crues22-mcp",
   "private": true,
-  "version": "1.36.0",
+  "version": "1.37.0",
   "description": "MCP lecture seule — vigilance crues Côtes-d'Armor",
   "license": "EUPL-1.2",
   "type": "module",

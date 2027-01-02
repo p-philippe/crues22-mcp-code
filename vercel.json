@@ -12,6 +12,13 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/tuiles/fond/:z/:x/:y.png",
+      "destination": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX=:z&TILEROW=:y&TILECOL=:x",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/stations.json",
@@ -30,12 +37,8 @@
       "destination": "/api/commun?quoi=radar"
     },
     {
-      "source": "/tuiles/fond/:z/:x/:y.png",
-      "destination": "/api/tuiles?couche=fond&z=:z&x=:x&y=:y"
-    },
-    {
       "source": "/tuiles/radar/:id/:z/:x/:y.png",
-      "destination": "/api/tuiles?couche=radar&id=:id&z=:z&x=:x&y=:y"
+      "destination": "/api/tuiles?id=:id&z=:z&x=:x&y=:y"
     },
     {
       "source": "/commun/meteo.json",
