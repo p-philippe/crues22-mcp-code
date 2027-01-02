@@ -1,5 +1,5 @@
 {
- "releve_le": "2026-12-15",
+ "releve_le": "2027-01-02",
  "sources": {
   "crues_reference": "https://www.hydro.eaufrance.fr/stationhydro/<code>/seuils — seuils de nature « Valeur historique – pic d'un événement historique daté », saisis par le SPC Vilaine et côtiers bretons (DREAL Bretagne)",
   "maximum_mesure": "https://www.hydro.eaufrance.fr/stationhydro/<code>/synthese — extrêmes connus, hauteur instantanée maximale",
@@ -608,7 +608,7 @@
    "troncon_libelle": "Trieux - Leff - Gouët"
   },
   "J181301001": {
-   "nom": "Quemper-Guézennec [Rivoallan]",
+   "nom": "Yvias [Rivoallan]",
    "libelle_hydro": "Le Leff à Yvias - Rivoallan",
    "cours_eau": "Leff",
    "commune_insee": "22390",
